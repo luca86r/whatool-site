@@ -16,6 +16,8 @@ Passo 2 del percorso (#22), issue #20. Ogni testo del sito si scrive **solo** da
 | Ricerca | Per parola, per mittente, per intervallo di date; filtri combinabili; ricerca su tutte le chat o dentro una; salto al giorno | descrizione App Store; spec `ricerca-conversazioni`, `interfaccia-di-ricerca` |
 | MERGE | Unisce più conversazioni in una sola linea del tempo; ogni messaggio tiene mittente e ora scritti nel file | descrizione App Store; spec `parsing-chat` («L'orario di un messaggio è quello scritto nel file») |
 | Privacy | I messaggi sono letti e conservati sul dispositivo; nessuno viene inviato a un server; funziona senza connessione. **Attenzione:** l'app ha pubblicità (AdMob) e statistiche (Firebase), quindi la promessa riguarda **le chat**, non «nessun dato» | descrizione App Store; informativa iubenda 71611094 |
+| Account | L'app **non chiede alcun account**: nel codice non c'è alcun framework di accesso (Firebase Auth, Sign in with Apple, Google Sign-In) | ricerca nel sorgente dell'app, 06-12-2026 |
+| Pubblicità e chat | La versione gratuita mostra pubblicità (AdMob); l'etichetta privacy dell'App Store dichiara identificatori, posizione approssimativa e dati pubblicitari. Le chat non ne fanno parte, perché non lasciano il dispositivo | verbale `openspec/changes/archive/2026-09-03-etichette-privacy-e-raccolta-dati/` |
 | Media | Whatool legge il **testo**: la guida dell'app fa scegliere “Without media” perché «Whatool only needs the text». Foto, video e note vocali non si vedono | guida dell'app, passo 3 |
 | Backup di WhatsApp | Whatool **non** apre il backup di iCloud di WhatsApp: apre le chat esportate, una per volta. (Il sottotitolo dello store dice «Your WhatsApp backup» nel senso di «copia che conservi», non del backup tecnico) | descrizione App Store; spec `parsing-chat` |
 | Prezzo | Gratis. Versione gratuita: **fino a 3 chat**, con pubblicità. Acquisti in-app: rimuovere la pubblicità, togliere il limite di chat, togliere il limite del MERGE (anche un pacchetto «sblocca tutto»). I prezzi non li scriviamo: li mostra l'App Store nella valuta di chi guarda | `WhatoolIAPHelper.h` (limite 3); spec `acquisti-in-app` |
@@ -36,7 +38,9 @@ API pubblica dell'App Store, per paese: Stati Uniti **4,3** (70 valutazioni), Me
 | Fatto | Fonte |
 |---|---|
 | L'export è un `.zip` il cui nome comincia con `WhatsApp Chat - `, anche senza media | spec `parsing-chat` dell'app, misurato l'08-09-2026 |
-| **Advanced Chat Privacy**: impostazione per singola chat che, se attiva, impedisce a tutti i partecipanti di esportarla | TechCrunch (23-04-2025), EFF (09-2025). **Da confermare sul Help Center di WhatsApp prima della pubblicazione** |
+| **Advanced Chat Privacy**: impostazione per singola chat; chiunque nella chat può attivarla (nei gruppi l'amministratore può riservarla a sé); se attiva, nessuno può esportare la chat; si trova toccando il nome della chat | TechCrunch (23-04-2025), EFF (09-2025). **Da confermare sul Help Center di WhatsApp prima della pubblicazione** |
+| L'export è un file indipendente: cancellare la chat in WhatsApp dopo l'export non lo tocca | natura del file: una copia salvata altrove |
+| Il backup di iCloud di WhatsApp si ripristina solo dentro WhatsApp; non è un file leggibile | **Da confermare sul Help Center di WhatsApp prima della pubblicazione** |
 | Limiti sul numero di messaggi esportati (si legge 40.000 senza media, 10.000 con media) | **Non verificato** da fonte ufficiale: non si cita |
 
 ## Cosa non si afferma

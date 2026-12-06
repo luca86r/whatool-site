@@ -1,34 +1,42 @@
 <!-- Testi della home, inglese. Struttura: design/struttura.md §4 «Home». Fatti: design/testi/fatti.md. -->
-<!-- Le note per Luca stanno nei commenti HTML; il resto è il testo della pagina. -->
+<!-- Le note per Luca stanno nei commenti HTML; il resto è il testo della pagina. Revisione di marketing: design/testi/revisione.md -->
 
 <!-- meta -->
-<!-- title: Whatool: viewer for exported WhatsApp chats on iPhone -->
+<!-- title: Exported WhatsApp chat viewer for iPhone and iPad | Whatool -->
 <!-- description: Open the chats you export from WhatsApp on iPhone and iPad and search them by word, sender or date. Free, and your chats stay on your device. -->
 
 <!-- 1 · hero -->
 
 # Viewer for exported WhatsApp chats on iPhone
 
-Open the file WhatsApp gives you when you export a chat, then search years of messages by word, sender or date. The chat stays on your device.
+Open the file WhatsApp gives you when you export a chat, then search years of messages by word, sender or date, even with no connection.
 
-Free on the App Store · iPhone and iPad · iOS 16 or later
+Free on the App Store · iPhone and iPad · Chats stay on your device
 
 [Download on the App Store] [See how to export a chat]
 
-<!-- Il primo è il badge ufficiale Apple. Sul desktop accanto al badge: QR code con la riga «Scan with your iPhone camera». -->
-<!-- Pulsante dell'header e barra fissa su iPhone: «Get Whatool». -->
+<!-- Il primo è il badge ufficiale Apple. Sul desktop accanto al badge: QR code con la riga «Scan with your iPhone or iPad camera». -->
+<!-- Pulsante dell'header e barra fissa su iPhone: «Get Whatool free». -->
 
 <!-- 2 · how it works -->
 
 ## From WhatsApp to Whatool in three steps
 
 1. **Export the chat.** In WhatsApp, open the chat, tap its name, then “Export chat”. Pick “Without media”: Whatool reads the text.
-2. **Send it to Whatool.** In the share sheet, tap “Import to Whatool”. Whatool opens and imports the chat by itself.
-3. **Search it.** Type a word, pick a sender or set a range of dates. Matches light up inside the chat.
+2. **Send it to Whatool.** With Whatool installed, tap “Import to Whatool” in the share sheet. Whatool imports the chat by itself.
+3. **Search it.** Type a word, pick a sender or set a range of dates. Whatool highlights every match in the chat.
 
 [Read the export guide]
 
-<!-- 3 · search: la sezione con il momento animato (la ricerca che scrive e accende i risultati) -->
+<!-- 3 · privacy: in alto, come chiede docs/percorso.md -->
+
+## Your chats stay on your iPhone
+
+Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account and opens your chats with no connection. The free version shows ads; your messages are never part of them.
+
+[Read the privacy details]
+
+<!-- 4 · search: la sezione con il momento animato (la ricerca che scrive e accende i risultati) -->
 
 ## Search by word, sender and date
 
@@ -36,25 +44,17 @@ Filters combine, so one search can ask for every message one person sent in June
 
 Search one chat, or all of them at once.
 
-<!-- 4 · merge -->
+<!-- 5 · merge -->
 
-## MERGE: several chats on one timeline
+## MERGE puts several chats on one timeline
 
 A trip planned in the group chat, in a side chat and with your sister reads as one conversation, in order. Every message keeps the sender and the time written in the export.
-
-<!-- 5 · privacy -->
-
-## Your chats stay on your iPhone
-
-Whatool reads and stores your messages on the device. It sends none of them to a server, asks for no account and opens your chats with no connection.
-
-[Read the privacy details]
 
 <!-- 6 · keep: l'unica riga «di marchio» della pagina -->
 
 ## A copy that outlives the phone
 
-A phone you no longer have, a chat you cleared, someone you have lost. An export opened in Whatool stays readable, and searchable, years later.
+Export the chats you want to keep before you change phone or clear them. Keep the file in Files or iCloud Drive, and Whatool opens it on any iPhone or iPad, years later.
 
 <!-- 7 · price -->
 
@@ -77,8 +77,8 @@ No. Whatool reads the text of your messages, which is why “Without media” is
 **Can Whatool open my WhatsApp backup on iCloud?**
 No. It opens chats you export from WhatsApp, one chat at a time. Your iCloud backup stays as it is.
 
-**Does it read LINE chats too?**
-Yes. A chat exported from LINE opens the same way.
+**Is Whatool made by WhatsApp?**
+No. Whatool is an independent app by Luca Rubin. It opens WhatsApp and LINE exports, and is not affiliated with either.
 
 [See all questions]
 
@@ -86,7 +86,7 @@ Yes. A chat exported from LINE opens the same way.
 
 ## Your old chats, searchable on iPhone
 
-Whatool is free on the App Store for iPhone and iPad, and on the App Store since 2014.
+Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.
 
 [Download on the App Store]
 

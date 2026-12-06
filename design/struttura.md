@@ -54,7 +54,7 @@ File tecnici, generati: `sitemap-index.xml` con le alternative di lingua, `robot
 
 ## 3. Navigazione
 
-- **Header:** logo Whatool → home · Guide · FAQ · Support · pulsante «Get the app» (sul desktop porta al badge con il QR, su iPhone all'App Store). News sta nel footer: serve a chi già conosce l'app, non a chi arriva.
+- **Header:** logo Whatool → home · Guide · FAQ · Support · pulsante «Get Whatool free» (sul desktop porta al badge con il QR, su iPhone all'App Store). News sta nel footer: serve a chi già conosce l'app, non a chi arriva.
 - **Footer:** colonne Guide (gli articoli principali), Help (FAQ, Support, Restore purchases), About (News, Press, lucarubin.com), riga legale (Privacy, Legal, preferenze cookie, ©), selettore della lingua.
 - **Collegamenti trasversali:** ogni articolo rimanda a 2–3 articoli vicini nel percorso (export → open → search); le FAQ rimandano agli articoli; la home ai tre articoli di «Come funziona».
 
@@ -67,9 +67,9 @@ Una sezione per schermata, come chiede la skill taste.
 
 1. **Hero** ★ — cosa fa l'app e per chi, un fatto concreto (gratis · tutto sul dispositivo · iPhone e iPad), badge App Store (+ QR sul desktop). L'interfaccia vera: una chat in cui la ricerca evidenzia i risultati.
 2. **How it works** — tre passi: esporti da WhatsApp → scegli Whatool dal foglio di condivisione → cerchi. Ogni passo porta al suo articolo.
-3. **Search** — per parola, per persona, per data, salto al giorno. È il momento animato della pagina.
-4. **Merge** — più chat in una sola linea del tempo.
-5. **Private by design** — le chat restano sul dispositivo, niente server, funziona offline. Rimando alla privacy.
+3. **Private by design** — le chat restano sul dispositivo, niente server, nessun account, funziona offline; la pubblicità non vede le chat. Rimando alla privacy. (Salita dal 5° al 3° posto con la revisione dei testi, #20.)
+4. **Search** — per parola, per persona, per data, salto al giorno. È il momento animato della pagina.
+5. **Merge** — più chat in una sola linea del tempo.
 6. **Keep what matters** — un telefono che non hai più, una chat svuotata, una persona che non c'è più.
 7. **Price** — gratis, acquisti opzionali per togliere la pubblicità e alzare i limiti; valutazione App Store se reale e favorevole (#20).
 8. **Questions** — 4 FAQ, link alla pagina completa.
