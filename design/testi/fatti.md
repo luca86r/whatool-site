@@ -1,0 +1,65 @@
+# Scheda dei fatti e voce
+
+Passo 2 del percorso (#22), issue #20. Ogni testo del sito si scrive **solo** da questi fatti; ciò che qui non c'è, nei testi non si afferma. Ogni riga dice da dove viene. Aggiornata il 06-12-2026.
+
+## Fatti
+
+| Campo | Fatto | Fonte |
+|---|---|---|
+| Che cos'è | Un'app che apre le chat esportate da WhatsApp (e LINE) e le rende leggibili e cercabili | descrizione App Store (`whatool-swift/fastlane/metadata/en-US/description.txt`) |
+| Nome sullo store (en) | «Whatool: Saved Chat Search», sottotitolo «Your WhatsApp backup» | `name.txt`, `subtitle.txt` |
+| Per chi | Chi ha un iPhone o un iPad e vuole rileggere o ritrovare qualcosa in una chat WhatsApp | descrizione App Store |
+| Dispositivi | iPhone e iPad; sullo store oggi richiede **iOS 16.0** o successivo (il ramo di sviluppo è già a 17.0: il dato cambierà con la prossima versione) | API pubblica dell'App Store, 06-12-2026; `project.pbxproj` |
+| Lingue dell'app | 10: inglese, italiano, spagnolo, tedesco, francese, indonesiano, portoghese, turco, vietnamita, arabo | API pubblica dell'App Store |
+| Cosa apre | Il `.zip` che WhatsApp produce oggi (anche senza media), i `.txt` storici, gli export di LINE; un file già sul dispositivo si apre allo stesso modo | descrizione App Store; spec `parsing-chat` |
+| Come ci arriva | In WhatsApp: nome della chat in alto → “Export chat” → “Without media” se chiede dei media → nel foglio di condivisione “Import to Whatool” (se manca: “Edit Actions…”) → pulsante freccia, e Whatool importa da sola | guida dell'app, `Base.lproj/Localizable.strings` (`HELP_PAGE_VIEW…STEP_1-5`), etichette verificate con il metodo dell'app |
+| Ricerca | Per parola, per mittente, per intervallo di date; filtri combinabili; ricerca su tutte le chat o dentro una; salto al giorno | descrizione App Store; spec `ricerca-conversazioni`, `interfaccia-di-ricerca` |
+| MERGE | Unisce più conversazioni in una sola linea del tempo; ogni messaggio tiene mittente e ora scritti nel file | descrizione App Store; spec `parsing-chat` («L'orario di un messaggio è quello scritto nel file») |
+| Privacy | I messaggi sono letti e conservati sul dispositivo; nessuno viene inviato a un server; funziona senza connessione. **Attenzione:** l'app ha pubblicità (AdMob) e statistiche (Firebase), quindi la promessa riguarda **le chat**, non «nessun dato» | descrizione App Store; informativa iubenda 71611094 |
+| Account | L'app **non chiede alcun account**: nel codice non c'è alcun framework di accesso (Firebase Auth, Sign in with Apple, Google Sign-In) | ricerca nel sorgente dell'app, 06-12-2026 |
+| Pubblicità e chat | La versione gratuita mostra pubblicità (AdMob); l'etichetta privacy dell'App Store dichiara identificatori, posizione approssimativa e dati pubblicitari. Le chat non ne fanno parte, perché non lasciano il dispositivo | verbale `openspec/changes/archive/2026-09-03-etichette-privacy-e-raccolta-dati/` |
+| Media | Whatool legge il **testo**: la guida dell'app fa scegliere “Without media” perché «Whatool only needs the text». Foto, video e note vocali non si vedono | guida dell'app, passo 3 |
+| Backup di WhatsApp | Whatool **non** apre il backup di iCloud di WhatsApp: apre le chat esportate, una per volta. (Il sottotitolo dello store dice «Your WhatsApp backup» nel senso di «copia che conservi», non del backup tecnico) | descrizione App Store; spec `parsing-chat` |
+| Prezzo | Gratis. Versione gratuita: **fino a 3 chat**, con pubblicità. Acquisti in-app: rimuovere la pubblicità, togliere il limite di chat, togliere il limite del MERGE (anche un pacchetto «sblocca tutto»). I prezzi non li scriviamo: li mostra l'App Store nella valuta di chi guarda | `WhatoolIAPHelper.h` (limite 3); spec `acquisti-in-app` |
+| Chat di prova | Dentro l'app c'è «Try the sample chat»: si prova senza esportare nulla; occupa una delle 3 chat gratuite e si può cancellare | `EXPORT_GUIDE.TRY_SAMPLE`, `EXPORT_GUIDE.SAMPLE_NOTE` |
+| Video nell'app | La guida dell'app ha un video di 1 minuto sull'export e brevi video su ricerca e MERGE | note di rilascio 2.5; `EXPORT_GUIDE.VIDEO` |
+| Storia | Sull'App Store dal 2014 (id 818579485), ferma dal 2018, rinnovata nel 2026: versione 2.4 in distribuzione, 2.5 in arrivo | memorie di progetto; API App Store |
+| Autore | Luca Rubin, sviluppatore indipendente; supporto `whatool@lucarubin.com` | descrizione App Store |
+| Concorrenti | Esistono altre app del genere sull'App Store (es. «WA Chat Export Viewer») e convertitori web in PDF | ricerca del 06-12-2026 |
+
+### Valutazione App Store (letta il 06-12-2026)
+
+API pubblica dell'App Store, per paese: Stati Uniti **4,3** (70 valutazioni), Messico 3,9 (196), India 4,0 (57), Arabia Saudita 4,7 (27), Spagna 3,8 (32), Italia 3,8 (24), Regno Unito 3,9 (15), Brasile 2,7 (10), altri paesi con meno di 15 valutazioni. Media ponderata su 13 paesi: **4,0 su 473 valutazioni**.
+
+**Proposta: non mostrarla** al lancio. È reale ma non è un argomento (sotto la soglia di 4,5 a cui una valutazione convince), e varia per paese: chi arriva dal Brasile vedrebbe sullo store un numero diverso da quello del sito. Si riconsidera quando supera 4,5 in modo stabile.
+
+### Fatti su WhatsApp usati negli articoli
+
+| Fatto | Fonte |
+|---|---|
+| L'export è un `.zip` il cui nome comincia con `WhatsApp Chat - `, anche senza media | spec `parsing-chat` dell'app, misurato l'08-09-2026 |
+| **Restricted chat** (sostituisce Advanced chat privacy, che resta attiva nelle chat dove era già accesa): se attiva, nessuno nella chat può esportarla; nei gruppi la attivano gli amministratori, nelle chat a due uno qualunque dei partecipanti | Help Center, [About restricted chat](https://faq.whatsapp.com/715385484388016/), letto il 06-12-2026; blog di WhatsApp, [Introducing Advanced Chat Privacy](https://blog.whatsapp.com/introducing-advanced-chat-privacy) (23-04-2025) |
+| **Export su iPhone**: nome del contatto o del gruppo → “Export chat” → se ci sono media, “With all media”, “With selected media…” o “Without media” → destinazione (es. Message, Save to Files, Notes). Esce un file ZIP; i messaggi «visualizza una volta» non sono esportati; l'export non si reimporta in WhatsApp perché «it's a text file and not a backup file» | Help Center, [How to export your chat history](https://faq.whatsapp.com/en/android/23756533/?cms_platform=iphone), scheda iOS, letto il 06-12-2026 |
+| L'export è un file indipendente: cancellare la chat in WhatsApp dopo l'export non lo tocca | natura del file: una copia salvata altrove |
+| Il backup (iCloud o spazio cloud di WhatsApp) serve a ripristinare la cronologia dentro WhatsApp quando si perde o si cambia telefono | Help Center, [Back Up or Restore Your Chats](https://faq.whatsapp.com/1144861179456352/) e [How to back up your chat history](https://faq.whatsapp.com/481135090640375/?cms_platform=iphone), letti il 06-12-2026 |
+| Limiti sul numero di messaggi esportati (si legge 40.000 senza media, 10.000 con media) | **Non verificato** da fonte ufficiale: non si cita |
+
+## Cosa non si afferma
+
+- Altre piattaforme: il sito parla solo di iPhone e iPad (`docs/percorso.md`).
+- Esportazione in PDF, recupero di messaggi cancellati, Viber.
+- «Nessun dato raccolto»: l'app ha pubblicità e statistiche. Si dice che **le chat** restano sul dispositivo.
+- Numeri di utenti, download, recensioni o citazioni.
+- Prezzi degli acquisti.
+
+## Voce
+
+```
+Registro: il prodotto come protagonista (copy-registers.md 11), con una mossa del tecnico-asciutto (2): le etichette vere dell'interfaccia sul testo, “Export chat”, “Import to Whatool”
+Coppie: preciso ma non freddo; sicuro ma non gridato; caldo solo nella sezione sui ricordi
+Persona: "you" per chi legge; Whatool soggetto delle frasi sulle funzioni; "we" solo nel supporto
+Frasi: per lo più 8–16 parole; una lunga per sezione, dove spiega
+Umorismo: nessuno
+Parole di casa: "chat" (mai "conversation" nei titoli), "export", "search", "MERGE" in maiuscolo come nell'app
+Mai: parole-virtù su noi stessi, giochi sul nome, file di numeri, superlativi senza prova
+```

@@ -26,9 +26,9 @@ Le parti tecniche (DNS, Analytics, SEO) si fanno nella fase di implementazione.
 - **Un percorso per dispositivo.**
   - iPhone e iPad: un tocco all'App Store (Smart App Banner, barra fissa).
   - Computer: badge + QR code.
-  - Android: si dice con chiarezza che l'app è per iPhone e iPad, e la guida spiega come portarci le chat.
 - **La privacy è l'argomento più forte** e sta in alto: le chat restano sul dispositivo, niente server, funziona offline.
 - **Si misura tutto.** Ogni link all'App Store porta un token di campagna `ct` per posizione (#9), ogni clic un evento GA4 (#7).
+- **Solo iPhone e iPad.** L'app è per iOS e il sito parla di quel contesto: nessun riferimento ad Android (decisione del 06-12-2026).
 - **Niente di inventato.** Nessuna recensione, cifra o testimonianza falsa. La valutazione App Store si usa solo se reale, letta con lo strumento in `whatool/pm/tools`.
 
 ## Regole dei testi (decisa il 06-12-2026)

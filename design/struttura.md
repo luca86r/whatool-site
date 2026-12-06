@@ -4,15 +4,14 @@ Passo 1 del percorso (#22), issue #19. Dice **quali pagine esistono, a che URL, 
 
 ## 1. Chi arriva, e cosa cerca
 
-Il sito vive soprattutto di ricerche, quindi la struttura parte da quelle. I suggerimenti di Google (inglese, letti il 06-12-2026) mostrano cinque intenzioni, tutte coperte da ciò che l'app fa davvero:
+Il sito vive soprattutto di ricerche, quindi la struttura parte da quelle. I suggerimenti di Google (inglese, letti il 06-12-2026) mostrano quattro intenzioni, tutte coperte da ciò che l'app fa davvero:
 
 | Intenzione | Ricerche suggerite da Google | Cosa offre Whatool | Pagina d'arrivo |
 |---|---|---|---|
 | **Leggere un export** (la più vicina al download) | *whatsapp chat viewer* (… txt, zip, offline, free), *read exported whatsapp chat* (… zip file, on iphone), *app to read exported whatsapp chat*, *whatsapp export zip viewer* | È esattamente questo: apre il `.zip` e il `.txt` di WhatsApp | Home, articolo «Open an exported chat» |
-| **Esportare** (la più cercata) | *how to export whatsapp chat* (… on iphone, on android, with media, from android to iphone, history) | Il passo prima dell'app: il punto naturale per proporla | Articoli «Export on iPhone», «Export on Android» |
+| **Esportare** (la più cercata) | *how to export whatsapp chat* (… on iphone, with media, history) | Il passo prima dell'app: il punto naturale per proporla | Articolo «Export on iPhone» |
 | **Cercare in una chat** | *search whatsapp chat* (… by date, by person, for word), *search whatsapp chat history by date* | Ricerca per parola, mittente, data; salto al giorno | Articoli di ricerca, sezione della home |
 | **Ritrovare vecchi messaggi** | *find old whatsapp messages* (… iphone), *search old whatsapp messages*, *find old whatsapp chats* | Un export resta leggibile e cercabile per sempre, anche senza il telefono di allora | Articolo «Find old messages» |
-| **Cambiare telefono** | *export whatsapp chat from android to iphone*, *get old whatsapp messages on new phone* | Un export da Android si apre su iPhone | Articolo «Export on Android» |
 
 Le stesse forme compaiono in italiano (*esportare chat whatsapp iphone*, *cercare messaggi whatsapp per data*): la struttura vale per ogni lingua.
 
@@ -30,7 +29,6 @@ Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli ingle
 /en/guide/                         Indice della guida
   Uscire da WhatsApp
   /en/guide/export-whatsapp-chat-iphone/
-  /en/guide/export-whatsapp-chat-android/
   /en/guide/export-line-chat/
   Leggere e cercare
   /en/guide/open-exported-whatsapp-chat/
@@ -52,11 +50,11 @@ Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli ingle
 
 File tecnici, generati: `sitemap-index.xml` con le alternative di lingua, `robots.txt`, `rss.xml` delle novità per lingua, un'immagine di anteprima per pagina, `CNAME`.
 
-**Al lancio:** home, guida (i nove articoli sopra, il primo da scrivere è «Export on iPhone», campione in #20), FAQ, novità dalla 2.0, supporto, privacy, note legali, 404. **Dopo:** press kit, video, altri articoli scelti dai dati di Search Console.
+**Al lancio:** home, guida (gli otto articoli sopra, il primo da scrivere è «Export on iPhone», campione in #20), FAQ, novità dalla 2.0, supporto, privacy, note legali, 404. **Dopo:** press kit, video, altri articoli scelti dai dati di Search Console.
 
 ## 3. Navigazione
 
-- **Header:** logo Whatool → home · Guide · FAQ · Support · pulsante «Get the app» (sul desktop porta al badge con il QR, su iPhone all'App Store). News sta nel footer: serve a chi già conosce l'app, non a chi arriva.
+- **Header:** logo Whatool → home · Guide · FAQ · Support · pulsante «Get Whatool free» (sul desktop porta al badge con il QR, su iPhone all'App Store). News sta nel footer: serve a chi già conosce l'app, non a chi arriva.
 - **Footer:** colonne Guide (gli articoli principali), Help (FAQ, Support, Restore purchases), About (News, Press, lucarubin.com), riga legale (Privacy, Legal, preferenze cookie, ©), selettore della lingua.
 - **Collegamenti trasversali:** ogni articolo rimanda a 2–3 articoli vicini nel percorso (export → open → search); le FAQ rimandano agli articoli; la home ai tre articoli di «Come funziona».
 
@@ -69,9 +67,9 @@ Una sezione per schermata, come chiede la skill taste.
 
 1. **Hero** ★ — cosa fa l'app e per chi, un fatto concreto (gratis · tutto sul dispositivo · iPhone e iPad), badge App Store (+ QR sul desktop). L'interfaccia vera: una chat in cui la ricerca evidenzia i risultati.
 2. **How it works** — tre passi: esporti da WhatsApp → scegli Whatool dal foglio di condivisione → cerchi. Ogni passo porta al suo articolo.
-3. **Search** — per parola, per persona, per data, salto al giorno. È il momento animato della pagina.
-4. **Merge** — più chat in una sola linea del tempo.
-5. **Private by design** — le chat restano sul dispositivo, niente server, funziona offline. Rimando alla privacy.
+3. **Private by design** — le chat restano sul dispositivo, niente server, nessun account, funziona offline; la pubblicità non vede le chat. Rimando alla privacy. (Salita dal 5° al 3° posto con la revisione dei testi, #20.)
+4. **Search** — per parola, per persona, per data, salto al giorno. È il momento animato della pagina.
+5. **Merge** — più chat in una sola linea del tempo.
 6. **Keep what matters** — un telefono che non hai più, una chat svuotata, una persona che non c'è più.
 7. **Price** — gratis, acquisti opzionali per togliere la pubblicità e alzare i limiti; valutazione App Store se reale e favorevole (#20).
 8. **Questions** — 4 FAQ, link alla pagina completa.
@@ -117,7 +115,6 @@ Messaggio breve · link a home, guida, FAQ · invito ★.
 | **iPhone / iPad, Safari** | Smart App Banner di sistema in cima; badge nella pagina; barra fissa in basso quando il badge della hero è uscito dallo schermo | Un tocco all'App Store, sempre a portata di pollice |
 | **iPhone / iPad, browser interni** (app Google, Instagram, Gmail) | Come sopra, senza Smart App Banner (lo mostra solo Safari) | La barra fissa copre chi il banner non lo vede |
 | **Computer** | Badge + **QR code** nella hero e nella chiusura; il pulsante dell'header porta al QR | Da computer non si installa: si inquadra col telefono |
-| **Android** | Una riga accanto al badge: Whatool è per iPhone e iPad, e l'articolo «Export on Android» spiega come portarci le chat | Onestà verso chi non può installare, senza nascondere l'app a chi ha anche un iPad |
 
 ## 6. Mappa degli inviti all'app
 
@@ -158,5 +155,6 @@ Il sito personale ha la pagina dell'app (`/en/app/whatool/`, `/it/app/whatool/`)
 1. **Slug tradotti** nelle altre lingue (`/it/guida/esportare-chat-whatsapp-iphone/`): ogni articolo dichiara il proprio slug per lingua.
 2. **Smart App Banner e barra fissa**, entrambi, su iPhone e iPad.
 3. **Niente screenshot di WhatsApp** negli articoli: i passi dentro WhatsApp si descrivono a parole, con le etichette esatte.
-4. **I nove articoli** della sitemap sono quelli del lancio.
+4. **Gli articoli** della sitemap sono quelli del lancio: otto, dopo la decisione 6.
 5. **Novità dalla 2.0** in poi.
+6. **Il sito parla solo di iPhone e iPad** (06-12-2026, dopo l'approvazione): l'app è per iOS e non è dato sapere come si comporta con export fatti altrove. Nessun riferimento ad Android, nemmeno nei percorsi per dispositivo; tolto l'articolo sull'export da Android.
