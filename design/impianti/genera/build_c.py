@@ -109,7 +109,7 @@ CSS = '''<style>
   .card.card--open.files-card > .panel, .card.card--open.price-card > .panel { margin-top: 0; }
   .files-card > .panel, .price-card > .panel { height: var(--p-h); overflow: hidden; }
   .files-card > .panel { --p-h: 560px; padding: 48px 0 0; } .files-card .device { --dev-w: 280px; }
-  /* the free version: the top of the capture, its list of chats; the stage ends before the sheet with the price (prices are not written, fatti.md) */
+  /* the free version: the list at the free limit, three chats ready and the rest waiting, cut by the stage's lower edge like the files card */
   .price-card .panel { --p-h: 600px; padding: 48px 0 0; } .price-dev .device { --dev-w: 400px; }
   @media (max-width: 1023px) { .files-card, .price-card { margin-top: var(--s-7); } .price-card .panel { --p-h: 520px; } .price-dev .device { --dev-w: 340px; } }
   @media (max-width: 639px) { .files-card > .panel { --p-h: 320px; padding-top: 32px; } .files-card .device { --dev-w: 200px; } .price-card .panel { --p-h: 340px; padding-top: 32px; } .price-dev .device { --dev-w: 230px; } }
