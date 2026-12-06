@@ -46,3 +46,36 @@ Pagine lette con Chrome headless, perché il testo è caricato via JavaScript; f
 - **Destinazioni**: l'Help Center fa gli esempi Message, Save to Files, Notes. Il passo 5 li usa.
 - **I messaggi «visualizza una volta» non vengono esportati**: aggiunto.
 - **Backup ed export**: il backup ripristina la cronologia dentro WhatsApp; un export «can't be re-imported because it's a text file and not a backup file». La sezione «Export or backup» ora dice esattamente questo.
+
+---
+
+## Revisione dei testi degli altri modelli di pagina (#21, 06-12-2026)
+
+Testi in `design/testi/pagine.md`. Il revisore è un agente indipendente: ha ricevuto i testi, `docs/percorso.md` e la scheda dei fatti, non la conversazione. Venti osservazioni; quelle che affermano un fatto sono state controllate alla fonte.
+
+### Accolte
+1. **FAQ: aggiunte la ricerca e il MERGE**, le due ragioni per scaricare, che mancavano.
+2. **FAQ, import:** «Install Whatool first», “Without media” e “Edit Actions…” se “Import to Whatool” non c'è, come nell'articolo approvato.
+3. **Privacy, titolo:** «Your chats stay on your device» al posto di «never leave your device». La scheda dice che non vanno a un server, non che non lascino mai il dispositivo: chi tiene l'export in iCloud Drive lo smentirebbe.
+4. **Pagina di versione:** l'invito parla anche a chi l'app non ce l'ha. Un solo pulsante, perché il link all'App Store serve a entrambi.
+5. **Indice delle novità:** aggiunta la card dell'app, già prevista dalla mappa degli inviti.
+6. **FAQ:** la prima riga dice cos'è Whatool.
+7. **FAQ:** aggiunta la domanda sulla copia che resta dopo aver cancellato la chat in WhatsApp: è la ragione più urgente per esportare, e la FAQ non la diceva.
+8. **Privacy: aggiunto un invito ★.** Ci arriva dalla home chi sta valutando l'app. Aggiornata la struttura: §4 e §6, e `privacy` fra i `page_type`.
+9. **Indice della guida:** la card dice anche che Whatool cerca, non solo che apre.
+10. **404:** «Try one of these», con in testa l'articolo sull'export, la pagina più cercata.
+11. **FAQ, «Export chat» manca:** citata Advanced chat privacy, sostituita da Restricted chat ma ancora attiva dove era accesa (la formula del revisore, «called … in earlier versions», era imprecisa); il telefono principale; link all'articolo sull'export, che lo spiega.
+12. **Indice della guida:** «in a chat you've exported», perché «find old messages» non faccia pensare a un recupero di messaggi cancellati.
+13. **FAQ, chat di prova:** l'etichetta vera, “Try the sample chat”.
+14. **Privacy:** «not even the developer» al posto di «us», che la voce ammette solo nel supporto.
+16. **Pubblicità:** tolto «The ads pay for the free version», che non è nella scheda. *Verificato nel codice:* “Privacy options” riapre il modulo di consenso di Google e **compare solo dove la legge chiede il consenso**: il testo lo dice («where your region asks for consent to ads»).
+17. **Indice della guida:** «Purchases and help» al posto di «Account and help», perché l'app non ha account. Aggiornata la struttura.
+18. **Novità, description:** tolto il MERGE, che non è una novità di nessuna versione dalla 2.0.
+19. **Novità:** «On the App Store since 2014 and rebuilt in 2026».
+20. **Ripristino:** dove sta Settings (l'ingranaggio in «Your Chats») e cosa fare se l'app dice che non c'è niente da ripristinare (il messaggio esiste nell'app).
+
+### Respinte
+15. **Supporto, «Settings → “Version”»:** il revisore la riteneva citata a memoria. *Verificato:* la riga “Version” esiste nelle impostazioni (`SETTINGS…ROW_TEXT_LABEL.VERSION`); serve a chi scrive dall'email e non da “Bug report”. Resta, ed è nella scheda dei fatti.
+
+### Nota sul controllo automatico
+`copy-lint` conta sul file intero 5 frasi di contrasto («instead of», «isn't»…) contro un limite di 2. Il limite vale per pagina, e nessuna pagina ne ha più di 2: si ricontrolla pagina per pagina quando sono costruite.

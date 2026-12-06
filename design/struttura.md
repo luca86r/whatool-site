@@ -35,7 +35,7 @@ Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli ingle
   /en/guide/search-whatsapp-chat/            per parola, persona, data
   /en/guide/find-old-whatsapp-messages/
   /en/guide/merge-whatsapp-chats/
-  Account e aiuto
+  Acquisti e aiuto
   /en/guide/remove-ads-and-restore-purchases/
   /en/guide/troubleshooting/
 /en/faq/                           FAQ
@@ -101,7 +101,7 @@ Domande raggruppate (L'app · Privacy · Import · Acquisti), risposte brevi con
 Prima di scrivere (guida e FAQ più consultate) · email `whatool@lucarubin.com` con cosa includere (versione dell'app e di iOS, dispositivo, cosa è successo) · ripristino acquisti · segnalare un problema sui marchi.
 
 ### Privacy
-Due blocchi chiari: **l'app** (cosa tratta, link all'informativa iubenda) e **il sito** (#8), pulsante per le preferenze cookie. In testa la frase che conta: le chat non lasciano il dispositivo.
+Due blocchi chiari: **l'app** (cosa tratta, link all'informativa iubenda) e **il sito** (#8), pulsante per le preferenze cookie. Invito ★ dopo il blocco dell'app: ci arriva chi sta valutando l'app (#21). In testa la frase che conta: le chat non lasciano il dispositivo.
 
 ### Note legali
 Marchi (WhatsApp e LINE dei rispettivi titolari, nessuna affiliazione) · licenza del repository · crediti · autore e contatto.
@@ -130,9 +130,9 @@ Ogni link all'App Store è `https://apps.apple.com/app/id818579485?pt=<provider>
 | Barra fissa su iPhone (ogni pagina) | `sticky` | `en-<page_type>-sticky` |
 | Header «Get the app» | `header` | `en-<page_type>-header` |
 | QR code | `qr` | `en-<page_type>-qr` |
-| Indice guida, FAQ, novità, 404 | `card` / `close` | `en-<page_type>-close` |
+| Indice guida, FAQ, novità, privacy, 404 | `card` / `close` | `en-<page_type>-close` |
 
-`page_type` ∈ `home`, `guide`, `faq`, `news`, `support`, `404`. Il dettaglio per singolo articolo lo dà GA4 (URL della pagina); il token resta per tipo, per non superare i 40 caratteri. Lo Smart App Banner non accetta un token: i suoi download si distinguono al più come provenienza web, non per posizione.
+`page_type` ∈ `home`, `guide`, `faq`, `news`, `support`, `privacy`, `404`. Il dettaglio per singolo articolo lo dà GA4 (URL della pagina); il token resta per tipo, per non superare i 40 caratteri. Lo Smart App Banner non accetta un token: i suoi download si distinguono al più come provenienza web, non per posizione.
 
 ## 7. Regole di contenuto che la struttura impone
 
