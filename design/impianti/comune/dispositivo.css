@@ -1,0 +1,16 @@
+/* The device frame around a capture of the app (whatool-swift#537; docs/percorso.md, «Il sito segue l'app»).
+   The frame comes from the device, never from the interface: its proportions are the device's screen, the capture
+   fills it from the top (object-fit: cover), and nothing is drawn over the capture. A new capture with the same name
+   goes in without touching the layout. Size it with --dev-w (width) or with a height: aspect-ratio does the rest. */
+.device { --bezel: 2.4%; position: relative; display: block; margin: 0; padding: var(--bezel); flex: none;
+  width: var(--dev-w, 300px); max-width: 100%; aspect-ratio: 1 / 2.116;
+  background: #161816; border-radius: 14.3% / 6.76%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 0 0 1px rgb(0 0 0 / .55), 0 40px 80px -30px rgb(0 0 0 / .75); }
+.device > img, .device > video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #000;
+  border-radius: 12.5% / 5.75%; }
+/* iPad Pro 13": a 2064 x 2752 screen, a thinner bezel, smaller corners */
+.device--ipad { --bezel: 2%; aspect-ratio: 1 / 1.32; border-radius: 4.3% / 3.26%; }
+.device--ipad > img, .device--ipad > video { border-radius: 2.4% / 1.8%; }
+/* a capture that carries the whole of a stage: the device stands in the middle, cut by the stage's lower edge, which fades */
+.stage-device { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; padding-top: var(--stage-top, 56px);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }

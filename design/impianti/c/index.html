@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exported WhatsApp chat viewer for iPhone and iPad | Whatool</title>
+<meta name="description" content="Open the chats you export from WhatsApp on iPhone and iPad and search them by word, sender or date. Free, and your chats stay on your device.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exported WhatsApp chat viewer for iPhone and iPad | Whatool">
+<meta property="og:description" content="Open the chats you export from WhatsApp and search them by word, sender or date.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=818579485">
+<link rel="icon" href="../comune/icona-whatool.png" type="image/png">
+<meta name="theme-color" content="#0b0d0a">
+<!-- <link rel="canonical" href="https://whatool.lucarubin.com/en/"> : al dominio definitivo (#18) -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0b0d0a; --p-surface: #1a1d18; --p-ink: #f2f4ef; --p-muted: #a3ab9e;
+  --p-accent: #46c832; --p-accent-ink: #0b0d0a; --p-action: #46c832; --p-action-ink: #0b0d0a;
+  --p-inv-bg: #f2f4ef; --p-inv-surface: #dfe1dc; --p-inv-ink: #0b0d0a; --p-inv-muted: #575a56;
+  --p-inv-accent: #0b0d0a; --p-inv-accent-ink: #f2f4ef; --p-inv-action: #0b0d0a; --p-inv-action-ink: #f2f4ef;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+<link rel="stylesheet" href="../comune/whatool-ui.css">
+<link rel="stylesheet" href="../comune/dispositivo.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/marquee-row/moment.js">
+<style>
+  .nav__logo img { width: 28px; height: 28px; border-radius: 7px; }
+  :is(a, button, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .section-lead, .section-link { margin-top: var(--s-5); } .section-lead + p { margin-top: var(--s-4); }
+  .menu-ui { padding: 16px 16px 0; display: grid; gap: 8px; } .menu-ui .wt-search { background: transparent; padding: 0; }
+  /* hero: the collage on a dark stage, the iPhone searching, the share sheet laid over its corner */
+  .hero__proof { margin-top: var(--s-5); color: var(--ink); font-size: var(--t-small); }
+  .hero__qr { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-6); }
+  .hero__qr img { width: 80px; height: 80px; border-radius: 10px; background: #fff; padding: 4px; } .hero__qr p { max-width: 16ch; }
+  .hero__art { background: radial-gradient(70% 60% at 30% 20%, color-mix(in oklab, var(--accent) 30%, var(--bg)), transparent 70%), radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--accent) 12%, var(--surface)), transparent 70%), var(--surface); }
+  .hero__art > .ly-piece--main.phone-piece { width: auto; left: 8%; bottom: var(--s-7); background: none; overflow: visible; border-radius: 0; }
+  .hero__art .phone-piece .device { height: 100%; width: auto; }
+  .hero__art > .ly-piece--note { right: var(--s-5); bottom: var(--s-7); width: 180px; z-index: 2; background: none; overflow: visible; }
+  .hero__art .ly-piece--note .device { width: 100%; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .hero__qr { display: none; } .hero__art > .ly-piece--note { display: none; } }
+  @media (max-width: 1023px) { .hero__qr { display: none !important; } .hero__art > .ly-piece--note { display: none; } .hero__art > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); } .footer__legal { justify-content: flex-start; } }
+  @media (max-width: 639px) { .hero .btn--secondary { display: none; }
+    .hero__art { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+    .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
+    .hero__art .phone-piece .device { width: 100%; height: auto; } }
+  /* how: one stage holding the three screens of the flow, the three steps under it */
+  .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+  .flow::before { display: none; }
+  .flow { padding: 0; column-gap: 0; }
+  .flow__cell { grid-row: 1; width: 100%; height: 100%; display: flex; justify-content: center; padding-top: 40px; overflow: hidden; }
+  .flow .device { --dev-w: 250px; }
+  .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } .flow > :nth-child(3) { grid-column: 3; }
+  @media (max-width: 1023px) { .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } }
+  @media (max-width: 639px) { .flow > :nth-child(1) { grid-column: 1; } }
+  .flow-steps { list-style: none; margin: var(--s-6) 0 0; padding: 0; counter-reset: f; }
+  .flow-steps li { counter-increment: f; display: grid; gap: var(--s-2); }
+  .flow-steps li::before { content: "0" counter(f); font: 500 var(--t-small)/1 var(--font-mono); color: var(--accent); }
+  .flow-steps h3 { font-size: var(--t-lead); font-weight: 600; }
+  @media (max-width: 1023px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 420px; } .flow > :nth-child(3) { display: none; } }
+  @media (max-width: 639px) { .flow { grid-template-columns: 1fr; height: 300px; } .flow__cell { padding-top: 28px; } .flow > :nth-child(2) { display: none; } .flow-steps { row-gap: var(--s-5); } }
+  /* phone frames */
+  .frame.stage-device { display: flex; justify-content: center; padding-top: 56px; -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
+  .frame.stage-device { height: 600px; overflow: hidden; } .frame.stage-device .device { --dev-w: min(320px, 72%); }
+  @media (max-width: 1023px) { .frame.stage-device { height: 560px; padding-top: 48px; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .frame.stage-device { height: 380px; padding-top: 32px; } .frame.stage-device .device { --dev-w: 220px; } }
+  /* keep and price: the files and the free version on open cards */
+  .card.card--open.files-card > .panel, .card.card--open.price-card > .panel { margin-top: 0; }
+  .files-card > .panel, .price-card > .panel { height: var(--p-h); overflow: hidden; }
+  .files-card > .panel { --p-h: 560px; padding: 48px 0 0; } .files-card .device { --dev-w: 280px; }
+  /* the free version: the list at the free limit, three chats ready and the rest waiting, cut by the stage's lower edge like the files card */
+  .price-card .panel { --p-h: 600px; padding: 48px 0 0; } .price-dev .device { --dev-w: 400px; }
+  @media (max-width: 1023px) { .files-card, .price-card { margin-top: var(--s-7); } .price-card .panel { --p-h: 520px; } .price-dev .device { --dev-w: 340px; } }
+  @media (max-width: 639px) { .files-card > .panel { --p-h: 320px; padding-top: 32px; } .files-card .device { --dev-w: 200px; } .price-card .panel { --p-h: 340px; padding-top: 32px; } .price-dev .device { --dev-w: 230px; } }
+  /* the menu cards: the top of a capture */
+  .menu-card .panel.stage-device, .menu-card .panel:has(> .stage-device) { overflow: hidden; }
+  .menu-card .panel:has(> .menu-dev) { position: relative; }
+  .menu-dev { --stage-top: 14px; position: absolute; inset: 0; } .menu-dev .device { --dev-w: 150px; }
+  @media (max-width: 1279px) { #keep, #search { --g-screen: 100svh; align-content: start; } }
+  /* questions */
+  .store-card { display: flex; gap: var(--s-5); align-items: center; margin-top: var(--s-7); padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+  .store-card img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
+  .store-card b { display: block; font-weight: 600; font-size: var(--t-card); }
+  .store-card span { display: block; font-size: var(--t-small); color: var(--muted); }
+  #faq .faq__item p { font-size: var(--t-lead); line-height: 1.5; }
+  /* the close: on the lit slab, the app's green button, the ten languages running under it */
+  .footer--statement.closing { padding-top: var(--s-8); }
+  @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  .close__langs { margin-top: var(--s-7); min-width: 0; max-width: 100%; }
+  footer.closing > .wrap > *, .closing__cta { min-width: 0; }
+  .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
+  @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
+</style>
+<body>
+<!-- type: software (an iPhone and iPad app; site-kind software)
+     deal: hero collage (dealt; its h1 holds 48 characters and the approved h1 has 44), nav centre, close type,
+           footer statement (the lit slab), rhythm space, buttons pill (re-dealt: solid was B's), mark: the app icon, radius round
+     palette: dealt for the trade, dark: a near-black ground #0b0d0a, light ink #f2f4ef, the app's brand green #46c832 as the
+           accent and the action; type Manrope + JetBrains Mono at scale 0.97. The app's own dark mode in every screen
+     grounds (pick.mjs, dark; the first deal gave the hero bg-field, which is B's: dealt again): search bg-band, keep bg-dots
+     moment: marquee-row, the app's ten languages running under the closing button
+     plan, at 1440x900: hero 1 · how (the flow) 1 · privacy 1 · search (band) 1 · merge 1 · keep 1 · price 1 · faq 1 · footer 1 -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="../comune/icona-whatool.png" alt="" width="28" height="28">Whatool</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="guida.html">Guide <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="guida.html">
+              <div class="panel"><div class="stage-device menu-dev"><figure class="device device--iphone"><img src="../catture/importa__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
+              <span class="t-card">Export a chat on iPhone</span>
+              <span class="t-small muted">Tap the name, then “Export chat”</span>
+            </a>
+            <a class="menu-card span-4" href="#how">
+              <div class="panel"><div class="stage-device menu-dev"><figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
+              <span class="t-card">Open an exported chat</span>
+              <span class="t-small muted">From the share sheet or Files</span>
+            </a>
+            <a class="menu-card span-4" href="#search">
+              <div class="panel"><div class="stage-device menu-dev"><figure class="device device--iphone"><img src="../catture/filtri__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
+              <span class="t-card">Search a chat</span>
+              <span class="t-small muted">By word, sender or date</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="mailto:whatool@lucarubin.com">Support</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-home-header&amp;mt=8">Get Whatool free</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Viewer for exported WhatsApp chats on iPhone</h1>
+        <p class="hero__lead">Open the file WhatsApp gives you when you export a chat, then search years of messages by word, sender or date, even with no connection.</p>
+        <!-- the primary stands in for Apple's official "Download on the App Store" badge, which goes in at #4 -->
+        <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-home-hero&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="guida.html">See how to export a chat</a></div>
+        <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
+        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool in dark mode on iPhone: the Family chat searched for beach, four messages found across two years, each match highlighted; beside it, the iPhone share sheet with Import to Whatool">
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
+          <figure class="device device--iphone"><img src="../catture/cerca-chat__iPhone18ProMax.jpg" width="780" height="1694" alt="" fetchpriority="high" decoding="async"></figure>
+        </div>
+        <div class="ly-piece ly-piece--note" aria-hidden="true">
+          <figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">From WhatsApp to Whatool in three steps</h2>
+      <div class="frame frame--lit flow" role="img" aria-label="The three steps on iPhone: the share sheet with Import to Whatool, the Family chat imported at the top of the list, and the search filters for people and period">
+        <div class="flow__cell"><figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
+        <div class="flow__cell"><figure class="device device--iphone"><img src="../catture/lista__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
+        <div class="flow__cell"><figure class="device device--iphone"><img src="../catture/filtri__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
+      </div>
+      <ol class="grid flow-steps"><li class="span-4"><h3>Export the chat</h3><p>In WhatsApp, open the chat, tap its name, then “Export chat”. Pick “Without media”: Whatool reads the text.</p></li><li class="span-4"><h3>Send it to Whatool</h3><p>With Whatool installed, tap “Import to Whatool” in the share sheet. Whatool imports the chat by itself.</p></li><li class="span-4"><h3>Search it</h3><p>Type a word, pick a sender or set a range of dates. Whatool highlights every match in the chat.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="privacy-h">Your chats stay on your iPhone</h2>
+          <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account and opens your chats with no connection. The free version shows ads; your messages are never part of them.</p>
+          <p class="section-link"><a class="link" href="#faq">Read the privacy details</a></p>
+        </div>
+        <div class="frame frame--lit frame--split stage-device span-6 start-7">
+          <figure class="device device--iphone"><img src="../catture/senza-rete__iPhone18ProMax.jpg" width="780" height="1694" alt="Whatool on an iPhone with no connection, the Family chat searched for beach" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-band bg-bleed" id="search" aria-labelledby="search-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="search-h">Search by word, sender and date</h2>
+          <p class="t-lead section-lead">Filters combine, so one search can ask for every message one person sent in June 2019 that mentions “keys”. Jump straight to a day instead of scrolling back through years.</p>
+          <p>Search one chat, or all of them at once.</p>
+        </div>
+        <div class="frame frame--split stage-device span-6 start-7">
+          <figure class="device device--iphone"><video data-app-video src="../catture/video-cerca__iPhone18ProMax.mp4" poster="../catture/video-cerca__iPhone18ProMax.jpg" width="720" height="1564" muted loop playsinline preload="none" aria-label="Recording of Whatool on iPhone: beach typed in the search of the Family chat, the matches highlighted as they appear"></video></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="merge" aria-labelledby="merge-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="merge-h">MERGE puts several chats on one timeline</h2>
+          <p class="t-lead section-lead">A trip planned in the group chat, in a side chat and with your sister reads as one conversation, in order. Every message keeps the sender and the time written in the export.</p>
+        </div>
+        <div class="frame frame--lit frame--square stage-device span-6 start-7">
+          <figure class="device device--iphone"><video data-app-video src="../catture/video-merge__iPhone18ProMax.mp4" poster="../catture/video-merge__iPhone18ProMax.jpg" width="720" height="1564" muted loop playsinline preload="none" aria-label="Recording of Whatool on iPhone: two chats chosen with MERGE, then read as one timeline"></video></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-dots" id="keep" aria-labelledby="keep-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="keep-h">A copy that outlives the phone</h2>
+          <p class="t-lead section-lead">Export the chats you want to keep before you change phone or clear them. Keep the file in Files or iCloud Drive, and Whatool opens it on any iPhone or iPad, years later.</p>
+        </div>
+        <div class="card card--open span-6 start-7 files-card">
+          <div class="panel stage-device"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer" loading="lazy" decoding="async"></figure></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="price" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="price-h">Free with 3 chats, purchases for more</h2>
+          <p class="t-lead section-lead">The free version keeps up to 3 chats and shows ads. In-app purchases remove the ads, lift the chat limit and lift the MERGE limit; the App Store shows the prices in your currency.</p>
+          <p class="section-lead">Not ready to export? The app comes with a sample chat to try first.</p>
+        </div>
+        <div class="card card--open span-6 start-7 price-card">
+          <div class="panel stage-device price-dev"><figure class="device device--iphone"><img src="../catture/gratis__iPhone18ProMax.jpg" width="780" height="1694" alt="The free version of Whatool: three chats ready to open, the others waiting for the chat limit to be lifted" loading="lazy" decoding="async"></figure></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="faq-h">Questions about Whatool</h2>
+          <p class="section-link"><a class="link" href="mailto:whatool@lucarubin.com">See all questions</a></p>
+          <div class="store-card" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free with in-app purchases">
+            <img src="../comune/icona-whatool.png" alt="" width="96" height="96">
+            <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free · In-App Purchases</span><span>iPhone and iPad · 10 languages</span></div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7"><div class="faq__item"><h3>Do my chats leave my phone?</h3><p>No. Whatool imports and reads them on your iPhone or iPad, and uploads none of them.</p></div><div class="faq__item"><h3>Can I see photos and voice notes?</h3><p>No. Whatool reads the text of your messages, which is why “Without media” is the export to choose.</p></div><div class="faq__item"><h3>Can Whatool open my WhatsApp backup on iCloud?</h3><p>No. It opens chats you export from WhatsApp, one chat at a time. Your iCloud backup stays as it is.</p></div><div class="faq__item"><h3>Is Whatool made by WhatsApp?</h3><p>No. Whatool is an independent app by Luca Rubin. It opens WhatsApp and LINE exports, and is not affiliated with either.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Your old chats, searchable on iPhone</h2>
+        <p>Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-home-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="close__langs" data-moment="marquee-row" data-moment-opts='{"speed": 30}' aria-label="The ten languages of Whatool">
+        <ul class="mo-mq__track"><li>English</li><li>Italiano</li><li>Deutsch</li><li>Español</li><li>Français</li><li>Português</li><li>Türkçe</li><li>Tiếng Việt</li><li>Bahasa Indonesia</li><li><span lang="ar">العربية</span></li></ul>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="../comune/icona-whatool.png" alt="" width="28" height="28">Whatool</a>
+          <p class="footer__lede">Read and search exported WhatsApp and LINE chats on iPhone and iPad.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Guide</h3><ul><li><a href="guida.html">Export on iPhone</a></li><li><a href="#how">Open an export</a></li><li><a href="#search">Search a chat</a></li><li><a href="#merge">MERGE chats</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="mailto:whatool@lucarubin.com">Support</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Whatool</h3><ul><li><a href="#contact">News</a></li><li><a href="https://www.lucarubin.com">lucarubin.com</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="#privacy">Privacy</a></li><li><a href="#contact">Legal</a></li><li><a href="#contact">Cookie settings</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Luca Rubin</span>
+        <span>WhatsApp and LINE are trademarks of their owners; Whatool is not affiliated with them.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-home-sticky&amp;mt=8">Get Whatool free</a>
+</nav>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
+<script type="module" src="../comune/barra.js"></script>
+<script type="module" src="../comune/video.js"></script>
+</body>
+</html>

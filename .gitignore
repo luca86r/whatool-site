@@ -1,0 +1,8 @@
+.DS_Store
+
+# File di lavoro della skill taste negli impianti (#5): profili di Chrome, schermate, risultati dei controlli.
+# Restano nel repository le deroghe (waivers.json) e le storie delle estrazioni (design/impianti/.taste-skill).
+design/impianti/*/.taste-skill/*
+!design/impianti/*/.taste-skill/waivers.json
+
+__pycache__/

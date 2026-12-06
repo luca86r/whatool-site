@@ -1,0 +1,44 @@
+"""Le catture dell'app per gli impianti (#5, whatool-swift#537).
+
+Le catture le produce il progetto Swift e restano nel suo perimetro (sito/catture/ del repository
+dell'app). Questo script le va a prendere lì e ne ricava le versioni per il web in
+design/impianti/catture/, con gli stessi nomi: una cattura nuova con lo stesso nome entra nella
+pagina senza toccare il layout (docs/percorso.md, «Il sito segue l'app»).
+
+    python3 catture.py [<cartella delle catture>]
+
+Senza argomento legge ../whatool/sito/catture accanto al repository del sito.
+PNG -> JPEG alla larghezza che serve (iPhone 780 px, il doppio della cornice più larga; iPad 1200 px).
+MP4 -> MP4 H.264 senza audio a 720 px, più l'immagine di attesa (il primo fotogramma) in JPEG.
+Copia anche il manifesto, che dice da quale versione dell'app vengono.
+"""
+import json, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+SRC = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.normpath(os.path.join(SITE, '..', 'whatool', 'sito', 'catture'))
+OUT = os.path.join(HERE, '..', 'catture')
+WIDTH = {'iPhone18ProMax': 780, 'iPadPro13M5': 1200}
+
+def run(*a):
+    subprocess.run(a, check=True)
+
+def main():
+    man = json.load(open(os.path.join(SRC, 'manifest.json')))
+    os.makedirs(OUT, exist_ok=True)
+    for f in man['files']:
+        name, ext = os.path.splitext(f)
+        dev = name.split('__')[1]
+        w = WIDTH.get(dev, 780)
+        src = os.path.join(SRC, f)
+        if ext == '.png':
+            run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'scale={w}:-2:flags=lanczos', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
+        elif ext == '.mp4':
+            run('ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf', 'scale=720:-2:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
+                '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(OUT, name + '.mp4'))
+            run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=720:-2:flags=lanczos', '-frames:v', '1', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
+    json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2, ensure_ascii=False)
+    print(f"{len(man['files'])} catture da {SRC} (app {man.get('app_version')}, {man.get('generated')})")
+
+if __name__ == '__main__':
+    main()

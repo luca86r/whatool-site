@@ -55,7 +55,8 @@ File tecnici, generati: `sitemap-index.xml` con le alternative di lingua, `robot
 ## 3. Navigazione
 
 - **Header:** logo Whatool → home · Guide · FAQ · Support · pulsante «Get Whatool free» (sul desktop porta al badge con il QR, su iPhone all'App Store). News sta nel footer: serve a chi già conosce l'app, non a chi arriva.
-- **Footer:** colonne Guide (gli articoli principali), Help (FAQ, Support, Restore purchases), About (News, Press, lucarubin.com), riga legale (Privacy, Legal, preferenze cookie, ©), selettore della lingua.
+- **Footer:** colonne Guide (gli articoli principali), Help (FAQ, Support), About (News, lucarubin.com), riga legale (Privacy, Legal, preferenze cookie, ©), selettore della lingua. Il ripristino degli acquisti sta nella guida e nella FAQ, non nel footer: come voce isolata non si capisce (#5). Press entra quando c'è il press kit (#17).
+- **Nessun link verso una pagina che non esiste:** una voce entra nel menu o nel footer con la sua pagina, e la build controlla i link rotti (#5).
 - **Collegamenti trasversali:** ogni articolo rimanda a 2–3 articoli vicini nel percorso (export → open → search); le FAQ rimandano agli articoli; la home ai tre articoli di «Come funziona».
 
 ## 4. Modelli di pagina

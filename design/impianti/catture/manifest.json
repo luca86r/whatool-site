@@ -1,0 +1,28 @@
+{
+  "app_version": "3.0 (in sviluppo)",
+  "commit": "bd563305",
+  "note": "Catture di develop, build Debug: la struttura nuova della 3.0, non ancora pubblicata. Sullo Store c'è la 2.5, con l'interfaccia di prima. Si rifanno quando uno schermo fotografato cambia.",
+  "generated": "2026-12-06",
+  "appearance": "dark",
+  "language": "en-US",
+  "files": [
+    "cerca-chat__iPadPro13M5.png",
+    "cerca-chat__iPhone18ProMax.png",
+    "cerca-tutte__iPhone18ProMax.png",
+    "chat__iPhone18ProMax.png",
+    "condividi__iPhone18ProMax.png",
+    "file__iPhone18ProMax.png",
+    "filtri__iPhone18ProMax.png",
+    "gratis__iPhone18ProMax.png",
+    "guida-export__iPhone18ProMax.png",
+    "importa__iPhone18ProMax.png",
+    "lista__iPhone18ProMax.png",
+    "merge-scelta__iPhone18ProMax.png",
+    "merge__iPhone18ProMax.png",
+    "senza-rete__iPhone18ProMax.png",
+    "video-cerca__iPhone18ProMax.mp4",
+    "video-importa__iPhone18ProMax.mp4",
+    "video-merge__iPhone18ProMax.mp4"
+  ],
+  "skipped": {}
+}

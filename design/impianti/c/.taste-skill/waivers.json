@@ -1,0 +1,27 @@
+[
+  {
+    "check": "copy-fact",
+    "target": "h1#hero-h",
+    "reason": "the first screen names the platforms, iPhone and iPad, in the h1 and the proof line; the checker's platform list holds iOS and iPadOS but not the device names. The copy is approved (#20)"
+  },
+  {
+    "check": "copy-headings",
+    "target": "Send it to Whatool",
+    "reason": "headings from the approved copy (#20), reviewed for conversion by an independent agent: the three step titles and the section heads are Luca's chosen words"
+  },
+  {
+    "check": "row-lines",
+    "target": ".close__langs",
+    "reason": "the kit's own marquee-row moment: the ten languages run in a loop and its rail fades them out at both edges by design; at rest (reduced motion, no script) they wrap into a plain row"
+  },
+  {
+    "check": "flush",
+    "target": ".mo-io__cover",
+    "reason": "the kit's own iris-opens moment: the cover is the stage panel in the previous ground, inset by the gutter by design; it holds no text and leaves once the disc has opened"
+  },
+  {
+    "check": "contrast",
+    "target": "p.section-link > a.link \"See all questions\"",
+    "reason": "at 390 the phone action bar, fixed to the bottom of the screen, passes over this link while the page scrolls; at rest the link sits on the plain dark ground of #faq"
+  }
+]
