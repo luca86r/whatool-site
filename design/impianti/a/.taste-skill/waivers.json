@@ -1,0 +1,4 @@
+[
+  { "check": "copy-fact", "target": "h1#hero-h", "reason": "the first screen names the platforms, iPhone and iPad, in the h1 and the fact line; the checker's platform list holds iOS and iPadOS but not the device names. The copy is approved (#20)" },
+  { "check": "copy-headings", "target": "Send it to Whatool", "reason": "headings from the approved copy (#20), reviewed for conversion by an independent agent: the three step titles and the section heads are Luca's chosen words" }
+]

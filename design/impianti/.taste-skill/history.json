@@ -1,0 +1,50 @@
+{
+  "palettes": [],
+  "types": [],
+  "dealt": [
+    "familjen",
+    "outfit",
+    "geist",
+    "host",
+    "schibsted",
+    "epilogue",
+    "host",
+    "urbanist",
+    "bricolage",
+    "manrope",
+    "onest",
+    "mona"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-06T11:41:01.319Z",
+      "seed": "6f96d53b"
+    },
+    {
+      "id": "liquid-type",
+      "at": "2026-12-06T11:41:01.319Z",
+      "seed": "6f96d53b"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-06T11:41:01.360Z",
+      "seed": "c91bfdc5"
+    },
+    {
+      "id": "counter-rolls",
+      "at": "2026-12-06T11:41:01.360Z",
+      "seed": "c91bfdc5"
+    },
+    {
+      "id": "marquee-row",
+      "at": "2026-12-06T11:41:01.399Z",
+      "seed": "b3ccbbb9"
+    },
+    {
+      "id": "counter-rolls",
+      "at": "2026-12-06T11:41:01.399Z",
+      "seed": "b3ccbbb9"
+    }
+  ]
+}

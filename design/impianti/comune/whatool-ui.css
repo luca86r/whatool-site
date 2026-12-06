@@ -1,0 +1,136 @@
+/* L'interfaccia di Whatool come HTML vivo, per i tre impianti (#5).
+   Token presi dal prototipo dell'app (whatool-swift/design/prototipo/prototipo-whatool.html, --a-*),
+   chiaro e scuro; disposizione dagli screenshot di fastlane (ricerca, elenco su iPad).
+   Il colore del mittente viola (--s2) non si usa: la skill taste vieta il viola. */
+
+.wt {
+  --a-brand: #46c832; --a-on-brand: #0f3a0b; --a-tint: #2a7a1f; --a-avatar: #3a9c37;
+  --a-surface: #ffffff; --a-grouped: #ededed; --a-chat: #ffffff; --a-sep: #c7c7cc; --a-ink: #000000; --a-ink2: #636366;
+  --a-in: #e5e5ea; --a-out: #d7f5cf; --a-on-out: #000000; --a-sys: #d1e5ff; --a-on-sys: #000000;
+  --a-tok: #d9e7d7; --a-on-tok: #0f3a0b; --a-field: #f2f2f4; --a-hl: #ff8000; --a-on-hl: #000000;
+  --a-banner1: #d8d8dc; --a-banner2: #e5e5ea;
+  --s1: #900000; --s3: #005690; --s4: #903f00;
+  font-family: var(--font-text, system-ui), sans-serif; color: var(--a-ink); font-size: 14px; line-height: 1.3;
+  -webkit-font-smoothing: antialiased; text-align: left;
+}
+.wt--dark {
+  --a-brand: #26701c; --a-on-brand: #f5f5f5; --a-tint: #4eb04c; --a-avatar: #4eb04c;
+  --a-surface: #1c1c1e; --a-grouped: #000000; --a-chat: #000000; --a-sep: #38383a; --a-ink: #ffffff; --a-ink2: #98989d;
+  --a-in: #2c2c2e; --a-out: #1f6416; --a-on-out: #ffffff; --a-sys: #1c2a3d; --a-on-sys: #d1e5ff;
+  --a-tok: #253726; --a-on-tok: #d7f5cf; --a-field: #2c2c2e; --a-hl: #ff9f0a; --a-on-hl: #000000;
+  --a-banner1: #2c2c2e; --a-banner2: #3a3a3c;
+  --s1: #e48b8b; --s3: #7bb7e0; --s4: #e0a77b;
+}
+
+/* ---------- iPhone: un .device di 280 x 570, cornice di 8px, raggio 40 ---------- */
+.wt-phone { width: var(--wt-w, 280px); height: var(--wt-h, 570px); flex: none; padding: 8px; border-radius: 44px; background: #121412;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 30px 60px -30px rgb(0 0 0 / .45); }
+.wt-screen { position: relative; height: 100%; border-radius: 36px; overflow: hidden; background: var(--a-chat); display: flex; flex-direction: column; }
+.wt-top { background: var(--a-brand); color: var(--a-on-brand); padding: 10px 14px 10px; flex: none; }
+.wt-status { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 13px; padding: 2px 10px 10px; }
+.wt-status svg { height: 11px; width: auto; fill: currentColor; }
+.wt-status .wt-ind { display: inline-flex; gap: 5px; align-items: center; }
+.wt-bar { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; gap: 8px; }
+.wt-bar b { text-align: center; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-round { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .28); }
+.wt-round svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.wt-search { display: flex; align-items: center; gap: 8px; padding: 8px 10px 4px; background: var(--a-surface); flex: none; }
+.wt-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 16px; background: var(--a-field); color: var(--a-ink); font-size: 14px; white-space: nowrap; overflow: hidden; }
+.wt-field svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.wt-field .ph { color: var(--a-ink2); }
+.wt-field .q { display: inline-flex; }
+.wt-filter { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1.6px solid var(--a-tint); display: grid; place-items: center; }
+.wt-filter svg { width: 14px; height: 14px; stroke: var(--a-tint); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.wt-count { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 14px 4px; background: transparent; color: var(--a-ink2); font-size: 13px; flex: none; }
+.wt-count .wt-link { color: var(--a-tint); font-weight: 500; }
+.wt-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 10px 4px; background: var(--a-surface); flex: none; }
+.wt-chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--a-tok); color: var(--a-on-tok); font-weight: 600; font-size: 12px; white-space: nowrap; }
+
+.wt-chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 16px; background: var(--a-chat);
+  -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.wt-day { align-self: center; background: var(--a-sys); color: var(--a-on-sys); border-radius: 6px; font-size: 12px; padding: 2px 8px; margin: 4px 0 0; }
+.wt-b { max-width: 82%; border-radius: 16px; padding: 6px 10px; font-size: 14px; line-height: 1.32; }
+.wt-b.in { align-self: flex-start; background: var(--a-in); color: var(--a-ink); border-bottom-left-radius: 5px; }
+.wt-b.out { align-self: flex-end; background: var(--a-out); color: var(--a-on-out); border-bottom-right-radius: 5px; }
+.wt-who { display: block; font-size: 12px; font-weight: 700; color: var(--a-ink2); }
+.wt-who.s1 { color: var(--s1); } .wt-who.s3 { color: var(--s3); } .wt-who.s4 { color: var(--s4); }
+.wt-tm { float: right; margin: 5px 0 0 8px; font-size: 11px; color: var(--a-ink2); }
+.wt-b.out .wt-tm { color: inherit; opacity: .7; }
+.wt-tag { display: block; font-size: 11px; font-weight: 600; color: var(--a-ink2); margin-bottom: 1px; }
+.wt mark { background: var(--a-hl); color: var(--a-on-hl); font-weight: 700; border-radius: 2px; padding: 0 1px; }
+/* the torn edge between two results: messages skipped */
+.wt-cut { height: 10px; margin: 2px -10px; flex: none;
+  background: linear-gradient(135deg, var(--a-chat) 25%, transparent 25%) -5px 0 / 10px 10px, linear-gradient(225deg, var(--a-chat) 25%, transparent 25%) -5px 0 / 10px 10px, var(--a-in); }
+
+/* ---------- elenco delle chat ---------- */
+.wt-list { flex: 1; min-height: 0; overflow: hidden; background: var(--a-grouped); }
+.wt-sec { padding: 12px 14px 4px; color: var(--a-ink2); font-size: 12px; }
+.wt-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; background: var(--a-surface); border-bottom: 1px solid color-mix(in srgb, var(--a-sep) 55%, transparent); }
+.wt-row.is-on { background: color-mix(in srgb, var(--a-brand) 18%, var(--a-surface)); }
+.wt-av { width: 34px; height: 34px; border-radius: 50%; background: var(--a-avatar); display: grid; place-items: center; }
+.wt-av svg { width: 18px; height: 18px; fill: #fff; }
+.wt-row b { display: block; font-weight: 400; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-row small { display: block; font-size: 12px; color: var(--a-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-row time { font-size: 12px; color: var(--a-ink2); }
+.wt-ck { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--a-ink2); display: grid; place-items: center; }
+.wt-ck.on { background: var(--a-tint); border-color: var(--a-tint); }
+.wt-ck.on svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 2.4; fill: none; }
+.wt-banner { flex: none; height: 52px; display: grid; place-items: center; font-size: 12px; color: var(--a-ink2);
+  background: repeating-linear-gradient(45deg, var(--a-banner1) 0 6px, var(--a-banner2) 6px 12px); }
+
+/* ---------- iPad: la finestra con l'elenco accanto alla chat aperta ---------- */
+.wt-pad { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; border-radius: 18px; overflow: hidden; background: var(--a-surface);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .14), 0 30px 70px -36px rgb(0 0 0 / .45); }
+.wt-pad__top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 14px; background: var(--a-brand); color: var(--a-on-brand); font-size: 13px; }
+.wt-pad__top .wt-status { padding: 0; }
+.wt-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 18px; background: rgb(255 255 255 / .3); }
+.wt-seg span { padding: 5px 12px; border-radius: 15px; font-weight: 500; white-space: nowrap; }
+.wt-seg span.on { background: rgb(255 255 255 / .55); }
+.wt-pad__top .wt-sel { justify-self: end; padding: 5px 12px; border-radius: 15px; background: rgb(255 255 255 / .3); font-weight: 500; }
+.wt-pad__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 0; }
+.wt-pad__list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-right: 1px solid color-mix(in srgb, var(--a-sep) 70%, transparent); background: var(--a-grouped); }
+.wt-pad__list .wt-search { padding: 10px; }
+.wt-pad__chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--a-chat); }
+.wt-pad__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid color-mix(in srgb, var(--a-sep) 60%, transparent); background: var(--a-surface); }
+.wt-pad__head b { font-size: 15px; font-weight: 700; }
+.wt-pad__head small { color: var(--a-ink2); font-size: 12px; }
+
+/* ---------- foglio di condivisione di iOS, con «Import to Whatool» ---------- */
+.wt-sheet { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 8px 12px 14px; background: var(--a-grouped); border-radius: 14px 14px 0 0; }
+.wt-sheet__grab { align-self: center; width: 36px; height: 5px; border-radius: 3px; background: var(--a-sep); }
+.wt-file { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--a-surface); }
+.wt-file__ic { width: 36px; height: 44px; border-radius: 4px; background: linear-gradient(var(--a-sep) 0 0) 50% 6px / 2px 18px no-repeat, #e9e9ee; border: 1px solid color-mix(in srgb, var(--a-sep) 80%, transparent); position: relative; }
+.wt-file__ic::after { content: "ZIP"; position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 9px; font-weight: 700; color: #636366; letter-spacing: .02em; }
+.wt-file b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-file small { display: block; font-size: 12px; color: var(--a-ink2); }
+.wt-acts { display: grid; border-radius: 12px; overflow: hidden; background: var(--a-surface); }
+.wt-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; font-size: 14px; border-bottom: 1px solid color-mix(in srgb, var(--a-sep) 55%, transparent); }
+.wt-act:last-child { border-bottom: 0; }
+.wt-act img, .wt-act .gl { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+.wt-act .gl { display: grid; place-items: center; }
+.wt-act .gl svg { width: 18px; height: 18px; fill: none; stroke: var(--a-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.wt-act.is-on { background: color-mix(in srgb, var(--a-brand) 22%, var(--a-surface)); font-weight: 600; }
+.wt-act.is-link { color: var(--a-tint); }
+
+/* ---------- per gli articoli della guida: iOS di sistema, neutro, e Whatool; mai l'interfaccia di WhatsApp (struttura, decisione 3) ---------- */
+/* lo schermo velato dietro il foglio di condivisione */
+.ios-dim { position: relative; flex: 1; min-height: 0; background: color-mix(in srgb, var(--a-ink) 30%, var(--a-grouped)); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 48px; }
+/* il file dell'export aperto come testo, com'è prima di Whatool */
+.wt-txt { background: var(--a-surface); border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 48px -30px rgb(0 0 0 / .35); }
+.wt-txt__head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid color-mix(in srgb, var(--a-sep) 60%, transparent); font-size: 13px; }
+.wt-txt__head .wt-file__ic { width: 22px; height: 28px; } .wt-txt__head .wt-file__ic::after { font-size: 7px; bottom: 2px; }
+.wt-txt__head b { font-weight: 600; } .wt-txt__head small { margin-left: auto; color: var(--a-ink2); font-size: 12px; }
+.wt-txt__body { padding: 12px 14px 16px; font: 400 13px/1.6 var(--font-mono, ui-monospace), monospace; color: var(--a-ink); white-space: pre-wrap; word-break: break-word; }
+/* la pagina Help dell'app: i passi numerati */
+.wt-help { flex: 1; min-height: 0; overflow: hidden; background: var(--a-grouped); padding: 14px 12px; display: grid; gap: 8px; align-content: start; }
+.wt-help__t { font-size: 13px; font-weight: 600; color: var(--a-ink2); text-transform: uppercase; letter-spacing: .04em; padding: 0 6px 2px; }
+.wt-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 12px; background: var(--a-surface); font-size: 13px; line-height: 1.35; }
+.wt-step > span:first-child { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--a-tok); color: var(--a-on-tok); font-weight: 700; font-size: 13px; }
+/* i file in File: gli export tenuti da parte */
+.wt-files { display: grid; gap: 8px; }
+/* la scelta delle chat per MERGE: parole sulla barra, una spunta per riga */
+.wt-bar .wt-link-top { font-size: 14px; white-space: nowrap; }
+.wt-bar .wt-link-top b { font-size: 14px; font-weight: 600; }
+.wt-list--pick .wt-row { grid-template-columns: 34px minmax(0, 1fr) auto; }
+.wt-bar:has(.wt-link-top) { grid-template-columns: auto minmax(0, 1fr) auto; }
