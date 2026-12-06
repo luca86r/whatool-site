@@ -42,6 +42,7 @@
 </style>
 <link rel="stylesheet" href="../assets/ui/base.css">
 <link rel="stylesheet" href="../comune/whatool-ui.css">
+<link rel="stylesheet" href="../comune/dispositivo.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="../assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -59,21 +60,22 @@
   .hero__qr img { width: 80px; height: 80px; border-radius: 10px; background: #fff; padding: 4px; } .hero__qr p { max-width: 16ch; }
   .hero__art { background: radial-gradient(70% 60% at 30% 20%, color-mix(in oklab, var(--accent) 30%, var(--bg)), transparent 70%), radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--accent) 12%, var(--surface)), transparent 70%), var(--surface); }
   .hero__art > .ly-piece--main.phone-piece { width: auto; left: 8%; bottom: var(--s-7); background: none; overflow: visible; border-radius: 0; }
-  .hero__art .phone-piece .wt-chat > :nth-child(n+6) { display: none; }
-  .hero__art .phone-piece .wt-phone { height: 100%; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 40px 80px -30px rgb(0 0 0 / .8); }
-  .hero__art > .ly-piece--note { right: var(--s-5); bottom: var(--s-7); width: 250px; z-index: 2; background: none; overflow: visible; }
-  .hero__art .ly-piece--note .wt-sheet { border-radius: 18px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .06); }
+  .hero__art .phone-piece .device { height: 100%; width: auto; }
+  .hero__art > .ly-piece--note { right: var(--s-5); bottom: var(--s-7); width: 180px; z-index: 2; background: none; overflow: visible; }
+  .hero__art .ly-piece--note .device { width: 100%; }
   @media (min-width: 1024px) and (max-width: 1279px) { .hero__qr { display: none; } .hero__art > .ly-piece--note { display: none; } }
   @media (max-width: 1023px) { .hero__qr { display: none !important; } .hero__art > .ly-piece--note { display: none; } .hero__art > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); } .footer__legal { justify-content: flex-start; } }
-  @media (max-width: 639px) { .hero .btn--secondary { display: none; } .hero__art > .ly-piece--main.phone-piece { bottom: var(--s-5); } .hero__art .phone-piece :is(.wt-count, .wt-day) { display: none; } .hero__art .phone-piece .wt-chat { padding-top: 8px; } }
+  @media (max-width: 639px) { .hero .btn--secondary { display: none; }
+    .hero__art { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+    .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
+    .hero__art .phone-piece .device { width: 100%; height: auto; } }
   /* how: one stage holding the three screens of the flow, the three steps under it */
   .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
   .flow::before { display: none; }
   .flow { padding: 0; column-gap: 0; }
   .flow__cell { grid-row: 1; width: 100%; height: 100%; display: flex; justify-content: center; padding-top: 40px; overflow: hidden; }
-  .flow .wt-phone { --wt-h: 560px; }
-  .flow .wt-chat > :nth-child(n+6) { display: none; }
+  .flow .device { --dev-w: 250px; }
   .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } .flow > :nth-child(3) { grid-column: 3; }
   @media (max-width: 1023px) { .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } }
   @media (max-width: 639px) { .flow > :nth-child(1) { grid-column: 1; } }
@@ -84,21 +86,22 @@
   @media (max-width: 1023px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 420px; } .flow > :nth-child(3) { display: none; } }
   @media (max-width: 639px) { .flow { grid-template-columns: 1fr; height: 300px; } .flow__cell { padding-top: 28px; } .flow > :nth-child(2) { display: none; } .flow-steps { row-gap: var(--s-5); } }
   /* phone frames */
-  .frame--split:has(> .wt-phone), .frame--square:has(> .wt-phone) { display: flex; justify-content: center; padding-top: 56px; -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
-  @media (max-width: 1023px) { .frame--split:has(> .wt-phone), .frame--square:has(> .wt-phone) { height: 560px; padding-top: 48px; margin-top: var(--s-7); } }
-  @media (max-width: 639px) { .frame--split:has(> .wt-phone), .frame--square:has(> .wt-phone) { height: 380px; padding-top: 32px; } }
-  #search [data-ly-steps] .wt-field .q { border-right: 2px solid var(--a-tint); padding-right: 2px; }
+  .frame.stage-device { display: flex; justify-content: center; padding-top: 56px; -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
+  .frame.stage-device { height: 600px; overflow: hidden; } .frame.stage-device .device { --dev-w: min(320px, 72%); }
+  @media (max-width: 1023px) { .frame.stage-device { height: 560px; padding-top: 48px; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .frame.stage-device { height: 380px; padding-top: 32px; } .frame.stage-device .device { --dev-w: 220px; } }
   /* keep and price: the files and the free version on open cards */
   .card.card--open.files-card > .panel, .card.card--open.price-card > .panel { margin-top: 0; }
-  .files-card > .panel { --p-h: 560px; display: flex; align-items: center; justify-content: center; padding: var(--s-6); }
-  .files-card .wt-files { width: min(100%, 420px); gap: 12px; }
-  .files-card .wt-file { padding: 14px 16px; }
-  .files-card .wt, .files-card .wt-files, .files-card .wt-file, .files-card .wt-file > span { min-width: 0; }
-  .files-card .wt-file b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .price-card .panel { --p-h: 600px; display: flex; justify-content: center; padding-top: 48px; overflow: hidden; }
-  .price-card .wt-banner span { background: var(--a-surface); color: var(--a-ink); padding: 2px 8px; border-radius: 4px; }
-  @media (max-width: 1023px) { .files-card, .price-card { margin-top: var(--s-7); } .files-card > .panel { --p-h: 560px; } .hero__art .phone-piece .wt-chat > :nth-child(n+3) { display: none; } .price-card .panel { --p-h: 520px; } }
-  @media (max-width: 639px) { .files-card > .panel { --p-h: 320px; padding: var(--s-4); } .price-card .panel { --p-h: 340px; padding-top: 32px; } }
+  .files-card > .panel, .price-card > .panel { height: var(--p-h); overflow: hidden; }
+  .files-card > .panel { --p-h: 560px; padding: 48px 0 0; } .files-card .device { --dev-w: 280px; }
+  /* the free version: the top of the capture, its list of chats; the stage ends before the sheet with the price (prices are not written, fatti.md) */
+  .price-card .panel { --p-h: 600px; padding: 48px 0 0; } .price-dev .device { --dev-w: 400px; }
+  @media (max-width: 1023px) { .files-card, .price-card { margin-top: var(--s-7); } .price-card .panel { --p-h: 520px; } .price-dev .device { --dev-w: 340px; } }
+  @media (max-width: 639px) { .files-card > .panel { --p-h: 320px; padding-top: 32px; } .files-card .device { --dev-w: 200px; } .price-card .panel { --p-h: 340px; padding-top: 32px; } .price-dev .device { --dev-w: 230px; } }
+  /* the menu cards: the top of a capture */
+  .menu-card .panel.stage-device, .menu-card .panel:has(> .stage-device) { overflow: hidden; }
+  .menu-card .panel:has(> .menu-dev) { position: relative; }
+  .menu-dev { --stage-top: 14px; position: absolute; inset: 0; } .menu-dev .device { --dev-w: 150px; }
   @media (max-width: 1279px) { #keep, #search { --g-screen: 100svh; align-content: start; } }
   /* questions */
   .store-card { display: flex; gap: var(--s-5); align-items: center; margin-top: var(--s-7); padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
@@ -161,11 +164,7 @@
   .crumbs { color: var(--muted); margin-bottom: var(--s-5); } .crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
   .hero__install { margin-top: var(--s-5); max-width: 52ch; }
   @media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } .hero__install { margin-top: var(--s-4); font-size: var(--t-small); } }
-  .hero__art .ly-piece--note .wt-file { padding: 14px 16px; border-radius: 16px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .06); }
-  .hero__art .phone-piece .wt-help { overflow: hidden; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .hero__art .phone-piece .wt-step:nth-child(n+5) { display: none; } }
-  @media (min-width: 640px) and (max-width: 1023px) { .hero__art .phone-piece .wt-step:nth-child(n+3) { display: none; } }
-  @media (max-width: 639px) { .hero__art .phone-piece .wt-step:nth-child(n+3) { display: none; } }
+  .rel-dev { --stage-top: 28px; position: absolute; inset: 0; } .rel-dev .device { --dev-w: min(62%, 240px); }
   @media (min-width: 1024px) { .frame--lit.who-frame { --ratio: 100%; } }
   @media (min-width: 1024px) and (max-width: 1279px) { .frame--lit.who-frame { --ratio: 125%; } }
   @media (min-width: 640px) and (max-width: 1023px) { #contains .txt-stage { --ratio: 110%; } #contains .txt-stage .wt-txt { width: min(100%, 560px); } }
@@ -188,17 +187,17 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="#top">
-              <div class="panel"><div class="ui ui-whatool wt menu-ui"><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Family.zip</b><small>ZIP archive</small></span></div></div></div>
+              <div class="panel"><div class="stage-device menu-dev"><figure class="device device--iphone"><img src="../catture/importa__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
               <span class="t-card">Export a chat on iPhone</span>
               <span class="t-small muted">Tap the name, then “Export chat”</span>
             </a>
             <a class="menu-card span-4" href="index.html#how">
-              <div class="panel"><div class="ui ui-whatool wt menu-ui"><div class="wt-acts"><div class="wt-act is-on"><span>Import to Whatool</span><img src="../comune/icona-whatool.png" alt=""></div></div></div></div>
+              <div class="panel"><div class="stage-device menu-dev"><figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
               <span class="t-card">Open an exported chat</span>
               <span class="t-small muted">From the share sheet or Files</span>
             </a>
             <a class="menu-card span-4" href="index.html#search">
-              <div class="panel"><div class="ui ui-whatool wt menu-ui"><div class="wt-search"><span class="wt-field"><svg viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.2"/><path d="m9.2 9.2 3.3 3.3"/></svg>keys</span></div><div class="wt-chips"><span class="wt-chip">Dad</span><span class="wt-chip">June 2019</span></div></div></div>
+              <div class="panel"><div class="stage-device menu-dev"><figure class="device device--iphone"><img src="../catture/filtri__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
               <span class="t-card">Search a chat</span>
               <span class="t-small muted">By word, sender or date</span>
             </a>
@@ -228,17 +227,12 @@
         <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-guide-hero&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#steps">See the five steps</a></div>
         <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="../comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool’s own Help page in dark mode on iPhone, the export in five steps; beside it, the file WhatsApp makes, WhatsApp Chat - Family.zip">
+      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool’s own Help page in dark mode on iPhone, the export in five steps; beside it, Import to Whatool with the file WhatsApp makes, WhatsApp Chat - Family.zip">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
-          <div class="ui ui-whatool wt wt--dark wt-phone" role="img" aria-label="Whatool’s own Help page on iPhone: the same export in five steps, ending with Import to Whatool">
-            <div class="wt-screen">
-              <div class="wt-top"><div class="wt-status"><span>9:41</span><span class="wt-ind"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg></span></div><div class="wt-bar"><span></span><b>Help</b><span></span></div></div>
-              <div class="wt-help"><div class="wt-step"><span>1</span><span>In WhatsApp, open the chat you want to search and tap its name at the top of the screen.</span></div><div class="wt-step"><span>2</span><span>Scroll down and tap “Export chat”.</span></div><div class="wt-step"><span>3</span><span>If the chat contains media, choose “Without media”: Whatool only needs the text of the messages.</span></div><div class="wt-step"><span>4</span><span>Among the options that appear, tap “Import to Whatool”. If it isn’t there, tap “Edit Actions…” and add it.</span></div><div class="wt-step"><span>5</span><span>Tap the arrow button: Whatool opens and imports the chat by itself.</span></div></div>
-            </div>
-          </div>
+          <figure class="device device--iphone"><img src="../catture/guida-export__iPhone18ProMax.jpg" width="780" height="1694" alt="" fetchpriority="high" decoding="async"></figure>
         </div>
         <div class="ly-piece ly-piece--note" aria-hidden="true">
-          <div class="ui ui-whatool wt wt--dark"><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Family.zip</b><small>ZIP archive</small></span></div></div>
+          <figure class="device device--iphone"><img src="../catture/importa__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </div></div>
@@ -251,21 +245,8 @@
           <h2 id="steps-h">Export a chat, step by step</h2>
           <ol class="steps"><li>Open WhatsApp and the chat you want to keep: a person or a group.</li><li>Tap the name at the top of the screen.</li><li>Scroll down and tap “Export chat”.</li><li>If the chat has photos or videos, WhatsApp asks about them: “With all media”, “With selected media…” or “Without media”. “Without media” makes a small file with the messages; the other two attach photos and videos and make it much larger. To read the chat in Whatool, choose “Without media”: Whatool only needs the text.</li><li>The share sheet opens. Choose where the file goes: Messages, Save to Files, Notes, Mail or an app such as Whatool.</li></ol>
         </div>
-        <div class="frame frame--lit frame--split span-6 start-7" role="img" aria-label="Step 5 on iPhone: the share sheet for WhatsApp Chat - Family, with Import to Whatool first among the actions">
-          <div class="ui ui-whatool wt wt--dark wt-phone">
-            <div class="wt-screen">
-              <div class="ios-dim"><div class="wt-sheet">
-                <span class="wt-sheet__grab" aria-hidden="true"></span>
-                <div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Family</b><small>ZIP archive</small></span></div>
-                <div class="wt-acts">
-                  <div class="wt-act is-on"><span>Import to Whatool</span><img src="../comune/icona-whatool.png" alt=""></div>
-                  <div class="wt-act"><span>Save to Files</span><span class="gl"><svg viewBox="0 0 18 18"><path d="M2 5.5h5l1.5 1.5H16v7.5H2z"/></svg></span></div>
-                  <div class="wt-act wt-act--copy"><span>Copy</span><span class="gl"><svg viewBox="0 0 18 18"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V3.5H3.5V12H6"/></svg></span></div>
-                  <div class="wt-act is-link"><span>Edit Actions…</span></div>
-                </div>
-              </div></div>
-            </div>
-          </div>
+        <div class="frame frame--lit frame--split stage-device span-6 start-7">
+          <figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="Step 5 on iPhone: the share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </div>
@@ -302,21 +283,8 @@
           <p class="card-proof">Free on the App Store · the chat stays on your device</p>
           <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-guide-inline&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
-        <div class="frame frame--lit frame--split span-6 start-7">
-          <div class="ui ui-whatool wt wt--dark wt-phone" role="img" aria-label="The same export opened in Whatool: the Family chat as a conversation, with days, senders and times">
-            <div class="wt-screen">
-              <div class="wt-top"><div class="wt-status"><span>9:41</span><span class="wt-ind"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg></span></div><div class="wt-bar"><span class="wt-round"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5"/></svg></span><b>Family</b><span class="wt-round"><svg viewBox="0 0 14 14"><path d="M3 7h.01M7 7h.01M11 7h.01"/></svg></span></div></div>
-              <div class="wt-chat">
-                <span class="wt-day">July 12, 2024</span>
-                <div class="wt-b in"><span class="wt-who s1">Mom</span>Who’s coming to the beach on Sunday? I’ll make sandwiches 🥪<span class="wt-tm">6:20 PM</span></div>
-                <div class="wt-b in"><span class="wt-who">Dad</span>Count me in, I’ll bring the chairs<span class="wt-tm">6:24 PM</span></div>
-                <div class="wt-b in"><span class="wt-who s1">Mom</span>Bring the big umbrella<span class="wt-tm">6:31 PM</span></div>
-                <span class="wt-day">July 13, 2024</span>
-                <div class="wt-b in"><span class="wt-who s3">Leo</span>I’ll bring the football<span class="wt-tm">9:02 AM</span></div>
-                <div class="wt-b in"><span class="wt-who s4">Anna</span>Leaving at 10, the car is full<span class="wt-tm">9:05 AM</span></div>
-              </div>
-            </div>
-          </div>
+        <div class="frame frame--lit frame--split stage-device span-6 start-7">
+          <figure class="device device--iphone"><video data-app-video src="../catture/video-importa__iPhone18ProMax.mp4" poster="../catture/video-importa__iPhone18ProMax.jpg" width="720" height="1564" muted loop playsinline preload="none" aria-label="Recording on iPhone: the share sheet, Import to Whatool, the arrow, and the Family chat appears in Whatool"></video></figure>
         </div>
       </div>
     </div>
@@ -330,7 +298,7 @@
           <p class="t-lead section-lead">A WhatsApp backup restores your chats into WhatsApp when you change or lose your phone. An export is a text file of one chat: WhatsApp can't import it back, but you can keep it, open it and search it.</p>
         </div>
         <div class="card card--open span-6 start-7 files-card">
-          <div class="panel"><div class="ui ui-whatool wt wt--dark" role="img" aria-label="Four chat exports kept as files: Family, Mom, Lisbon 2026 and Thursday soccer"><div class="wt-files"><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Family.zip</b><small>ZIP archive · July 2024</small></span></div><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Mom.zip</b><small>ZIP archive · March 2023</small></span></div><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Lisbon 2026.zip</b><small>ZIP archive · March 2026</small></span></div><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Thursday soccer.zip</b><small>ZIP archive · May 2021</small></span></div></div></div></div>
+          <div class="panel stage-device"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer" loading="lazy" decoding="async"></figure></div>
         </div>
       </div>
     </div>
@@ -358,15 +326,15 @@
       <div class="section-head"><h2 id="related-h">Related guides</h2></div>
       <div class="grid">
         <article class="card card--open span-4">
-          <div class="panel panel--top"><div class="ui ui-whatool wt wt--dark rel-open" aria-hidden="true"><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Family</b><small>ZIP archive</small></span></div><div class="wt-acts"><div class="wt-act is-on"><span>Import to Whatool</span><img src="../comune/icona-whatool.png" alt=""></div></div></div></div>
+          <div class="panel panel--top" aria-hidden="true"><div class="stage-device rel-dev"><figure class="device device--iphone"><img src="../catture/lista__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
           <h3><a href="index.html#how">Open an exported WhatsApp chat</a></h3>
         </article>
         <article class="card card--open span-4">
-          <div class="panel panel--top"><div class="ui ui-whatool wt wt--dark rel-search" aria-hidden="true"><div class="wt-search"><span class="wt-field"><svg viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.2"/><path d="m9.2 9.2 3.3 3.3"/></svg>keys</span></div><div class="wt-chips"><span class="wt-chip">Dad</span><span class="wt-chip">June 1 – 30, 2019</span></div></div></div>
+          <div class="panel panel--top" aria-hidden="true"><div class="stage-device rel-dev"><figure class="device device--iphone"><img src="../catture/filtri__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
           <h3><a href="index.html#search">Search a WhatsApp chat by word, sender or date</a></h3>
         </article>
         <article class="card card--open span-4">
-          <div class="panel panel--top"><div class="ui ui-whatool wt wt--dark rel-old" aria-hidden="true"><div class="wt-chat"><span class="wt-day">June 9, 2019</span><div class="wt-b in"><span class="wt-who">Dad</span>The car keys are in the drawer by the door<span class="wt-tm">7:58 AM</span></div></div></div></div>
+          <div class="panel panel--top" aria-hidden="true"><div class="stage-device rel-dev"><figure class="device device--iphone"><img src="../catture/cerca-tutte__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
           <h3><a href="index.html#keep">Find old WhatsApp messages</a></h3>
         </article>
       </div>
@@ -407,5 +375,6 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <script type="module" src="../comune/barra.js"></script>
+<script type="module" src="../comune/video.js"></script>
 </body>
 </html>

@@ -18,5 +18,10 @@
     "check": "flush",
     "target": ".mo-io__cover",
     "reason": "the kit's own iris-opens moment: the cover is the stage panel in the previous ground, inset by the gutter by design; it holds no text and leaves once the disc has opened"
+  },
+  {
+    "check": "contrast",
+    "target": "p.section-link > a.link \"See all questions\"",
+    "reason": "at 390 the phone action bar, fixed to the bottom of the screen, passes over this link while the page scrolls; at rest the link sits on the plain dark ground of #faq"
   }
 ]

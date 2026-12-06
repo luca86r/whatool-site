@@ -7,7 +7,8 @@ ATTRS = 'data-type="software" data-radius="round" data-ground="sage" data-button
 def root_c():
     t = open(IMP + '.taste-skill/c.root.txt').read()
     return t[t.index(':root'):t.index('</style>')].rstrip()
-nav = lambda page: B.nav(page).replace('<header class="nav">', '<header class="nav nav--centre">', 1)
+import re
+nav = lambda page: nav_menu(B.nav(page).replace('<header class="nav">', '<header class="nav nav--centre">', 1))
 def footer(page, cta):
     return B.footer(page, cta).replace('class="footer closing footer--dark ground-inverse"', 'class="footer closing footer--statement"', 1)
 LANGS = ['English', 'Italiano', 'Deutsch', 'Español', 'Français', 'Português', 'Türkçe', 'Tiếng Việt', 'Bahasa Indonesia', '<span lang="ar">العربية</span>']
@@ -24,64 +25,44 @@ def close(h2, line, ct):
       </div>
     </div>'''
 
-def phone_beach(dark=True):
-    return f'''<div class="ui ui-whatool wt{' wt--dark' if dark else ''} wt-phone">
-            <div class="wt-screen">
-              <div class="wt-top">
-                <div class="wt-status"><span>9:41</span><span class="wt-ind">{SIG}</span></div>
-                <div class="wt-bar">{BACK}<b>Family</b>{MORE}</div>
-              </div>
-              <div class="wt-search"><span class="wt-field">{SRCH}<span class="q">beach</span></span>{FILT}</div>
-              <div class="wt-count"><span>4 messages with “beach”</span><span class="wt-link">Clear</span></div>
-              <div class="wt-chat">
-                <span class="wt-day">July 12, 2024</span>
-                <div class="wt-b in"><span class="wt-who s1">Mom</span>Who’s coming to the <mark>beach</mark> on Sunday? I’ll make sandwiches 🥪<span class="wt-tm">6:20 PM</span></div>
-                <span class="wt-cut"></span>
-                <span class="wt-day">August 3, 2024</span>
-                <div class="wt-b in"><span class="wt-who">Dad</span>Found the photo of you two at the <mark>beach</mark> in 1998 😂<span class="wt-tm">9:05 PM</span></div>
-                <span class="wt-cut"></span>
-                <span class="wt-day">June 28, 2025</span>
-                <div class="wt-b out"><mark>Beach</mark> house booked for the first week of August ☀️<span class="wt-tm">10:12 AM</span></div>
-                <span class="wt-cut"></span>
-                <span class="wt-day">August 9, 2025</span>
-                <div class="wt-b in"><span class="wt-who s3">Leo</span>Sand everywhere, best <mark>beach</mark> day 🏖️<span class="wt-tm">7:31 PM</span></div>
-              </div>
-            </div>
-          </div>'''
-def phone_list_new(dark=True):
-    rows = (row('group', 'Family', '1,858 messages · 4 people', on=True, extra='<time>Now</time>')
-            + row('two', 'Mom', '1,210 messages · 2 people', extra='<time>May 2</time>')
-            + row('group', 'Lisbon 2026', '319 messages · 4 people', extra='<time>Mar 9</time>')
-            + row('two', 'Olivia', '968 messages · 2 people', extra='<time>Jan 4</time>'))
-    return f'''<div class="ui ui-whatool wt{' wt--dark' if dark else ''} wt-phone">
-            <div class="wt-screen">
-              <div class="wt-top"><div class="wt-status"><span>9:41</span><span class="wt-ind">{SIG}</span></div><div class="wt-bar"><span></span><b>Conversations</b><span></span></div></div>
-              <div class="wt-list">
-                <div class="wt-search" style="background:transparent"><span class="wt-field">{SRCH}<span class="ph">Search in all chats</span></span></div>
-                <div class="wt-sec">WhatsApp Messenger</div>
-                {rows}
-              </div>
-            </div>
-          </div>'''
-def phone_airplane(dark=True):
-    return f'''<div class="ui ui-whatool wt{' wt--dark' if dark else ''} wt-phone" role="img" aria-label="Whatool on an iPhone in airplane mode, the Lisbon 2026 chat open">
-            <div class="wt-screen">
-              <div class="wt-top">
-                <div class="wt-status"><span>9:41</span><span class="wt-ind">{PLANE}</span></div>
-                <div class="wt-bar">{BACK}<b>Lisbon 2026</b>{MORE}</div>
-              </div>
-              <div class="wt-chat">
-                <span class="wt-day">March 2, 2026</span>
-                <div class="wt-b in"><span class="wt-who s3">Marta</span>Flights are €84 each if we book tonight ✈️<span class="wt-tm">7:48 PM</span></div>
-                <div class="wt-b in"><span class="wt-who s4">Jonas</span>Booked. Seats 14A to 14D<span class="wt-tm">8:02 PM</span></div>
-                <div class="wt-b out">Apartment in Alfama for four nights, the one with the terrace<span class="wt-tm">8:15 PM</span></div>
-                <span class="wt-day">March 3, 2026</span>
-                <div class="wt-b in"><span class="wt-who s1">Sofia</span>Tram 28 leaves from Martim Moniz, go early 🚋<span class="wt-tm">9:30 AM</span></div>
-                <div class="wt-b in"><span class="wt-who s3">Marta</span>Dinner Friday at 8, by the river<span class="wt-tm">9:41 AM</span></div>
-                <div class="wt-b out">I’ll bring the charger for everyone<span class="wt-tm">9:44 AM</span></div>
-              </div>
-            </div>
-          </div>'''
+# The app's own captures (whatool-swift#537), taken by its capture plan and fetched by catture.py: dark, English,
+# the showcase chats. Each is named by what it shows; a new capture with the same name goes in without touching the page.
+CAT = '../catture/'
+REL_CAP = {'open': 'lista', 'search': 'filtri', 'old': 'cerca-tutte'}
+DEV = {'iPhone18ProMax': ('iphone', 780, 1694), 'iPadPro13M5': ('ipad', 1200, 1600)}
+def cap(name, alt='', d='iPhone18ProMax', cls='', eager=False):
+    kind, w, h = DEV[d]
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return f'<figure class="device device--{kind}{" " + cls if cls else ""}"><img src="{CAT}{name}__{d}.jpg" width="{w}" height="{h}" alt="{alt}" {load} decoding="async"></figure>'
+def rec(name, label, d='iPhone18ProMax', cls=''):
+    kind = DEV[d][0]
+    return (f'<figure class="device device--{kind}{" " + cls if cls else ""}"><video data-app-video src="{CAT}{name}__{d}.mp4" poster="{CAT}{name}__{d}.jpg" '
+            f'width="720" height="1564" muted loop playsinline preload="none" aria-label="{label}"></video></figure>')
+ALT = {
+    'cerca-chat': 'Whatool on iPhone in dark mode: the Family chat searched for beach, four messages found across two years, each match highlighted',
+    'condividi': 'The iPhone share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions',
+    'lista': 'Your Chats in Whatool: the Family chat just imported at the top, ready to open',
+    'senza-rete': 'Whatool on an iPhone with no connection, the Family chat searched for beach',
+    'file': 'Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer',
+    'gratis': 'The free version of Whatool: three chats ready to open, the others waiting for the chat limit to be lifted',
+    'guida-export': 'Whatool’s own Help page in dark mode: export a chat from WhatsApp in five steps',
+    'importa': 'Import to Whatool: the file WhatsApp Chat - Family.zip, 17 KB, and the arrow button',
+    'filtri': 'Search filters in Whatool: people and period',
+    'cerca-tutte': 'A search for beach across all chats in Whatool, grouped by chat',
+}
+def nav_menu(html):
+    # the menu cards show the app too: the top of a capture, cut by the card
+    for old, name in (('<div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Family.zip</b><small>ZIP archive</small></span></div>', 'importa'),
+                      ('<div class="wt-acts"><div class="wt-act is-on"><span>Import to Whatool</span><img src="../comune/icona-whatool.png" alt=""></div></div>', 'condividi'),
+                      (None, 'filtri')):
+        if old is None:
+            html = re.sub(r'<div class="ui ui-whatool wt menu-ui"><div class="wt-search">.*?</div></div></div>', lambda m: f'<div class="stage-device menu-dev">{cap("filtri")}</div></div>', html, count=1, flags=re.S)
+        else:
+            html = html.replace(f'<div class="ui ui-whatool wt menu-ui">{old}</div>', f'<div class="stage-device menu-dev">{cap(name)}</div>')
+    return html
+
+dev_head = lambda h: h.replace('<link rel="stylesheet" href="../comune/whatool-ui.css">', '<link rel="stylesheet" href="../comune/whatool-ui.css">\n<link rel="stylesheet" href="../comune/dispositivo.css">', 1)
+VIDEO_JS = '<script type="module" src="../comune/video.js"></script>\n'
 
 CSS = '''<style>
   .nav__logo img { width: 28px; height: 28px; border-radius: 7px; }
@@ -94,21 +75,22 @@ CSS = '''<style>
   .hero__qr img { width: 80px; height: 80px; border-radius: 10px; background: #fff; padding: 4px; } .hero__qr p { max-width: 16ch; }
   .hero__art { background: radial-gradient(70% 60% at 30% 20%, color-mix(in oklab, var(--accent) 30%, var(--bg)), transparent 70%), radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--accent) 12%, var(--surface)), transparent 70%), var(--surface); }
   .hero__art > .ly-piece--main.phone-piece { width: auto; left: 8%; bottom: var(--s-7); background: none; overflow: visible; border-radius: 0; }
-  .hero__art .phone-piece .wt-chat > :nth-child(n+6) { display: none; }
-  .hero__art .phone-piece .wt-phone { height: 100%; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 40px 80px -30px rgb(0 0 0 / .8); }
-  .hero__art > .ly-piece--note { right: var(--s-5); bottom: var(--s-7); width: 250px; z-index: 2; background: none; overflow: visible; }
-  .hero__art .ly-piece--note .wt-sheet { border-radius: 18px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .06); }
+  .hero__art .phone-piece .device { height: 100%; width: auto; }
+  .hero__art > .ly-piece--note { right: var(--s-5); bottom: var(--s-7); width: 180px; z-index: 2; background: none; overflow: visible; }
+  .hero__art .ly-piece--note .device { width: 100%; }
   @media (min-width: 1024px) and (max-width: 1279px) { .hero__qr { display: none; } .hero__art > .ly-piece--note { display: none; } }
   @media (max-width: 1023px) { .hero__qr { display: none !important; } .hero__art > .ly-piece--note { display: none; } .hero__art > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); } .footer__legal { justify-content: flex-start; } }
-  @media (max-width: 639px) { .hero .btn--secondary { display: none; } .hero__art > .ly-piece--main.phone-piece { bottom: var(--s-5); } .hero__art .phone-piece :is(.wt-count, .wt-day) { display: none; } .hero__art .phone-piece .wt-chat { padding-top: 8px; } }
+  @media (max-width: 639px) { .hero .btn--secondary { display: none; }
+    .hero__art { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+    .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
+    .hero__art .phone-piece .device { width: 100%; height: auto; } }
   /* how: one stage holding the three screens of the flow, the three steps under it */
   .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
   .flow::before { display: none; }
   .flow { padding: 0; column-gap: 0; }
   .flow__cell { grid-row: 1; width: 100%; height: 100%; display: flex; justify-content: center; padding-top: 40px; overflow: hidden; }
-  .flow .wt-phone { --wt-h: 560px; }
-  .flow .wt-chat > :nth-child(n+6) { display: none; }
+  .flow .device { --dev-w: 250px; }
   .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } .flow > :nth-child(3) { grid-column: 3; }
   @media (max-width: 1023px) { .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } }
   @media (max-width: 639px) { .flow > :nth-child(1) { grid-column: 1; } }
@@ -119,21 +101,22 @@ CSS = '''<style>
   @media (max-width: 1023px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 420px; } .flow > :nth-child(3) { display: none; } }
   @media (max-width: 639px) { .flow { grid-template-columns: 1fr; height: 300px; } .flow__cell { padding-top: 28px; } .flow > :nth-child(2) { display: none; } .flow-steps { row-gap: var(--s-5); } }
   /* phone frames */
-  .frame--split:has(> .wt-phone), .frame--square:has(> .wt-phone) { display: flex; justify-content: center; padding-top: 56px; -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
-  @media (max-width: 1023px) { .frame--split:has(> .wt-phone), .frame--square:has(> .wt-phone) { height: 560px; padding-top: 48px; margin-top: var(--s-7); } }
-  @media (max-width: 639px) { .frame--split:has(> .wt-phone), .frame--square:has(> .wt-phone) { height: 380px; padding-top: 32px; } }
-  #search [data-ly-steps] .wt-field .q { border-right: 2px solid var(--a-tint); padding-right: 2px; }
+  .frame.stage-device { display: flex; justify-content: center; padding-top: 56px; -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
+  .frame.stage-device { height: 600px; overflow: hidden; } .frame.stage-device .device { --dev-w: min(320px, 72%); }
+  @media (max-width: 1023px) { .frame.stage-device { height: 560px; padding-top: 48px; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .frame.stage-device { height: 380px; padding-top: 32px; } .frame.stage-device .device { --dev-w: 220px; } }
   /* keep and price: the files and the free version on open cards */
   .card.card--open.files-card > .panel, .card.card--open.price-card > .panel { margin-top: 0; }
-  .files-card > .panel { --p-h: 560px; display: flex; align-items: center; justify-content: center; padding: var(--s-6); }
-  .files-card .wt-files { width: min(100%, 420px); gap: 12px; }
-  .files-card .wt-file { padding: 14px 16px; }
-  .files-card .wt, .files-card .wt-files, .files-card .wt-file, .files-card .wt-file > span { min-width: 0; }
-  .files-card .wt-file b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .price-card .panel { --p-h: 600px; display: flex; justify-content: center; padding-top: 48px; overflow: hidden; }
-  .price-card .wt-banner span { background: var(--a-surface); color: var(--a-ink); padding: 2px 8px; border-radius: 4px; }
-  @media (max-width: 1023px) { .files-card, .price-card { margin-top: var(--s-7); } .files-card > .panel { --p-h: 560px; } .hero__art .phone-piece .wt-chat > :nth-child(n+3) { display: none; } .price-card .panel { --p-h: 520px; } }
-  @media (max-width: 639px) { .files-card > .panel { --p-h: 320px; padding: var(--s-4); } .price-card .panel { --p-h: 340px; padding-top: 32px; } }
+  .files-card > .panel, .price-card > .panel { height: var(--p-h); overflow: hidden; }
+  .files-card > .panel { --p-h: 560px; padding: 48px 0 0; } .files-card .device { --dev-w: 280px; }
+  /* the free version: the top of the capture, its list of chats; the stage ends before the sheet with the price (prices are not written, fatti.md) */
+  .price-card .panel { --p-h: 600px; padding: 48px 0 0; } .price-dev .device { --dev-w: 400px; }
+  @media (max-width: 1023px) { .files-card, .price-card { margin-top: var(--s-7); } .price-card .panel { --p-h: 520px; } .price-dev .device { --dev-w: 340px; } }
+  @media (max-width: 639px) { .files-card > .panel { --p-h: 320px; padding-top: 32px; } .files-card .device { --dev-w: 200px; } .price-card .panel { --p-h: 340px; padding-top: 32px; } .price-dev .device { --dev-w: 230px; } }
+  /* the menu cards: the top of a capture */
+  .menu-card .panel.stage-device, .menu-card .panel:has(> .stage-device) { overflow: hidden; }
+  .menu-card .panel:has(> .menu-dev) { position: relative; }
+  .menu-dev { --stage-top: 14px; position: absolute; inset: 0; } .menu-dev .device { --dev-w: 150px; }
   @media (max-width: 1279px) { #keep, #search { --g-screen: 100svh; align-content: start; } }
   /* questions */
   .store-card { display: flex; gap: var(--s-5); align-items: center; margin-top: var(--s-7); padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
@@ -175,12 +158,12 @@ def build_home():
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool in dark mode on iPhone: the Family chat searched for beach, four messages found across two years; over its corner, the iPhone share sheet with Import to Whatool">
+      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool in dark mode on iPhone: the Family chat searched for beach, four messages found across two years, each match highlighted; beside it, the iPhone share sheet with Import to Whatool">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
-          {phone_beach()}
+          {cap('cerca-chat', eager=True)}
         </div>
         <div class="ly-piece ly-piece--note" aria-hidden="true">
-          <div class="ui ui-whatool wt wt--dark">{SHEET}</div>
+          {cap('condividi')}
         </div>
       </div>
     </div></div>
@@ -189,10 +172,10 @@ def build_home():
   <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <h2 id="how-h">From WhatsApp to Whatool in three steps</h2>
-      <div class="frame frame--lit flow" role="img" aria-label="The three steps on iPhone: the share sheet with Import to Whatool, the Family chat imported at the top of the list, and a search in it">
-        <div class="flow__cell">{phone_sheet(dark=True)}</div>
-        <div class="flow__cell">{phone_list_new()}</div>
-        <div class="flow__cell">{phone_beach()}</div>
+      <div class="frame frame--lit flow" role="img" aria-label="The three steps on iPhone: the share sheet with Import to Whatool, the Family chat imported at the top of the list, and the search filters for people and period">
+        <div class="flow__cell">{cap('condividi')}</div>
+        <div class="flow__cell">{cap('lista')}</div>
+        <div class="flow__cell">{cap('filtri')}</div>
       </div>
       <ol class="grid flow-steps">{flow_steps}</ol>
     </div>
@@ -206,8 +189,8 @@ def build_home():
           <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account and opens your chats with no connection. The free version shows ads; your messages are never part of them.</p>
           <p class="section-link"><a class="link" href="#faq">Read the privacy details</a></p>
         </div>
-        <div class="frame frame--lit frame--split span-6 start-7">
-          {phone_airplane()}
+        <div class="frame frame--lit frame--split stage-device span-6 start-7">
+          {cap('senza-rete', ALT['senza-rete'])}
         </div>
       </div>
     </div>
@@ -221,8 +204,8 @@ def build_home():
           <p class="t-lead section-lead">Filters combine, so one search can ask for every message one person sent in June 2019 that mentions “keys”. Jump straight to a day instead of scrolling back through years.</p>
           <p>Search one chat, or all of them at once.</p>
         </div>
-        <div class="frame frame--split span-6 start-7">
-          {phone_search_steps()}
+        <div class="frame frame--split stage-device span-6 start-7">
+          {rec('video-cerca', 'Recording of Whatool on iPhone: beach typed in the search of the Family chat, the matches highlighted as they appear')}
         </div>
       </div>
     </div>
@@ -235,8 +218,8 @@ def build_home():
           <h2 id="merge-h">MERGE puts several chats on one timeline</h2>
           <p class="t-lead section-lead">A trip planned in the group chat, in a side chat and with your sister reads as one conversation, in order. Every message keeps the sender and the time written in the export.</p>
         </div>
-        <div class="frame frame--lit frame--square span-6 start-7" role="img" aria-label="Three chats merged in Whatool: Lisbon 2026, Marta and Giulia read as one timeline, each message tagged with the chat it came from">
-          {phone_merged(dark=True)}
+        <div class="frame frame--lit frame--square stage-device span-6 start-7">
+          {rec('video-merge', 'Recording of Whatool on iPhone: two chats chosen with MERGE, then read as one timeline')}
         </div>
       </div>
     </div>
@@ -250,7 +233,7 @@ def build_home():
           <p class="t-lead section-lead">Export the chats you want to keep before you change phone or clear them. Keep the file in Files or iCloud Drive, and Whatool opens it on any iPhone or iPad, years later.</p>
         </div>
         <div class="card card--open span-6 start-7 files-card">
-          <div class="panel"><div class="ui ui-whatool wt wt--dark" role="img" aria-label="Four chat exports kept as files: Family, Mom, Lisbon 2026 and Thursday soccer">{files()}</div></div>
+          <div class="panel stage-device">{cap('file', ALT['file'])}</div>
         </div>
       </div>
     </div>
@@ -265,7 +248,7 @@ def build_home():
           <p class="section-lead">Not ready to export? The app comes with a sample chat to try first.</p>
         </div>
         <div class="card card--open span-6 start-7 price-card">
-          <div class="panel">{phone_free(dark=True)}</div>
+          <div class="panel stage-device price-dev">{cap('gratis', ALT['gratis'])}</div>
         </div>
       </div>
     </div>
@@ -288,7 +271,7 @@ def build_home():
 {SCRIPTS}</body>
 </html>
 '''
-    open(D + 'index.html', 'w').write(h + CSS + '\n' + body)
+    open(D + 'index.html', 'w').write(dev_head(h) + CSS + '\n' + body.replace(SCRIPTS, SCRIPTS + VIDEO_JS))
 
 if __name__ == '__main__':
     build_home(); print('c ok')
@@ -297,11 +280,7 @@ GCSS = '''<style>
   .crumbs { color: var(--muted); margin-bottom: var(--s-5); } .crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
   .hero__install { margin-top: var(--s-5); max-width: 52ch; }
   @media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } .hero__install { margin-top: var(--s-4); font-size: var(--t-small); } }
-  .hero__art .ly-piece--note .wt-file { padding: 14px 16px; border-radius: 16px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .06); }
-  .hero__art .phone-piece .wt-help { overflow: hidden; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .hero__art .phone-piece .wt-step:nth-child(n+5) { display: none; } }
-  @media (min-width: 640px) and (max-width: 1023px) { .hero__art .phone-piece .wt-step:nth-child(n+3) { display: none; } }
-  @media (max-width: 639px) { .hero__art .phone-piece .wt-step:nth-child(n+3) { display: none; } }
+  .rel-dev { --stage-top: 28px; position: absolute; inset: 0; } .rel-dev .device { --dev-w: min(62%, 240px); }
   @media (min-width: 1024px) { .frame--lit.who-frame { --ratio: 100%; } }
   @media (min-width: 1024px) and (max-width: 1279px) { .frame--lit.who-frame { --ratio: 125%; } }
   @media (min-width: 640px) and (max-width: 1023px) { #contains .txt-stage { --ratio: 110%; } #contains .txt-stage .wt-txt { width: min(100%, 560px); } }
@@ -312,7 +291,7 @@ GCSS = '''<style>
 def build_guide():
     h = head(v='c', html_attrs=ATTRS, font_href=FONT, root_block=root_c(), theme='#0b0d0a', moments=['iris-opens'], **GUIDE_META)
     rel = ''.join(f'''        <article class="card card--open span-4">
-          <div class="panel panel--top"><div class="ui ui-whatool wt wt--dark rel-{k}" aria-hidden="true">{rel_ui(k)}</div></div>
+          <div class="panel panel--top" aria-hidden="true"><div class="stage-device rel-dev">{cap(REL_CAP[k])}</div></div>
           <h3><a href="{B.REL_HREF[k]}">{t}</a></h3>
         </article>
 ''' for t, k in RELATED)
@@ -335,12 +314,12 @@ def build_guide():
         <div class="btn-row">{btn('Download on the App Store', 'en-guide-hero')}<a class="btn btn--secondary" href="#steps">See the five steps</a></div>
         <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="../comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool’s own Help page in dark mode on iPhone, the export in five steps; beside it, the file WhatsApp makes, WhatsApp Chat - Family.zip">
+      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool’s own Help page in dark mode on iPhone, the export in five steps; beside it, Import to Whatool with the file WhatsApp makes, WhatsApp Chat - Family.zip">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
-          {phone_help(dark=True)}
+          {cap('guida-export', eager=True)}
         </div>
         <div class="ly-piece ly-piece--note" aria-hidden="true">
-          <div class="ui ui-whatool wt wt--dark"><div class="wt-file"><span class="wt-file__ic" aria-hidden="true"></span><span><b>WhatsApp Chat - Family.zip</b><small>ZIP archive</small></span></div></div>
+          {cap('importa')}
         </div>
       </div>
     </div></div>
@@ -353,8 +332,8 @@ def build_guide():
           <h2 id="steps-h">Export a chat, step by step</h2>
           {STEPS_OL}
         </div>
-        <div class="frame frame--lit frame--split span-6 start-7" role="img" aria-label="Step 5 on iPhone: the share sheet for WhatsApp Chat - Family, with Import to Whatool first among the actions">
-          {phone_sheet(dark=True)}
+        <div class="frame frame--lit frame--split stage-device span-6 start-7">
+          {cap('condividi', 'Step 5 on iPhone: the share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions')}
         </div>
       </div>
     </div>
@@ -384,8 +363,8 @@ def build_guide():
           <p class="card-proof">Free on the App Store · the chat stays on your device</p>
           <div class="btn-row">{btn('Download on the App Store', 'en-guide-inline')}</div>
         </div>
-        <div class="frame frame--lit frame--split span-6 start-7">
-          {phone_chat(dark=True)}
+        <div class="frame frame--lit frame--split stage-device span-6 start-7">
+          {rec('video-importa', 'Recording on iPhone: the share sheet, Import to Whatool, the arrow, and the Family chat appears in Whatool')}
         </div>
       </div>
     </div>
@@ -399,7 +378,7 @@ def build_guide():
           <p class="t-lead section-lead">A WhatsApp backup restores your chats into WhatsApp when you change or lose your phone. An export is a text file of one chat: WhatsApp can't import it back, but you can keep it, open it and search it.</p>
         </div>
         <div class="card card--open span-6 start-7 files-card">
-          <div class="panel"><div class="ui ui-whatool wt wt--dark" role="img" aria-label="Four chat exports kept as files: Family, Mom, Lisbon 2026 and Thursday soccer">{files()}</div></div>
+          <div class="panel stage-device">{cap('file', ALT['file'])}</div>
         </div>
       </div>
     </div>
@@ -432,7 +411,7 @@ def build_guide():
 </html>
 '''
     css = CSS + '\n' + B.GUIDE_CSS.replace('.who-frame > .wt {', '.who-frame > .wt {') + '\n' + GCSS
-    open(D + 'guida.html', 'w').write(h + css + '\n' + body)
+    open(D + 'guida.html', 'w').write(dev_head(h) + css + '\n' + body.replace(SCRIPTS, SCRIPTS + VIDEO_JS))
 
 if __name__ == '__main__':
     build_guide(); print('c guide ok')
