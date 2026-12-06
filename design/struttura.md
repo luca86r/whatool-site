@@ -22,7 +22,7 @@ Le stesse forme compaiono in italiano (*esportare chat whatsapp iphone*, *cercar
 
 ## 2. Sitemap
 
-Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli inglesi; le altre lingue (#3) traducono anche lo slug (vedi «Domande per Luca»).
+Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli inglesi; le altre lingue (#3) traducono anche lo slug (decisione 1 in fondo).
 
 ```
 /                                  → rimanda a /en/ o alla lingua del browser (x-default: /en/)
@@ -140,7 +140,7 @@ Ogni link all'App Store è `https://apps.apple.com/app/id818579485?pt=<provider>
 
 - **Si nominano solo WhatsApp e LINE**, che oggi hanno un export (spec `promesse-di-supporto` dell'app).
 - **Le etichette di WhatsApp si citano come appaiono**, nella lingua della pagina, da fonte ufficiale, non a memoria.
-- **Niente logo né interfaccia di WhatsApp ridisegnata**; negli articoli si mostra Whatool, e i passi dentro WhatsApp si descrivono a parole (vedi «Domande per Luca»).
+- **Niente logo né interfaccia di WhatsApp ridisegnata**; negli articoli si mostra Whatool, e i passi dentro WhatsApp si descrivono a parole (decisione 3 in fondo).
 - **Ogni pagina ha un solo titolo `h1`** che corrisponde a una ricerca reale, e una descrizione per i motori di ricerca scritta a mano.
 
 ## 8. Dal sito attuale
@@ -153,10 +153,10 @@ Il sito personale ha la pagina dell'app (`/en/app/whatool/`, `/it/app/whatool/`)
 | documentazione | indice della guida |
 | post di versione | indice delle novità (le versioni prima della 2.0 non si ripubblicano) |
 
-## Domande per Luca
+## Decisioni di Luca (06-12-2026)
 
-1. **Slug tradotti** nelle altre lingue (`/it/guida/esportare-chat-whatsapp-iphone/`) o inglesi ovunque (`/it/guide/export-whatsapp-chat-iphone/`)? Consiglio **tradotti**: aiutano la ricerca nella lingua e costano solo una riga per articolo.
-2. **Smart App Banner + barra fissa** su iPhone Safari: entrambi (consiglio: il banner è di sistema e discreto, la barra copre i browser interni) o solo uno?
-3. **Screenshot di WhatsApp negli articoli**: consiglio di **non** usarli (interfaccia e marchio di terzi, e invecchiano a ogni aggiornamento di WhatsApp) e di descrivere i passi a parole, con le etichette esatte. Ti va bene?
-4. **Gli articoli al lancio**: i nove proposti ti convincono, o ne togli/aggiungi qualcuno?
-5. **News al lancio**: dalla 2.0 in poi, o la sezione nasce con la prossima versione?
+1. **Slug tradotti** nelle altre lingue (`/it/guida/esportare-chat-whatsapp-iphone/`): ogni articolo dichiara il proprio slug per lingua.
+2. **Smart App Banner e barra fissa**, entrambi, su iPhone e iPad.
+3. **Niente screenshot di WhatsApp** negli articoli: i passi dentro WhatsApp si descrivono a parole, con le etichette esatte.
+4. **I nove articoli** della sitemap sono quelli del lancio.
+5. **Novità dalla 2.0** in poi.
