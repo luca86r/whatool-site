@@ -36,3 +36,13 @@ Ogni affermazione del revisore su fatti esterni è stata verificata prima di acc
 | A8 | Il badge finale non ha testo intorno | **Accolta** | |
 | — | Sezione «Export or backup» | **Accolta** | Risponde a una confusione reale (anche il sottotitolo dello store dice «backup»). L'affermazione sul backup di iCloud resta **da confermare sul Help Center** |
 | — | Niente dati strutturati HowTo | **Accolta** | Google non mostra più i risultati HowTo dal 2023; bastano `FAQPage` e `BreadcrumbList`, come già in #6 |
+
+## Verifiche sull'Help Center di WhatsApp (06-12-2026)
+
+Pagine lette con Chrome headless, perché il testo è caricato via JavaScript; fonti nella scheda dei fatti.
+
+- **Advanced chat privacy è in corso di sostituzione con «Restricted chat».** Confermato che, quando è attiva, nessuno può esportare la chat. Non è vero che «anyone in a chat» possa attivarla: nei gruppi la attivano gli amministratori. L'articolo ora nomina Restricted chat, cita il vecchio nome e toglie la posizione dell'impostazione, che l'Help Center non indica per la nuova funzione.
+- **Su iPhone le scelte per i media sono tre**: “With all media”, “With selected media…”, “Without media”. Il passo 4 le cita esatte.
+- **Destinazioni**: l'Help Center fa gli esempi Message, Save to Files, Notes. Il passo 5 li usa.
+- **I messaggi «visualizza una volta» non vengono esportati**: aggiunto.
+- **Backup ed export**: il backup ripristina la cronologia dentro WhatsApp; un export «can't be re-imported because it's a text file and not a backup file». La sezione «Export or backup» ora dice esattamente questo.

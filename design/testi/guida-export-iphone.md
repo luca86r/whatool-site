@@ -16,12 +16,12 @@ Want to read and search the chat on your iPhone? [Install Whatool first], and �
 1. Open WhatsApp and the chat you want to keep: a person or a group.
 2. Tap the name at the top of the screen.
 3. Scroll down and tap “Export chat”.
-4. If the chat has photos or videos, WhatsApp asks about media. “Without media” makes a small file with the messages; the other choice attaches the photos and videos and makes the file much larger. To read the chat in Whatool, choose “Without media”: Whatool only needs the text.
-5. The share sheet opens. Send the file to an app, save it in Files, mail it or AirDrop it.
+4. If the chat has photos or videos, WhatsApp asks about them: “With all media”, “With selected media…” or “Without media”. “Without media” makes a small file with the messages; the other two attach photos and videos and make it much larger. To read the chat in Whatool, choose “Without media”: Whatool only needs the text.
+5. The share sheet opens. Choose where the file goes: Messages, Save to Files, Notes, Mail or an app such as Whatool.
 
 ## What the export contains
 
-WhatsApp makes a `.zip` file named after the chat, such as “WhatsApp Chat - Family.zip”. Inside is a text file with the messages, each with its sender and the time it was sent, and the media too if you chose to include them.
+WhatsApp makes a `.zip` file named after the chat, such as “WhatsApp Chat - Family.zip”. Inside is a text file with the messages, each with its sender and the time it was sent, and the media too if you chose to include them. View once messages are not exported.
 
 The file is a copy. Deleting the chat in WhatsApp later leaves the export as it is.
 
@@ -37,13 +37,11 @@ Free on the App Store · the chat stays on your device
 
 ## Export or backup
 
-A WhatsApp backup on iCloud restores into WhatsApp only. An export is a file you keep, open and search, one chat at a time.
+A WhatsApp backup restores your chats into WhatsApp when you change or lose your phone. An export is a text file of one chat: WhatsApp can't import it back, but you can keep it, open it and search it.
 
 ## When “Export chat” is missing
 
-The chat probably has Advanced Chat Privacy turned on. Anyone in a chat can switch this WhatsApp setting on, and while it is on, nobody in the chat can export it. You find it among the chat's settings, after tapping its name.
-
-<!-- Le tre affermazioni di questa sezione vanno confermate sul Help Center di WhatsApp prima della pubblicazione (fatti.md). -->
+The chat probably has Restricted chat turned on, called Advanced chat privacy in earlier versions of WhatsApp. While it is on, nobody in the chat can export it. In a group, an admin can turn it on or off; in a chat between two people, either of you can.
 
 ## Related guides
 

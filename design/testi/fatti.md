@@ -38,9 +38,10 @@ API pubblica dell'App Store, per paese: Stati Uniti **4,3** (70 valutazioni), Me
 | Fatto | Fonte |
 |---|---|
 | L'export è un `.zip` il cui nome comincia con `WhatsApp Chat - `, anche senza media | spec `parsing-chat` dell'app, misurato l'08-09-2026 |
-| **Advanced Chat Privacy**: impostazione per singola chat; chiunque nella chat può attivarla (nei gruppi l'amministratore può riservarla a sé); se attiva, nessuno può esportare la chat; si trova toccando il nome della chat | TechCrunch (23-04-2025), EFF (09-2025). **Da confermare sul Help Center di WhatsApp prima della pubblicazione** |
+| **Restricted chat** (sostituisce Advanced chat privacy, che resta attiva nelle chat dove era già accesa): se attiva, nessuno nella chat può esportarla; nei gruppi la attivano gli amministratori, nelle chat a due uno qualunque dei partecipanti | Help Center, [About restricted chat](https://faq.whatsapp.com/715385484388016/), letto il 06-12-2026; blog di WhatsApp, [Introducing Advanced Chat Privacy](https://blog.whatsapp.com/introducing-advanced-chat-privacy) (23-04-2025) |
+| **Export su iPhone**: nome del contatto o del gruppo → “Export chat” → se ci sono media, “With all media”, “With selected media…” o “Without media” → destinazione (es. Message, Save to Files, Notes). Esce un file ZIP; i messaggi «visualizza una volta» non sono esportati; l'export non si reimporta in WhatsApp perché «it's a text file and not a backup file» | Help Center, [How to export your chat history](https://faq.whatsapp.com/en/android/23756533/?cms_platform=iphone), scheda iOS, letto il 06-12-2026 |
 | L'export è un file indipendente: cancellare la chat in WhatsApp dopo l'export non lo tocca | natura del file: una copia salvata altrove |
-| Il backup di iCloud di WhatsApp si ripristina solo dentro WhatsApp; non è un file leggibile | **Da confermare sul Help Center di WhatsApp prima della pubblicazione** |
+| Il backup (iCloud o spazio cloud di WhatsApp) serve a ripristinare la cronologia dentro WhatsApp quando si perde o si cambia telefono | Help Center, [Back Up or Restore Your Chats](https://faq.whatsapp.com/1144861179456352/) e [How to back up your chat history](https://faq.whatsapp.com/481135090640375/?cms_platform=iphone), letti il 06-12-2026 |
 | Limiti sul numero di messaggi esportati (si legge 40.000 senza media, 10.000 con media) | **Non verificato** da fonte ufficiale: non si cita |
 
 ## Cosa non si afferma
