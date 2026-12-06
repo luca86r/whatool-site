@@ -1,6 +1,13 @@
 # CLAUDE.md
 
-Sito web di Whatool (app iOS, repo `luca86r/whatool-swift`). Il lavoro da fare è tracciato nelle issue di questo repository: le decisioni aperte hanno l'etichetta `attende-luca`, con le domande nella sezione «Domande per Luca».
+Sito web di Whatool (app iOS, repo `luca86r/whatool-swift`).
+
+## Prima di ogni passo
+
+1. **Leggi `docs/percorso.md`**: l'approccio deciso con Luca e i principi che valgono per ogni passo.
+2. **Apri l'issue #22** (fissata in cima): la sequenza dei passi, come sotto-issue in ordine. Un passo comincia solo quando Luca ha approvato il precedente.
+
+Il lavoro si traccia nelle issue di questo repository. Le decisioni aperte hanno l'etichetta `attende-luca`, con le domande nella sezione «Domande per Luca». Quando una decisione cambia l'approccio, si aggiorna anche `docs/percorso.md`.
 
 ## Convenzioni
 
