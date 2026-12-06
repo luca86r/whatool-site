@@ -45,10 +45,20 @@ Senza revisione i testi escono di qualità bassa. Perciò **ogni testo destinato
 
 - **Skill taste** (`taste-skill:design-taste-frontend`), tipo di pagina *software*, con il suo gate superato a ogni larghezza.
 - **Palette dell'app**, non estratta a sorte: verde brand `#46c832` (chiaro) / `#26701c` (scuro), evidenziazione `#ff8000` / `#ff9f0a`, bolle e superfici dal prototipo `whatool-swift/design/prototipo/prototipo-whatool.html`.
-- **Interfaccia vera dell'app**, come HTML vivo ricavato dal prototipo, e screenshot reali da `whatool-swift/fastlane/screenshots`. Mai un'interfaccia generica.
+- **Direzione C, scura** (#5, scelta da Luca il 06-12-2026): fondo quasi nero, il verde del marchio come azione, l'app in modalità scura.
+- **Interfaccia vera dell'app, in catture vere** (decisa il 06-12-2026, al posto delle schermate rifatte in HTML, che rendevano poco). Le catture e i brevi video dell'app in scuro li produce lo sviluppo con un piano di cattura nel repository dell'app (whatool-swift#537), e li deposita in `build/per-sito/<versione>-<data>/` con un manifesto. Il sito li copia da lì. Le animazioni che mostrano l'app sono quei video, non disegni. Mai un'interfaccia generica.
 - **Niente logo né colori di WhatsApp**: si nomina, non si imita.
 - **Le scelte visive si mostrano affiancate sulla tavola**, desktop e mobile, e sceglie Luca. Non si chiedono a parole.
 - I mockup sono **in inglese**; le lingue di lancio le decide #3.
+
+## Il sito segue l'app (deciso il 06-12-2026)
+
+L'app ha una roadmap con un rinnovo pesante dell'interfaccia: la 3.0, prima della submission di aprile 2027 (`whatool-swift/design/smontaggio.md`). Il sito deve seguirla senza essere ridisegnato.
+
+- **Ogni cattura è un file sostituibile, identificato dal suo nome** (`cerca-chat`, `merge`…), non dal suo contenuto. Una cattura nuova con lo stesso nome entra nella pagina senza toccare il layout. Il sito non disegna niente sopra le catture: nessuna etichetta, freccia o evidenziazione posizionata sui pixel dell'app.
+- **Le catture si rifanno a ogni versione dell'app che cambia uno schermo fotografato**, come quelle dello store. Una cattura che sparisce o cambia nome si nota nel manifesto, non nella pagina.
+- **Le cornici e i formati vengono dal dispositivo** (iPhone, iPad), non dall'interfaccia: una cattura alta o larga diversamente si adatta alla sua cornice.
+- **I testi non descrivono l'interfaccia più del necessario.** Le etichette dell'app citate nella guida (per esempio «Import to Whatool») si ricontrollano a ogni versione che le cambia, insieme alle catture.
 
 ## Dove stanno le cose
 
