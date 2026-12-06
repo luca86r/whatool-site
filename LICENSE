@@ -1,0 +1,62 @@
+This repository contains two kinds of material, licensed differently.
+
+1. CODE — MIT License
+2. CONTENT AND BRAND — All rights reserved
+
+If you are unsure which part a file belongs to, it is CONTENT unless it is
+listed as CODE below.
+
+
+1. CODE — MIT License
+=====================
+
+"Code" means the source that builds the website: templates and components
+(.astro, .ts, .tsx, .js, .mjs), stylesheets (.css, .scss), build and
+configuration files, scripts, and GitHub workflow files.
+
+Copyright (c) 2026 Luca Rubin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. CONTENT AND BRAND — All rights reserved
+==========================================
+
+"Content" means everything published on the website that is not Code,
+including: texts and their translations (Markdown and MDX files, page copy,
+FAQ, guides, news), screenshots, images, illustrations, icons, videos, and the
+Whatool name, logo and app icon.
+
+Copyright (c) 2014-2026 Luca Rubin. All rights reserved.
+
+No license is granted to copy, modify, translate, redistribute or publish the
+Content, in whole or in part, without prior written permission. Short
+quotations with attribution and a link to the original page are welcome.
+
+"Whatool" and the Whatool logo and app icon are trademarks of Luca Rubin.
+Nothing in this repository grants any right to use them.
+
+
+Third-party material
+====================
+
+Files from third parties (for example fonts, the "Download on the App Store"
+badge, or open-source libraries) remain under their own licenses and terms.
+WhatsApp, LINE, App Store, iPhone and iPad are trademarks of their respective
+owners; Whatool is not affiliated with or endorsed by them.
