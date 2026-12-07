@@ -118,6 +118,11 @@
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
   @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
 </style>
+<style>
+  .footer__cookie { all: unset; cursor: pointer; color: inherit; font: inherit; }
+  .footer__cookie:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__cookie:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+</style>
 <body>
 <!-- type: software (an iPhone and iPad app; site-kind software)
      deal: hero collage (dealt; its h1 holds 48 characters and the approved h1 has 44), nav centre, close type,
@@ -133,7 +138,7 @@
     <a class="nav__logo" href="#top"><img src="../comune/icona-whatool.png" alt="" width="28" height="28">Whatool</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
-        <a class="nav__link" href="guida.html">Guide <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="guida-indice.html">Guide <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="guida.html">
@@ -154,8 +159,8 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
-      <div class="nav__item"><a class="nav__link" href="mailto:whatool@lucarubin.com">Support</a></div>
+      <div class="nav__item"><a class="nav__link" href="faq.html">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="supporto.html">Support</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-home-header&amp;mt=8">Get Whatool free</a>
@@ -205,7 +210,7 @@
         <div class="span-5">
           <h2 id="privacy-h">Your chats stay on your iPhone</h2>
           <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account and opens your chats with no connection. The free version shows ads; your messages are never part of them.</p>
-          <p class="section-link"><a class="link" href="#faq">Read the privacy details</a></p>
+          <p class="section-link"><a class="link" href="privacy.html">Read the privacy details</a></p>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7">
           <figure class="device device--iphone"><img src="../catture/senza-rete__iPhone18ProMax.jpg" width="780" height="1694" alt="Whatool on an iPhone with no connection, the Family chat searched for beach" loading="lazy" decoding="async"></figure>
@@ -277,7 +282,7 @@
       <div class="grid">
         <div class="span-5">
           <h2 id="faq-h">Questions about Whatool</h2>
-          <p class="section-link"><a class="link" href="mailto:whatool@lucarubin.com">See all questions</a></p>
+          <p class="section-link"><a class="link" href="faq.html">See all questions</a></p>
           <div class="store-card" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free with in-app purchases">
             <img src="../comune/icona-whatool.png" alt="" width="96" height="96">
             <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free · In-App Purchases</span><span>iPhone and iPad · 10 languages</span></div>
@@ -307,9 +312,9 @@
           <p class="footer__lede">Read and search exported WhatsApp and LINE chats on iPhone and iPad.</p>
         </div>
         <div class="span-2 footer__col"><h3>Guide</h3><ul><li><a href="guida.html">Export on iPhone</a></li><li><a href="#how">Open an export</a></li><li><a href="#search">Search a chat</a></li><li><a href="#merge">MERGE chats</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="mailto:whatool@lucarubin.com">Support</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Whatool</h3><ul><li><a href="#contact">News</a></li><li><a href="https://www.lucarubin.com">lucarubin.com</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="#privacy">Privacy</a></li><li><a href="#contact">Legal</a></li><li><a href="#contact">Cookie settings</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="faq.html">FAQ</a></li><li><a href="supporto.html">Support</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Whatool</h3><ul><li><a href="novita.html">News</a></li><li><a href="https://www.lucarubin.com">lucarubin.com</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="legale.html">Legal</a></li><li><button type="button" class="footer__cookie" data-cookie-settings>Cookie settings</button></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Luca Rubin</span>
