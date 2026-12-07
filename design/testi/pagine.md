@@ -19,7 +19,7 @@ How to get a chat out of WhatsApp, open it on your iPhone or iPad and find the m
 - **How to export a WhatsApp chat on iPhone**: tap the chat's name, then “Export chat”, and choose where the file goes.
 - **How to export a LINE chat**: save a LINE chat as a file that Whatool opens.
 
-## Read and search
+## Read and search your chats
 
 - **How to open an exported WhatsApp chat**: from the share sheet, or from a file you saved in Files.
 - **How to search a WhatsApp chat**: by word, sender or date, in one chat or in all of them.
@@ -28,8 +28,8 @@ How to get a chat out of WhatsApp, open it on your iPhone or iPad and find the m
 
 ## Purchases and help
 
-- **How to remove ads and restore purchases**: what the purchases do, and how to get them back on a new iPhone.
-- **When an export won't open**: what to check, from the missing “Export chat” to a file Whatool can't read.
+- **How to remove ads and restore purchases in Whatool**: what the purchases do, and how to get them back on a new iPhone.
+- **When an exported chat won’t open**: what to check, from the missing “Export chat” to a file Whatool can't read.
 
 <!-- card dell'app ★, a fine indice -->
 
@@ -45,7 +45,7 @@ How to get a chat out of WhatsApp, open it on your iPhone or iPad and find the m
 <!-- description: Answers about Whatool: privacy, importing a WhatsApp export, photos and voice notes, the iCloud backup, the free version and restoring purchases. -->
 <!-- Dati strutturati FAQPage con le stesse domande e risposte. Ogni «→» è un link all'articolo indicato. -->
 
-# Questions about Whatool
+# Whatool FAQ: exported WhatsApp chats on iPhone
 
 Whatool opens the chats you export from WhatsApp and lets you search them on iPhone and iPad. Short answers below, with a link to the guide where there's more to say.
 
@@ -81,7 +81,7 @@ No. Whatool asks for no account and no sign-in, and opens your chats with no con
 **Does the free version show ads?**
 Yes, through Google AdMob. They never see your chats, which stay on your device. An in-app purchase removes them, and where your region asks for consent to ads, you can change it in Settings → “Privacy options”.
 
-## Import
+## Importing a WhatsApp chat
 
 **How do I get a chat into Whatool?**
 Install Whatool first. In WhatsApp, tap the chat's name, then “Export chat”, and “Without media” if asked. In the share sheet, tap “Import to Whatool”; if it isn't listed, tap “Edit Actions…” and add it. Whatool imports the chat by itself. → How to export a WhatsApp chat on iPhone
@@ -101,7 +101,7 @@ No. Whatool reads the text of your messages, which is why “Without media” is
 **Can Whatool open my WhatsApp backup on iCloud?**
 No. It opens chats you export from WhatsApp, one chat at a time. Your iCloud backup stays as it is.
 
-## Purchases
+## The free version and purchases
 
 **Is Whatool free?**
 Yes. The free version keeps up to 3 chats and shows ads. In-app purchases remove the ads, lift the chat limit and lift the MERGE limit, one at a time or all together. → How to remove ads and restore purchases
@@ -122,7 +122,7 @@ Open Whatool, tap Settings (the gear in “Your Chats”), then “Additional fe
 <!-- description: Every version of Whatool since its return in 2026, newest first: search rebuilt, Dark Mode, seven new languages, faster imports. -->
 <!-- Si scrive il mese: il giorno esatto di uscita non è nei dati letti (fatti.md, «Versioni dalla 2.0»). Le righe vengono dalla prima frase del «What's New» di ogni versione. -->
 
-# What's new in Whatool
+# What’s new in Whatool, the chat search app
 
 On the App Store since 2014 and rebuilt in 2026. Every version since then, newest first.
 
@@ -148,7 +148,7 @@ On the App Store since 2014 and rebuilt in 2026. Every version since then, newes
 <!-- Il corpo è il «What's New» pubblicato sull'App Store, invariato tranne l'ultima riga (l'invito alla recensione resta nell'app). -->
 <!-- Cattura: la 2.5 cambia la Guida e «Received»; le catture del sito vengono dalla 3.0 (#5), quindi la pagina della 2.5 va senza cattura. -->
 
-# Whatool 2.5
+# Whatool 2.5: what’s new for your chats
 
 December 2026
 
@@ -177,15 +177,15 @@ Getting started is easier, and the files you receive are finally in order.
 <!-- description: Get help with Whatool on iPhone and iPad: guides to try first, how to report a problem, and how to restore your purchases. -->
 <!-- Qui la voce usa «we» (fatti.md, «Voce»). Nessun tempo di risposta promesso: non è un fatto. -->
 
-# Whatool support
+# Whatool support for exported WhatsApp chats
 
 Most questions already have an answer in the guide or the FAQ. If yours doesn't, write to us.
 
-## Try these first
+## Start with the guide and FAQ
 
 - How to export a WhatsApp chat on iPhone
-- When an export won't open
-- Questions about Whatool
+- When an exported chat won’t open
+- Whatool FAQ
 
 ## Report a problem
 
@@ -201,9 +201,7 @@ You can also write to **whatool@lucarubin.com**. Tell us:
 
 On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you're signed in with.
 
-## Trademarks
-
-Own a trademark named on this site and see a problem? Write to the same address and we'll look at it.
+<!-- La frase sui marchi è passata nelle note legali (revisione #21, 07-12-2026). -->
 
 <!-- ============================================================ -->
 <!-- PRIVACY · /en/privacy/ -->
@@ -218,22 +216,22 @@ Whatool reads and stores your messages on your iPhone or iPad and sends none of 
 
 ## The app
 
-**Your chats.** Whatool imports, reads and searches your exports on your device, and works with no connection. Your messages go to no one, not even the developer.
+**Your exported chats.** Whatool imports, reads and searches your exports on your device, and works with no connection. Your messages go to no one, not even the developer.
 
-**Ads and statistics.** The free version shows ads through Google AdMob, and the app counts how it is used with Google Firebase. The App Store privacy label lists what they collect: identifiers, approximate location and advertising data. Your chats are not part of it.
+**Ads and statistics in Whatool.** The free version shows ads through Google AdMob, and the app counts how it is used with Google Firebase. The App Store privacy label lists what they collect: identifiers, approximate location and advertising data. Your chats are not part of it.
 
-**Your choices.** An in-app purchase removes the ads. Where your region asks for consent to ads, you can change it in Settings → “Privacy options”.
+**Your choices about ads.** An in-app purchase removes the ads. Where your region asks for consent to ads, you can change it in Settings → “Privacy options”.
 
 <!-- invito ★, nuovo: chi arriva qui dalla home sta valutando l'app (struttura.md §6 aggiornata) -->
 
-Read and search your exported chats on iPhone and iPad, with nothing sent to a server.
+Read and search your exported chats on iPhone and iPad. Your chats are never sent to a server.
 
 [Download on the App Store]
 
 [Read the app's full privacy policy]
 <!-- link: https://www.iubenda.com/privacy-policy/71611094 -->
 
-## This site
+## The Whatool website
 
 <!-- PROVVISORIO: dipende da #7 (Analytics) e #8 (informativa del sito). Testo da confermare quando sono decise. -->
 This site counts visits and clicks on the App Store button with Google Analytics, only if you agree in the cookie banner. You can change your choice at any time.
@@ -247,29 +245,35 @@ This site counts visits and clicks on the App Store button with Google Analytics
 <!-- ============================================================ -->
 
 <!-- title: Legal notes | Whatool -->
-<!-- description: Trademarks, licence and credits for the Whatool website. -->
+<!-- description: Trademarks, license and credits for the Whatool website. -->
 
-# Legal notes
+# Legal notes for the Whatool chat app
 
-## Trademarks
+Trademarks, license and credits for the Whatool website.
+
+## Trademarks, license and credits
+
+### WhatsApp, LINE and Apple trademarks
 
 WhatsApp and LINE are trademarks of their respective owners. Whatool is an independent app: it is not affiliated with, endorsed or sponsored by WhatsApp or LINE.
 
 Apple, the Apple logo, App Store, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries.
 <!-- La riga per i siti fuori dagli Stati Uniti, dalle linee guida di Apple (fatti.md, «Marchi Apple»). -->
 
-## Licence
+Own a trademark named on this website and see a problem? Write to whatool@lucarubin.com and we'll look at it.
 
-The code of this site is released under the MIT License. The texts, pictures and the Whatool brand are not: all rights reserved. The source is on GitHub.
+### Whatool website license
+
+The code of this website is released under the MIT License. The texts, pictures and the Whatool brand are not: all rights reserved. The source is on GitHub.
 <!-- link: https://github.com/luca86r/whatool-site -->
 
-## Credits
+### Fonts on the Whatool website
 
 Type: Manrope and JetBrains Mono, under the SIL Open Font License.
 
-## Author
+### Who makes Whatool
 
-Whatool and this site are made by Luca Rubin, an independent developer. Contact: whatool@lucarubin.com.
+Whatool and this website are made by Luca Rubin, an independent developer. Contact: whatool@lucarubin.com.
 
 <!-- ============================================================ -->
 <!-- 404 -->
@@ -277,13 +281,13 @@ Whatool and this site are made by Luca Rubin, an independent developer. Contact:
 
 <!-- title: Page not found | Whatool -->
 
-# This page isn't here
+# Page not found: try the Whatool chat guide
 
 The address may be old or mistyped. Try one of these:
 
 - How to export a WhatsApp chat on iPhone
 - Guide
-- Questions about Whatool
+- Whatool FAQ
 - Home
 
 <!-- invito ★ -->

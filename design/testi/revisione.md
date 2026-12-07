@@ -79,3 +79,43 @@ Testi in `design/testi/pagine.md`. Il revisore è un agente indipendente: ha ric
 
 ### Nota sul controllo automatico
 `copy-lint` conta sul file intero 5 frasi di contrasto («instead of», «isn't»…) contro un limite di 2. Il limite vale per pagina, e nessuna pagina ne ha più di 2: si ricontrolla pagina per pagina quando sono costruite.
+
+---
+
+## Revisione dei testi cambiati costruendo le pagine in C (#21, 07-12-2026)
+
+Il controllo automatico del design ha chiesto alcuni cambi:
+- **Ogni h1 nomina la categoria**: chat, WhatsApp o viewer, in 2–8 parole e al massimo 48 caratteri.
+- **Ogni h2/h3 nomina una cosa**.
+
+Costruendo le pagine sono nati anche testi nuovi: pulsanti, titoli di sezione, schede. Il revisore indipendente ha ricevuto l'elenco «prima → ora», `docs/percorso.md`, la scheda dei fatti e `pagine.md`, ma non la conversazione. Ha fatto 25 osservazioni.
+
+### Accolte
+1. **Indice della guida:** «Read and search your chats», «How to remove ads and restore purchases in Whatool», «When an exported chat won’t open». Vanno bene come sono.
+2. **FAQ, h1:** «Whatool FAQ: exported WhatsApp chats on iPhone». I link che portano alla FAQ, nel supporto e nella 404, diventano «Whatool FAQ».
+3. **FAQ:** «Importing a WhatsApp chat», più vicino a quello che si cerca.
+4. **Niente «chat viewer» come riempitivo.** «Viewer» non è la voce dell'app, che sull'App Store si chiama «Saved Chat Search», e la riduce a un visore. I nuovi h1:
+   - novità: «What’s new in Whatool, the chat search app»;
+   - versione: «Whatool 2.5: what’s new for your chats»;
+   - note legali: «Legal notes for the Whatool chat app»;
+   - 404: «Page not found: try the Whatool chat guide».
+5. **Novità:** il secondo pulsante dell'hero portava all'elenco subito sotto. Ora porta all'ultima versione: «What’s new in 2.5».
+6. **Versione:** «Read the notes» diventa «All versions».
+7. **Versione: un solo pulsante verde verso l'App Store, come approvato.** «Get the update» diventa un link nel testo: «Update it from the App Store», con un proprio `ct` (`en-news-update`).
+8. **Supporto:** «Start with the guide and FAQ», perché la lista contiene anche la FAQ, che non è una guida.
+9. **Supporto: la frase sui marchi passa nelle note legali.** Lì sta nel blocco dei marchi, con l'indirizzo scritto per intero. Sotto «Restore your purchases» la gerarchia era sbagliata.
+10. **Supporto: tolta l'email rifatta in HTML** accanto a «Report a problem». Al suo posto c'è la cattura vera dei file esportati: `percorso.md` vuole catture vere, non schermate rifatte.
+11. **Privacy, chiusura: «Your chats are never sent to a server.»** «Nothing is sent to a server» era falso: la versione gratuita usa AdMob e Firebase, e la scheda dei fatti dice che la promessa riguarda le chat. Era l'osservazione più importante.
+12. **Privacy:** «Your exported chats» e «Your choices about ads».
+13. **Note legali:** «license» e «website» ovunque, come nel resto del sito, che usa l'inglese americano. Titoli: «Whatool website license», «Fonts on the Whatool website», «Who makes Whatool».
+14. **404: un solo invito.** Il titolo della chiusura è l'invito approvato, «Looking for a way to read an exported chat?», e non c'è più la seconda chiusura presa dalla home. Il pulsante dell'hero ha un suo `ct` (`en-404-hero`): prima aveva lo stesso della chiusura.
+15. **Supporto: tolta la riga «Free on the App Store · …»** sotto pulsanti che non portano all'App Store.
+
+### Accolte in parte
+16. **Note legali, gerarchia:** il revisore proponeva tre h2. Ma il sistema vuole un solo h2 per sezione, il primo nel suo `.wrap`. Ora la sezione ha un h2, «Trademarks, license and credits», e quattro h3 allo stesso livello. Il primo è «WhatsApp, LINE and Apple trademarks».
+
+### Respinte
+17. **Il testo dell'email di segnalazione non sarebbe nella scheda dei fatti.** *Verificato:* oggetto e testo sono quelli dell'app (`Base.lproj/Localizable.strings`, `…BUG_REPORT.E-MAIL_SUBJECT` e `…E-MAIL_BODY`). L'immagine è stata comunque tolta, per il punto 10.
+
+### Senza modifiche
+La scheda dell'app nelle novità, «Versions since 2.0», «In this version», «All versions», l'h1 del supporto con i due pulsanti, «Ads and statistics in Whatool», «The Whatool website» e il lead della privacy vanno bene così.

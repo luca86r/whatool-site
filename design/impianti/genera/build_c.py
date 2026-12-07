@@ -61,6 +61,31 @@ def nav_menu(html):
             html = html.replace(f'<div class="ui ui-whatool wt menu-ui">{old}</div>', f'<div class="stage-device menu-dev">{cap(name)}</div>')
     return html
 
+# Every link of the menu and the footer goes to a page that exists (struttura.md §3, #5): the pages of #21.
+PAGES = {'guide': 'guida-indice.html', 'article': 'guida.html', 'faq': 'faq.html', 'support': 'supporto.html', 'news': 'novita.html',
+         'privacy': 'privacy.html', 'legal': 'legale.html'}
+def site_links(html, here=None):
+    html = re.sub(r'(<a class="nav__link" href=")(?:guida\.html|#top)(")', r'\1guida-indice.html\2', html)
+    html = re.sub(r'(<a class="menu-card span-4" href=")(?:guida\.html|#top)(")', r'\1guida.html\2', html)
+    html = re.sub(r'href="(?:index\.html)?#faq"', 'href="faq.html"', html)
+    html = re.sub(r'href="(?:index\.html)?#privacy"', 'href="privacy.html"', html)
+    html = html.replace('<a class="nav__link" href="mailto:whatool@lucarubin.com">Support</a>', '<a class="nav__link" href="supporto.html">Support</a>')
+    html = html.replace('<li><a href="mailto:whatool@lucarubin.com">Support</a></li>', '<li><a href="supporto.html">Support</a></li>')
+    html = html.replace('<li><a href="#top">Export on iPhone</a></li>', '<li><a href="guida.html">Export on iPhone</a></li>')
+    html = html.replace('<li><a href="#contact">News</a></li>', '<li><a href="novita.html">News</a></li>')
+    html = html.replace('<li><a href="#contact">Legal</a></li>', '<li><a href="legale.html">Legal</a></li>')
+    # not a page: the button that opens the cookie preferences again (#8)
+    html = html.replace('<li><a href="#contact">Cookie settings</a></li>', '<li><button type="button" class="footer__cookie" data-cookie-settings>Cookie settings</button></li>')
+    html = html.replace(' aria-current="page"', '')
+    if here:
+        html = re.sub(rf'(<a class="nav__link" href="{re.escape(here)}")', r'\1 aria-current="page"', html, count=1)
+    return html
+LINK_CSS = """<style>
+  .footer__cookie { all: unset; cursor: pointer; color: inherit; font: inherit; }
+  .footer__cookie:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__cookie:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+</style>"""
+
 dev_head = lambda h: h.replace('<link rel="stylesheet" href="../comune/whatool-ui.css">', '<link rel="stylesheet" href="../comune/whatool-ui.css">\n<link rel="stylesheet" href="../comune/dispositivo.css">', 1)
 VIDEO_JS = '<script type="module" src="../comune/video.js"></script>\n'
 
@@ -187,7 +212,7 @@ def build_home():
         <div class="span-5">
           <h2 id="privacy-h">Your chats stay on your iPhone</h2>
           <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account and opens your chats with no connection. The free version shows ads; your messages are never part of them.</p>
-          <p class="section-link"><a class="link" href="#faq">Read the privacy details</a></p>
+          <p class="section-link"><a class="link" href="privacy.html">Read the privacy details</a></p>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7">
           {cap('senza-rete', ALT['senza-rete'])}
@@ -271,7 +296,8 @@ def build_home():
 {SCRIPTS}</body>
 </html>
 '''
-    open(D + 'index.html', 'w').write(dev_head(h) + CSS + '\n' + body.replace(SCRIPTS, SCRIPTS + VIDEO_JS))
+    body = body.replace('<a class="link" href="mailto:whatool@lucarubin.com">See all questions</a>', '<a class="link" href="faq.html">See all questions</a>')
+    open(D + 'index.html', 'w').write(dev_head(h) + CSS + '\n' + LINK_CSS + '\n' + site_links(body.replace(SCRIPTS, SCRIPTS + VIDEO_JS)))
 
 if __name__ == '__main__':
     build_home(); print('c ok')
@@ -411,7 +437,8 @@ def build_guide():
 </html>
 '''
     css = CSS + '\n' + B.GUIDE_CSS.replace('.who-frame > .wt {', '.who-frame > .wt {') + '\n' + GCSS
-    open(D + 'guida.html', 'w').write(dev_head(h) + css + '\n' + body.replace(SCRIPTS, SCRIPTS + VIDEO_JS))
+    body = body.replace('<nav class="crumbs t-small" aria-label="Breadcrumb"><a href="#top">Guide</a>', '<nav class="crumbs t-small" aria-label="Breadcrumb"><a href="guida-indice.html">Guide</a>')
+    open(D + 'guida.html', 'w').write(dev_head(h) + css + '\n' + LINK_CSS + '\n' + site_links(body.replace(SCRIPTS, SCRIPTS + VIDEO_JS), 'guida-indice.html'))
 
 if __name__ == '__main__':
     build_guide(); print('c guide ok')

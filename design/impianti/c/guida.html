@@ -171,6 +171,11 @@
   @media (max-width: 639px) { .hero__art { margin-top: var(--s-4); } }
   @media (min-width: 1024px) { #contains .frame { --ratio: 0px; } #contains .txt-stage { height: 560px; } }
 </style>
+<style>
+  .footer__cookie { all: unset; cursor: pointer; color: inherit; font: inherit; }
+  .footer__cookie:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__cookie:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+</style>
 <body>
 <!-- the guide article of direction C, the same deal as its home: hero collage, nav centre, close type, footer statement,
      rhythm space, buttons pill in the app's green, Manrope, the app's dark mode in every screen.
@@ -183,10 +188,10 @@
     <a class="nav__logo" href="index.html"><img src="../comune/icona-whatool.png" alt="" width="28" height="28">Whatool</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
-        <a class="nav__link" href="#top" aria-current="page">Guide <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="guida-indice.html" aria-current="page">Guide <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-4" href="#top">
+            <a class="menu-card span-4" href="guida.html">
               <div class="panel"><div class="stage-device menu-dev"><figure class="device device--iphone"><img src="../catture/importa__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
               <span class="t-card">Export a chat on iPhone</span>
               <span class="t-small muted">Tap the name, then “Export chat”</span>
@@ -204,8 +209,8 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="index.html#faq">FAQ</a></div>
-      <div class="nav__item"><a class="nav__link" href="mailto:whatool@lucarubin.com">Support</a></div>
+      <div class="nav__item"><a class="nav__link" href="faq.html">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="supporto.html">Support</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-guide-header&amp;mt=8">Get Whatool free</a>
@@ -219,7 +224,7 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <nav class="crumbs t-small" aria-label="Breadcrumb"><a href="#top">Guide</a> › <span>Get your chats out of WhatsApp</span></nav>
+        <nav class="crumbs t-small" aria-label="Breadcrumb"><a href="guida-indice.html">Guide</a> › <span>Get your chats out of WhatsApp</span></nav>
         <h1 id="hero-h">How to export a WhatsApp chat on iPhone</h1>
         <p class="hero__lead">Open the chat in WhatsApp, tap its name at the top, scroll down and tap “Export chat”. Choose whether to include media, then pick where the file goes.</p>
         <p class="hero__install">Want to read and search the chat on your iPhone? <a class="link" href="https://apps.apple.com/app/id818579485?ct=en-guide-inline&amp;mt=8">Install Whatool first</a>, and “Import to Whatool” appears in the share sheet at step 5.</p>
@@ -356,10 +361,10 @@
           <a class="nav__logo" href="index.html"><img src="../comune/icona-whatool.png" alt="" width="28" height="28">Whatool</a>
           <p class="footer__lede">Read and search exported WhatsApp and LINE chats on iPhone and iPad.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Guide</h3><ul><li><a href="#top">Export on iPhone</a></li><li><a href="index.html#how">Open an export</a></li><li><a href="index.html#search">Search a chat</a></li><li><a href="index.html#merge">MERGE chats</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="index.html#faq">FAQ</a></li><li><a href="mailto:whatool@lucarubin.com">Support</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Whatool</h3><ul><li><a href="#contact">News</a></li><li><a href="https://www.lucarubin.com">lucarubin.com</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="index.html#privacy">Privacy</a></li><li><a href="#contact">Legal</a></li><li><a href="#contact">Cookie settings</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Guide</h3><ul><li><a href="guida.html">Export on iPhone</a></li><li><a href="index.html#how">Open an export</a></li><li><a href="index.html#search">Search a chat</a></li><li><a href="index.html#merge">MERGE chats</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="faq.html">FAQ</a></li><li><a href="supporto.html">Support</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Whatool</h3><ul><li><a href="novita.html">News</a></li><li><a href="https://www.lucarubin.com">lucarubin.com</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="legale.html">Legal</a></li><li><button type="button" class="footer__cookie" data-cookie-settings>Cookie settings</button></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Luca Rubin</span>
