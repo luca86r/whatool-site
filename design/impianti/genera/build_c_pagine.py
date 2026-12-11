@@ -569,7 +569,7 @@ def build_404():
 {nav('404')}
 <main id="top">
 {hero('Page not found: try the Whatool chat guide', 'The address may be old or mistyped. Try one of these:',
-      main='cerca-chat', label='Whatool on iPhone, a chat searched for beach', qr=False,
+      main='cerca-chat', label='Whatool on iPhone, a chat searched for “beach”', qr=False,
       extra=EXTRA404, proof=False,
       buttons=btn('Download on the App Store', 'en-404-hero'))}
 </main>

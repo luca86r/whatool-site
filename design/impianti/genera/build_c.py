@@ -39,7 +39,7 @@ def rec(name, label, d='iPhone18ProMax', cls=''):
     return (f'<figure class="device device--{kind}{" " + cls if cls else ""}"><video data-app-video src="{CAT}{name}__{d}.mp4" poster="{CAT}{name}__{d}.jpg" '
             f'width="720" height="1564" muted loop playsinline preload="none" aria-label="{label}"></video></figure>')
 ALT = {
-    'cerca-chat': 'Whatool on iPhone in dark mode: the Family chat searched for beach, four messages found across two years, each match highlighted',
+    'cerca-chat': 'Whatool on iPhone in dark mode: the Family chat searched for “beach”, four messages found across two years, each match highlighted',
     'condividi': 'The iPhone share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions',
     'lista': 'Your Chats in Whatool: the Family chat just imported at the top, ready to open',
     'senza-rete': 'Whatool on an iPhone with no connection, the Family chat searched for “beach”',
@@ -48,7 +48,7 @@ ALT = {
     'guida-export': 'Whatool’s own Help page in dark mode: export a chat from WhatsApp in five steps',
     'importa': 'Import to Whatool: the file WhatsApp Chat - Family.zip, 17 KB, and the arrow button',
     'filtri': 'Search filters in Whatool: people and period',
-    'cerca-tutte': 'A search for beach across all chats in Whatool, grouped by chat',
+    'cerca-tutte': 'A search for “beach” across all chats in Whatool, grouped by chat',
 }
 def nav_menu(html):
     # the menu cards show the app too: the top of a capture, cut by the card
