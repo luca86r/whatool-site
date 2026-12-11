@@ -132,6 +132,7 @@ PCSS = '''<style>
   .inline-cta { margin-top: var(--s-6); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--s-4); justify-items: start; }
   .inline-cta p { font-size: var(--t-lead); max-width: 52ch; }
   .back { display: inline-block; margin-top: var(--s-6); }
+  .more::after, .back::after { margin-left: var(--s-2); }
   .mail { font-size: var(--t-lead); font-weight: 600; }
   .links-404 { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
   .legal-list { margin-top: var(--s-5); gap: var(--s-4); } .legal-list p + p { margin-top: var(--s-2); }
@@ -196,8 +197,8 @@ GUIDE = [
         ('search', 'How to search a WhatsApp chat', 'By word, sender or date, in one chat or in all of them.', 'filtri', None),
         ('old', 'How to find old WhatsApp messages', 'In a chat you’ve exported, jump to a day instead of scrolling back through years.', 'cerca-tutte', None),
         ('merge', 'How to merge WhatsApp chats', 'Several chats on one timeline, in order.', 'merge-scelta', None)]),
-    ('help', 'Purchases and help', [
-        ('purchases', 'How to remove ads and restore purchases in Whatool', 'What the purchases do, and how to get them back on a new iPhone.', 'gratis', None),
+    ('help', 'Help and troubleshooting', [
+        ('purchases', 'How to restore your Whatool purchases', 'Get your purchases back on a new iPhone or iPad.', 'lista', None),
         ('troubleshooting', 'When an exported chat won’t open', 'What to check, from the missing “Export chat” to a file Whatool can’t read.', 'importa', None)]),
 ]
 def row(cid, title, line, capture, href=None):
@@ -230,7 +231,7 @@ def build_guide_index():
           <div class="faq-list page-cards">{items}</div>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7">
-          {cap('gratis', 'The chat list of the free version on iPhone: three chats ready, the others waiting at the limit')}
+          {cap('lista', C.ALT['lista'])}
         </div>
       </div>''')
     secs = [sec_out, sec_read, sec_help]
@@ -275,13 +276,14 @@ FAQ = [
         ('Why is “Export chat” missing?', 'Most likely the chat has Restricted chat turned on, or Advanced chat privacy, the setting it replaced. While it is on, nobody in the chat can export it. In a group, an admin can turn it off from their main phone; in a chat between two people, either of you can.', ('How to export a WhatsApp chat on iPhone', 'guida.html#missing')),
         ('Can I see photos and voice notes?', 'No. Whatool reads the text of your messages, which is why “Without media” is the export to choose.', None),
         ('Can Whatool open my WhatsApp backup on iCloud?', 'No. It opens chats you export from WhatsApp, one chat at a time. Your iCloud backup stays as it is.', None)]),
-    ('purchases', 'The free version and purchases', 'gratis', [
-        ('Is Whatool free?', 'Yes. The free version keeps up to 3 chats and shows ads. In-app purchases remove the ads, lift the chat limit and lift the MERGE limit, one at a time or all together.', ('How to remove ads and restore purchases', G + 'purchases')),
-        ('Can I try it before I export anything?', 'Yes. Tap “Try the sample chat” in the app to see how it works. It counts as one of your 3 free chats, and you can delete it.', None),
+    ('purchases', 'The free version and purchases', 'lista', [
+        ('Is Whatool free?', 'Yes. Whatool is free to download and keeps up to 3 chats for free. Optional in-app purchases remove the ads, make room for more chats and lift the MERGE limit.', ('How to restore your purchases', G + 'purchases')),
+        ('Can I try it before I export anything?', 'Yes. Tap “Try the sample chat” in the app and search it right away. You can delete it whenever you like.', None),
         ('How do I restore my purchases on a new iPhone?', 'Open Whatool, tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Purchases come back on the Apple Account you bought them with; if Whatool says there are no purchases to restore, check which Apple Account you’re signed in with.', ('How to remove ads and restore purchases', G + 'purchases'))]),
 ]
 FAQ_ALT = {'cerca-tutte': 'Whatool on iPhone searching all chats at once, the matches grouped by chat',
-           'senza-rete': 'Whatool on iPhone with no connection, a chat open and searched',
+           'senza-rete': 'Whatool on iPhone, a chat open and searched for “beach”',
+           'lista': C.ALT['lista'],
            'condividi': 'The share sheet on iPhone, with Import to Whatool among the actions',
            'gratis': 'The chat list of the free version on iPhone: three chats ready, the others waiting at the limit'}
 def build_faq():
@@ -316,7 +318,7 @@ def build_faq():
      FAQPage structured data in the head. moment: marquee-row in the close. plan: hero 1 · app 1-2 · privacy 1 · import 1-2 · purchases 1 · footer 1 -->
 {nav('faq', 'faq.html')}
 <main id="top">
-{hero('Whatool FAQ: exported WhatsApp chats on iPhone', 'Whatool opens the chats you export from WhatsApp and lets you search them on iPhone and iPad. Short answers below, with a link to the guide where there’s more to say.',
+{hero('Questions about exported WhatsApp chats on iPhone', 'Whatool opens the chats you export from WhatsApp and lets you search them on iPhone and iPad. Short answers below, with a link to the guide where there’s more to say.',
       main='lista', label='The chat list of Whatool on iPhone, in dark mode',
       buttons=btn('Download on the App Store', 'en-faq-hero'))}
 {chr(10).join(secs)}
@@ -326,13 +328,13 @@ def build_faq():
 </html>
 '''
     page('faq.html', page_type='faq', body=body, here='faq.html', jsonld=ld,
-         meta=meta('Whatool FAQ: exported WhatsApp chats on iPhone and iPad', 'Answers about Whatool: privacy, importing a WhatsApp export, photos and voice notes, the iCloud backup, the free version and restoring purchases.', '/en/faq/'))
+         meta=meta('Whatool FAQ: exported WhatsApp chats on iPhone and iPad', 'Short answers about Whatool on iPhone and iPad: where your chats are kept, how to import a WhatsApp export, how search works, and how to restore purchases.', '/en/faq/'))
 
 # ---------------------------------------------------------------------------- news
 # the «What's New» published on the App Store, en-US (fatti.md, «Note di rilascio»); the month only (fatti.md, «Versioni dalla 2.0»)
 VERSIONS = [
-    ('2.5', 'December 2026', '2026-12', 'Getting started is easier, and the files you receive are in order.',
-     'Getting started is easier, and the files you receive are finally in order.',
+    ('2.5', 'December 2026', '2026-12', 'Getting started is easier, and every file you receive sits in one list.',
+     'Getting started is easier, and every file you receive sits in one list.',
      ['Refreshed Help: the steps to export a chat from WhatsApp, plus short videos on searching and merging chats.',
       'Received, now tidy: all your files in a single list, where you can import them again or delete them.',
       'More reliable imports and clearer buttons.'],
@@ -365,8 +367,8 @@ VERSIONS = [
       'A new step-by-step guide shows how to export a chat from WhatsApp, and the Help videos start right away, no download needed.',
       'Merging, importing, and deleting conversations is more reliable.',
       'Text revised throughout the app.'], None),
-    ('2.1', 'September 2026', '2026-09', 'Getting a chat from WhatsApp into Whatool is instant again.',
-     'Getting a chat from WhatsApp into Whatool is instant again.',
+    ('2.1', 'September 2026', '2026-09', 'Share a chat from WhatsApp and Whatool opens it right away.',
+     'Share a chat from WhatsApp and Whatool opens it right away.',
      ['Choose Whatool when you share a chat from WhatsApp and the conversation opens right away, on the latest versions of iOS too.',
       'See the full file name before you load it, so you always know which chat you’re opening.',
       'If a file can’t be read, Whatool tells you straight away instead of leaving you with half a conversation.',
@@ -424,7 +426,7 @@ def build_news():
      to review stays in the app). No capture: the site's captures come from 3.0 (#5). plan: hero 1 · notes 1 · footer 1 -->
 {nav('news')}
 <main id="top">
-{hero(f'Whatool {v}: what’s new for your chats', intro, art=card_v, label=f'Whatool {v}, {m}', qr=False,
+{hero(f'What’s new in Whatool {v} for iPhone and iPad', intro, art=card_v, label=f'Whatool {v}, {m}', qr=False,
       crumbs=f'<nav class="crumbs t-small" aria-label="Breadcrumb"><a href="novita.html">News</a> › <span>Whatool {v}</span></nav>',
       extra=f'<p class="t-small version-date"><time datetime="{dt}">{m}</time></p>',
       buttons=btn('Download on the App Store', 'en-news-hero') + '<a class="btn btn--secondary" href="novita.html">All versions</a>')}
@@ -469,14 +471,14 @@ def build_support():
           <p class="section-lead">You can also write to <a class="link mail" href="mailto:whatool@lucarubin.com">whatool@lucarubin.com</a>. Tell us:</p>
           <ul class="notes"><li>the app version, in Settings → “Version”</li><li>your iPhone or iPad model and its iOS version</li><li>what you did, and what happened instead</li></ul>
         </div>
-        <div class="frame frame--lit frame--split stage-device span-6 start-7" role="img" aria-label="{ALT_FILE}">{cap('file', ALT_FILE)}</div>
+        <div class="frame frame--lit frame--split stage-device span-6 start-7" role="img" aria-label="{C.ALT['guida-export']}">{cap('guida-export', C.ALT['guida-export'])}</div>
       </div>""")}
 {section('restore', 'Restore your purchases', f"""      <div class="grid grid--top">
         <div class="span-6">
           <h2 id="restore-h">Restore your purchases</h2>
           <p class="t-lead section-lead">On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you’re signed in with.</p>
         </div>
-        <div class="card card--open span-6 start-7 price-card"><div class="panel stage-device price-dev">{cap('gratis', FAQ_ALT['gratis'])}</div></div>
+        <div class="card card--open span-6 start-7 price-card"><div class="panel stage-device price-dev">{cap('lista', C.ALT['lista'])}</div></div>
       </div>""")}
 </main>
 {footer('support', close_langs('Your old chats, searchable on iPhone', 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.', 'en-support-close'))}
@@ -495,7 +497,7 @@ def build_privacy():
 {nav('privacy')}
 <main id="top">
 {hero('Your chats stay on your device', 'Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. No account is needed.',
-      main='senza-rete', label='Whatool on iPhone with no connection, a chat open and searched', qr=False,
+      main='senza-rete', label='Whatool on iPhone, a chat open and searched for “beach”', qr=False,
       buttons=btn('Download on the App Store', 'en-privacy-hero') + '<a class="btn btn--secondary" href="https://www.iubenda.com/privacy-policy/71611094">Full privacy policy</a>')}
 {section('app', 'The app', f"""      <div class="grid grid--top">
         <div class="span-6">
@@ -568,7 +570,7 @@ def build_404():
 <!-- the 404 of direction C (#21). plan: hero 1 · footer 1 -->
 {nav('404')}
 <main id="top">
-{hero('Page not found: try the Whatool chat guide', 'The address may be old or mistyped. Try one of these:',
+{hero('This page isn’t here, but the Whatool chat guide is', 'The address may be old or mistyped. Try one of these:',
       main='cerca-chat', label='Whatool on iPhone, a chat searched for “beach”', qr=False,
       extra=EXTRA404, proof=False,
       buttons=btn('Download on the App Store', 'en-404-hero'))}

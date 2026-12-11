@@ -22,7 +22,7 @@ SRC = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.normpath(os
 OUT = os.path.join(HERE, '..', 'catture')
 WIDTH = {'iPhone18ProMax': 780, 'iPadPro13M5': 1200}
 TAGLIO = {'video-cerca': 0.5}
-FINE = {'video-cerca', 'video-merge'}
+FINE = {'video-cerca', 'video-merge', 'video-importa'}
 
 def run(*a):
     subprocess.run(a, check=True)

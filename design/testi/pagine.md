@@ -1,4 +1,7 @@
 <!-- Testi degli altri modelli di pagina, inglese (#21). Struttura: design/struttura.md §4. Fatti: design/testi/fatti.md. -->
+
+> **Aggiornamento dell'11-12-2026 (#21):** dopo la revisione completa di marketing e di design, i testi in vigore sono quelli delle pagine in `design/impianti/c/`, generati da `design/impianti/genera/`. Le modifiche, con il perché, sono in `revisione.md` («Revisione completa di marketing e di design»). Dove questo file è diverso, valgono le pagine.
+
 <!-- Come in home.md: le note per Luca stanno nei commenti HTML, il resto è il testo della pagina. -->
 <!-- Header, footer, barra fissa su iPhone e chiusura sono quelli della home e dell'articolo, già approvati (#20, #5). -->
 <!-- Gli articoli della guida diversi da «Export on iPhone» non sono qui: sono contenuti (#10–#14), non modelli. -->

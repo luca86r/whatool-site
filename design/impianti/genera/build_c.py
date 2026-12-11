@@ -19,7 +19,8 @@ def close(h2, line, ct):
         <h2 id="close-h">{h2}</h2>
         <p>{line}</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="{AS.format(ct)}">Download on the App Store{ARROW}</a>
+      <div class="close__row"><a class="btn btn--primary btn--xl btn--wide" href="{AS.format(ct)}">Download on the App Store{ARROW}</a>
+        <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{{"speed": 30}}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track">{items}</ul>
       </div>
@@ -42,7 +43,7 @@ ALT = {
     'cerca-chat': 'Whatool on iPhone in dark mode: the Family chat searched for “beach”, four messages found across two years, each match highlighted',
     'condividi': 'The iPhone share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions',
     'lista': 'Your Chats in Whatool: the Family chat just imported at the top, ready to open',
-    'senza-rete': 'Whatool on an iPhone with no connection, the Family chat searched for “beach”',
+    'senza-rete': 'Whatool on iPhone, the Family chat searched for “beach”',
     'file': 'Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer',
     'gratis': 'The free version of Whatool: three chats ready to open, the others waiting for the chat limit to be lifted',
     'guida-export': 'Whatool’s own Help page in dark mode: export a chat from WhatsApp in five steps',
@@ -110,12 +111,13 @@ CSS = '''<style>
     .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
     .hero__art .phone-piece .device { width: 100%; height: auto; } }
   /* home hero: three iPhones fanned out, the open chat in front (Luca chose C, #21) */
+  #hero-h { font-size: calc(var(--ly-h1-col) * .94); text-wrap: balance; }
   .hero__art--fan > .ly-piece { background: none; overflow: visible; border-radius: 0; height: auto; }
   .hero__art--fan .device { width: 100%; height: auto; }
   .hero__art--fan > .fan__main { left: 50%; top: 5%; width: 40%; margin-left: -20%; z-index: 2; }
   .hero__art--fan > .fan__side { top: 16%; width: 32%; }
   .hero__art--fan > .fan__side--l { left: 4%; } .hero__art--fan > .fan__side--r { right: 4%; left: auto; }
-  @media (max-width: 1023px) { .hero__art--fan > .fan__side { display: none; } .hero__art--fan > .fan__main { top: var(--s-5); width: 66%; margin-left: 0; transform: translateX(-50%); } }
+  @media (max-width: 1023px) { .hero__art--fan > .fan__side--l, .hero__art--fan > .fan__main { display: none; } .hero__art--fan > .ly-piece.fan__side--r { display: block; left: 50%; right: auto; top: var(--s-5); width: 66%; transform: translateX(-50%); } }
   /* how: one stage holding the three screens of the flow, the three steps under it */
   .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
@@ -160,7 +162,9 @@ CSS = '''<style>
   .footer--statement.closing { padding-top: var(--s-8); }
   @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
   .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  .close__langs { margin-top: var(--s-7); min-width: 0; max-width: 100%; }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: 1 1 auto; min-width: 0; } @media (min-width: 1024px) { .closing__cta .close__row > .btn { flex: none; width: auto; padding-inline: var(--s-8); } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  @media (max-width: 1023px) { .close__qr { display: none !important; } }
+  .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
   @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
@@ -177,14 +181,14 @@ def build_home():
            accent and the action; type Manrope + JetBrains Mono at scale 0.97. The app's own dark mode in every screen
      grounds (pick.mjs, dark; the first deal gave the hero bg-field, which is B's: dealt again): search bg-band, keep bg-dots
      moment: marquee-row, the app's ten languages running under the closing button
-     plan, at 1440x900: hero 1 · how (the flow) 1 · privacy 1 · search (band) 1 · merge 1 · keep 1 · price 1 · faq 1 · footer 1 -->
+     plan, at 1440x900: hero 1 · how (the flow) 1 · privacy 1 · search (band) 1 · keep 1 · merge 1 · faq 1 (price taken out, 11-12-2026: no ads or purchases on the pages that sell) · footer 1 -->
 {nav('home')}
 <main id="top">
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Viewer for exported WhatsApp chats on iPhone</h1>
-        <p class="hero__lead">Open the file WhatsApp gives you when you export a chat, then search years of messages by word, sender or date, even with no connection.</p>
+        <h1 id="hero-h">Search your exported WhatsApp chats on iPhone</h1>
+        <p class="hero__lead">Open the file WhatsApp makes when you export a chat, and search years of messages by word, sender or date. No account, no upload, and it works offline.</p>
         <!-- the primary stands in for Apple's official "Download on the App Store" badge, which goes in at #4 -->
         <div class="btn-row">{btn('Download on the App Store', 'en-home-hero')}<a class="btn btn--secondary" href="guida.html">See how to export a chat</a></div>
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
@@ -215,7 +219,7 @@ def build_home():
       <div class="grid grid--top">
         <div class="span-5">
           <h2 id="privacy-h">Your chats stay on your iPhone</h2>
-          <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account and opens your chats with no connection. The free version shows ads; your messages are never part of them.</p>
+          <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account, and your chats open even with no connection, on a plane or abroad.</p>
           <p class="section-link"><a class="link" href="privacy.html">Read the privacy details</a></p>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7">
@@ -240,6 +244,20 @@ def build_home():
     </div>
   </section>
 
+  <section class="section bg-dots" id="keep" aria-labelledby="keep-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="keep-h">A copy that outlives the phone</h2>
+          <p class="t-lead section-lead">The chat with someone you miss, the group from a trip. Export them before you change phone, keep the files in Files or iCloud Drive, and Whatool opens them on any iPhone or iPad, years later.</p>
+        </div>
+        <div class="card card--open span-6 start-7 files-card">
+          <div class="panel stage-device">{cap('file', ALT['file'])}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="merge" aria-labelledby="merge-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -249,35 +267,6 @@ def build_home():
         </div>
         <div class="frame frame--lit frame--square stage-device span-6 start-7">
           {rec('video-merge', 'Recording of Whatool on iPhone: two chats chosen with MERGE, then read as one timeline')}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-dots" id="keep" aria-labelledby="keep-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <h2 id="keep-h">A copy that outlives the phone</h2>
-          <p class="t-lead section-lead">Export the chats you want to keep before you change phone or clear them. Keep the file in Files or iCloud Drive, and Whatool opens it on any iPhone or iPad, years later.</p>
-        </div>
-        <div class="card card--open span-6 start-7 files-card">
-          <div class="panel stage-device">{cap('file', ALT['file'])}</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="price" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <h2 id="price-h">Free with 3 chats, purchases for more</h2>
-          <p class="t-lead section-lead">The free version keeps up to 3 chats and shows ads. In-app purchases remove the ads, lift the chat limit and lift the MERGE limit; the App Store shows the prices in your currency.</p>
-          <p class="section-lead">Not ready to export? The app comes with a sample chat to try first.</p>
-        </div>
-        <div class="card card--open span-6 start-7 price-card">
-          <div class="panel stage-device price-dev">{cap('gratis', ALT['gratis'])}</div>
         </div>
       </div>
     </div>
@@ -296,7 +285,7 @@ def build_home():
     </div>
   </section>
 </main>
-{footer('home', close('Your old chats, searchable on iPhone', 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.', 'en-home-close'))}
+{footer('home', close('Your old chats, searchable on iPhone', 'Free on the App Store for iPhone and iPad. Try the sample chat first, then bring in your own. Made by Luca Rubin, an independent developer, on the App Store since 2014.', 'en-home-close'))}
 {SCRIPTS}</body>
 </html>
 '''

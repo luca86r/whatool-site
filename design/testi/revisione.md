@@ -135,3 +135,34 @@ Rivisto: «Whatool in dark mode on three iPhones: the chat list with Family just
 - **Rimandata a #4**: per Google conta l'`alt` delle immagini, non l'`aria-label` del contenitore. Le tre catture hanno `alt=""`; all'implementazione la cattura centrale avrà un alt vero, senza che lo screen reader legga due volte lo stesso testo. È una scelta tecnica, non di testo.
 - **Poi accolta per intero** (Luca, 11-12-2026): le virgolette anche nell'alt di `senza-rete` («…the Family chat searched for “beach”») e nel video della ricerca («Recording of Whatool on iPhone: “beach” typed in the search…»).
 - **Estesa alle altre pagine** (Luca, 11-12-2026): virgolette attorno a «beach» anche nell'immagine della pagina 404 («Whatool on iPhone, a chat searched for “beach”») e nei testi alternativi di `cerca-chat` e `cerca-tutte` in `build_c.py`, che oggi nessuna pagina mostra.
+
+## Revisione completa di marketing e di design (#21, 11-12-2026)
+
+Dopo la correzione di Luca (il sito è promozionale; pubblicità e acquisti solo dove qualcuno li cerca), due esperti indipendenti hanno rivisto tutto il sito, senza vedere la conversazione: il marketing sui testi completi delle 15 pagine, il design sulle 10 pagine fotografate sezione per sezione a 1440 e 390 px. Mandati in `docs/percorso.md`.
+
+### Accolte e applicate
+
+- **Pubblicità e acquisti via dalle pagine che promuovono** (entrambi): tolta la sezione prezzo della home; tolta dalla privacy della home la frase sulla pubblicità; la scheda dell'app dice «Free on the App Store» (home, novità, note legali); nell'indice della guida il gruppo diventa «Help and troubleshooting», la voce «How to restore your Whatool purchases»; la cattura con «Limit reached» non compare più (indice della guida, FAQ, supporto).
+- **FAQ, gruppo acquisti** (marketing): una sola risposta sul prezzo, in positivo («free to download… optional in-app purchases»); tolto «It counts as one of your 3 free chats» dalla chat di prova.
+- **FAQ della home: quattro «No» di fila** (entrambi): ora «Is my chat private?», «Can I try it before exporting anything?», «Can I open a chat I exported years ago?», «Is Whatool made by WhatsApp?». Verificate in fatti.md (Privacy, Chat di prova, Cosa apre, Autore).
+- **Home, testi** (marketing): sottotitolo «…No account, no upload, and it works offline.»; meta description; passo 1 «Pick “Without media” for a small file with just the messages.»; chiusura con la chat di prova; privacy «It needs no account, and your chats open even with no connection, on a plane or abroad.» (la versione proposta ripeteva la negazione dell'hero, segnalata da copy-lint).
+- **Home, h1** (marketing): «Viewer for exported…» era freddo. La proposta «Find any message in your exported WhatsApp chats on iPhone» va su quattro righe nel controllo dell'hero; in pagina va «Search your exported WhatsApp chats on iPhone», verbo davanti, la stessa promessa. «Viewer» resta nel title.
+- **Home, ordine** (marketing): Keep prima di MERGE.
+- **Home su iPhone, immagine in alto** (entrambi): si vede la ricerca in tutte le chat con l'arancione, non una chat qualunque. Sul desktop resta il ventaglio scelto da Luca.
+- **QR nella chiusura sul desktop** (entrambi; lo chiede `design/struttura.md` §4-5).
+- **Testi alternativi non veri** (marketing, confermato dal design): la cattura «senza rete» mostra il Wi-Fi; gli alt non dicono più «no connection».
+- **Articolo, il punto di conversione mostrava l'app File** (entrambi): il video dell'importazione ha come copertina l'ultimo fotogramma, la chat dentro Whatool.
+- **Supporto** (marketing): accanto a «Report a problem» la pagina Help dell'app al posto dei file .zip.
+- **Titoli** (marketing): FAQ «Questions about exported WhatsApp chats on iPhone» (la proposta più lunga andava su troppe righe); 404 «This page isn’t here, but the Whatool chat guide is»; versioni «What’s new in Whatool 2.x for iPhone and iPad»; meta della FAQ senza l'elenco dei limiti.
+- **Novità, righe scritte dal sito che dicevano «prima era rotto»** (marketing): 2.1 «Share a chat from WhatsApp and Whatool opens it right away.»; 2.5 «Getting started is easier, and every file you receive sits in one list.» Le note dello store restano parola per parola.
+
+### Respinte o corrette
+
+- «copy-lint vieta i due punti nell'h1» e «l'h1 delle versioni è identico su sei pagine» (marketing): non vero, copy-lint li passava e l'h1 portava già il numero. I titoli sono cambiati lo stesso, per la ricerca.
+- Keep, «the messages on a phone you no longer have» (marketing): è la frase tolta nella prima revisione (H7), perché lascia intendere un recupero da un telefono perso. Il resto della proposta è accolto.
+- Badge ufficiale Apple al posto del pulsante verde (entrambi): già previsto, entra con l'implementazione (#4), con la riga dei marchi Apple.
+- Lingue nella chiusura come riga compatta (entrambi): sono il «momento» della pagina che il kit richiede; restano finché non si decide la regia delle sezioni.
+
+### Da decidere con Luca
+
+Le osservazioni che toccano scelte già fatte o lavoro nuovo sono in #21, nella sezione «Domande per Luca».

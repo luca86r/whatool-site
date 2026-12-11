@@ -1,4 +1,7 @@
 <!-- Testi della home, inglese. Struttura: design/struttura.md §4 «Home». Fatti: design/testi/fatti.md. -->
+
+> **Aggiornamento dell'11-12-2026 (#21):** dopo la revisione completa di marketing e di design, i testi in vigore sono quelli delle pagine in `design/impianti/c/`, generati da `design/impianti/genera/`. Le modifiche, con il perché, sono in `revisione.md` («Revisione completa di marketing e di design»). Dove questo file è diverso, valgono le pagine.
+
 <!-- Le note per Luca stanno nei commenti HTML; il resto è il testo della pagina. Revisione di marketing: design/testi/revisione.md -->
 
 <!-- meta -->

@@ -70,12 +70,13 @@
     .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
     .hero__art .phone-piece .device { width: 100%; height: auto; } }
   /* home hero: three iPhones fanned out, the open chat in front (Luca chose C, #21) */
+  #hero-h { font-size: calc(var(--ly-h1-col) * .94); text-wrap: balance; }
   .hero__art--fan > .ly-piece { background: none; overflow: visible; border-radius: 0; height: auto; }
   .hero__art--fan .device { width: 100%; height: auto; }
   .hero__art--fan > .fan__main { left: 50%; top: 5%; width: 40%; margin-left: -20%; z-index: 2; }
   .hero__art--fan > .fan__side { top: 16%; width: 32%; }
   .hero__art--fan > .fan__side--l { left: 4%; } .hero__art--fan > .fan__side--r { right: 4%; left: auto; }
-  @media (max-width: 1023px) { .hero__art--fan > .fan__side { display: none; } .hero__art--fan > .fan__main { top: var(--s-5); width: 66%; margin-left: 0; transform: translateX(-50%); } }
+  @media (max-width: 1023px) { .hero__art--fan > .fan__side--l, .hero__art--fan > .fan__main { display: none; } .hero__art--fan > .ly-piece.fan__side--r { display: block; left: 50%; right: auto; top: var(--s-5); width: 66%; transform: translateX(-50%); } }
   /* how: one stage holding the three screens of the flow, the three steps under it */
   .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
@@ -120,7 +121,9 @@
   .footer--statement.closing { padding-top: var(--s-8); }
   @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
   .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  .close__langs { margin-top: var(--s-7); min-width: 0; max-width: 100%; }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: 1 1 auto; min-width: 0; } @media (min-width: 1024px) { .closing__cta .close__row > .btn { flex: none; width: auto; padding-inline: var(--s-8); } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  @media (max-width: 1023px) { .close__qr { display: none !important; } }
+  .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
   @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
@@ -208,6 +211,7 @@
   .inline-cta { margin-top: var(--s-6); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--s-4); justify-items: start; }
   .inline-cta p { font-size: var(--t-lead); max-width: 52ch; }
   .back { display: inline-block; margin-top: var(--s-6); }
+  .more::after, .back::after { margin-left: var(--s-2); }
   .mail { font-size: var(--t-lead); font-weight: 600; }
   .links-404 { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
   .legal-list { margin-top: var(--s-5); gap: var(--s-4); } .legal-list p + p { margin-top: var(--s-2); }
@@ -282,7 +286,7 @@
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-privacy-hero&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://www.iubenda.com/privacy-policy/71611094">Full privacy policy</a></div>
       </div>
-      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool on iPhone with no connection, a chat open and searched">
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool on iPhone, a chat open and searched for “beach”">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><figure class="device device--iphone"><img src="../catture/senza-rete__iPhone18ProMax.jpg" width="780" height="1694" alt="" fetchpriority="high" decoding="async"></figure></div>
       </div>
     </div></div>
@@ -324,7 +328,8 @@
         <h2 id="close-h">Read and search your exported chats on iPhone and iPad</h2>
         <p>Your chats are never sent to a server.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-privacy-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="close__row"><a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-privacy-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{"speed": 30}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track"><li>English</li><li>Italiano</li><li>Deutsch</li><li>Español</li><li>Français</li><li>Português</li><li>Türkçe</li><li>Tiếng Việt</li><li>Bahasa Indonesia</li><li><span lang="ar">العربية</span></li></ul>
       </div>
