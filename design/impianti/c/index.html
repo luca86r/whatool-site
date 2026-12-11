@@ -69,6 +69,13 @@
     .hero__art { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
     .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
     .hero__art .phone-piece .device { width: 100%; height: auto; } }
+  /* home hero: three iPhones fanned out, the open chat in front (Luca chose C, #21) */
+  .hero__art--fan > .ly-piece { background: none; overflow: visible; border-radius: 0; height: auto; }
+  .hero__art--fan .device { width: 100%; height: auto; }
+  .hero__art--fan > .fan__main { left: 50%; top: 5%; width: 40%; margin-left: -20%; z-index: 2; }
+  .hero__art--fan > .fan__side { top: 16%; width: 32%; }
+  .hero__art--fan > .fan__side--l { left: 4%; } .hero__art--fan > .fan__side--r { right: 4%; left: auto; }
+  @media (max-width: 1023px) { .hero__art--fan > .fan__side { display: none; } .hero__art--fan > .fan__main { top: var(--s-5); width: 66%; margin-left: 0; transform: translateX(-50%); } }
   /* how: one stage holding the three screens of the flow, the three steps under it */
   .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
@@ -181,13 +188,10 @@
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool in dark mode on iPhone: the Family chat searched for beach, four messages found across two years, each match highlighted; beside it, the iPhone share sheet with Import to Whatool">
-        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
-          <figure class="device device--iphone"><img src="../catture/cerca-chat__iPhone18ProMax.jpg" width="780" height="1694" alt="" fetchpriority="high" decoding="async"></figure>
-        </div>
-        <div class="ly-piece ly-piece--note" aria-hidden="true">
-          <figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure>
-        </div>
+      <div class="hero__art hero__art--fan span-6 start-7" role="img" aria-label="Whatool in dark mode on three iPhones: the chat list with Family just imported, the Family chat open, and a search for “beach” across all chats">
+        <div class="ly-piece fan__side fan__side--l" aria-hidden="true"><figure class="device device--iphone"><img src="../catture/lista__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
+        <div class="ly-piece fan__side fan__side--r" aria-hidden="true"><figure class="device device--iphone"><img src="../catture/cerca-tutte__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
+        <div class="ly-piece ly-piece--main fan__main" aria-hidden="true"><figure class="device device--iphone"><img src="../catture/chat__iPhone18ProMax.jpg" width="780" height="1694" alt="" fetchpriority="high" decoding="async"></figure></div>
       </div>
     </div></div>
   </section>

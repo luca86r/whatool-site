@@ -119,3 +119,17 @@ Costruendo le pagine sono nati anche testi nuovi: pulsanti, titoli di sezione, s
 
 ### Senza modifiche
 La scheda dell'app nelle novità, «Versions since 2.0», «In this version», «All versions», l'h1 del supporto con i due pulsanti, «Ads and statistics in Whatool», «The Whatool website» e il lead della privacy vanno bene così.
+
+## Revisione del testo alternativo della nuova immagine in alto della home (#21, 11-12-2026)
+
+Luca ha scelto la proposta C: tre iPhone a ventaglio (lista delle chat, chat Family aperta, ricerca in tutte le chat). Il testo alternativo dell'immagine è nuovo ed è passato dal revisore di marketing.
+
+Proposto: «Whatool in dark mode on three iPhones: Your Chats with the Family chat just imported, the Family chat open, and a search for beach across all chats»
+
+Rivisto: «Whatool in dark mode on three iPhones: the chat list with Family just imported, the Family chat open, and a search for “beach” across all chats»
+
+- **Accolta**: «Your Chats» diventa «the chat list». Verificato in `docs/percorso.md`, «Il sito segue l'app»: i testi non descrivono l'interfaccia più del necessario, e la 3.0 la rinnova.
+- **Accolta**: «beach» tra virgolette, perché si capisca che è la parola cercata. Verificato nella cattura `cerca-tutte`: l'app scrive `6 messages with "beach"`.
+- **Accolta in parte**: le virgolette anche negli altri due testi della pagina che citano beach (alt di `senza-rete`, video della ricerca). Sono testi già approvati: li lascio a Luca.
+- **Accolta**: «Family chat» una volta sola, la frase si accorcia.
+- **Rimandata a #4**: per Google conta l'`alt` delle immagini, non l'`aria-label` del contenitore. Le tre catture hanno `alt=""`; all'implementazione la cattura centrale avrà un alt vero, senza che lo screen reader legga due volte lo stesso testo. È una scelta tecnica, non di testo.
