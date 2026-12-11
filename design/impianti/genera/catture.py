@@ -9,7 +9,9 @@ pagina senza toccare il layout (docs/percorso.md, «Il sito segue l'app»).
 
 Senza argomento legge ../whatool/sito/catture accanto al repository del sito.
 PNG -> JPEG alla larghezza che serve (iPhone 780 px, il doppio della cornice più larga; iPad 1200 px).
-MP4 -> MP4 H.264 senza audio a 720 px, più l'immagine di attesa (il primo fotogramma) in JPEG.
+MP4 -> MP4 H.264 senza audio a 720 px, più l'immagine di attesa in JPEG: il primo fotogramma, o l'ultimo
+dove la registrazione finisce sul risultato (FINE). TAGLIO toglie i primi secondi di una registrazione
+che comincia a metà di una transizione (video-cerca parte mentre si chiude «Who are you in Family?»).
 Copia anche il manifesto, che dice da quale versione dell'app vengono.
 """
 import json, os, subprocess, sys
@@ -19,6 +21,8 @@ SITE = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 SRC = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.normpath(os.path.join(SITE, '..', 'whatool', 'sito', 'catture'))
 OUT = os.path.join(HERE, '..', 'catture')
 WIDTH = {'iPhone18ProMax': 780, 'iPadPro13M5': 1200}
+TAGLIO = {'video-cerca': 0.5}
+FINE = {'video-cerca', 'video-merge'}
 
 def run(*a):
     subprocess.run(a, check=True)
@@ -34,9 +38,12 @@ def main():
         if ext == '.png':
             run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'scale={w}:-2:flags=lanczos', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
         elif ext == '.mp4':
-            run('ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf', 'scale=720:-2:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
+            base = name.split('__')[0]
+            cut = ['-ss', str(TAGLIO[base])] if base in TAGLIO else []
+            run('ffmpeg', '-v', 'error', '-y', *cut, '-i', src, '-an', '-vf', 'scale=720:-2:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(OUT, name + '.mp4'))
-            run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=720:-2:flags=lanczos', '-frames:v', '1', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
+            at = ['-sseof', '-0.2'] if base in FINE else cut
+            run('ffmpeg', '-v', 'error', '-y', *at, '-i', src, '-vf', 'scale=720:-2:flags=lanczos', '-frames:v', '1', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
     json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2, ensure_ascii=False)
     print(f"{len(man['files'])} catture da {SRC} (app {man.get('app_version')}, {man.get('generated')})")
 
