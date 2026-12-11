@@ -42,7 +42,7 @@ ALT = {
     'cerca-chat': 'Whatool on iPhone in dark mode: the Family chat searched for beach, four messages found across two years, each match highlighted',
     'condividi': 'The iPhone share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions',
     'lista': 'Your Chats in Whatool: the Family chat just imported at the top, ready to open',
-    'senza-rete': 'Whatool on an iPhone with no connection, the Family chat searched for beach',
+    'senza-rete': 'Whatool on an iPhone with no connection, the Family chat searched for “beach”',
     'file': 'Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer',
     'gratis': 'The free version of Whatool: three chats ready to open, the others waiting for the chat limit to be lifted',
     'guida-export': 'Whatool’s own Help page in dark mode: export a chat from WhatsApp in five steps',
@@ -234,7 +234,7 @@ def build_home():
           <p>Search one chat, or all of them at once.</p>
         </div>
         <div class="frame frame--split stage-device span-6 start-7">
-          {rec('video-cerca', 'Recording of Whatool on iPhone: beach typed in the search of the Family chat, the matches highlighted as they appear')}
+          {rec('video-cerca', 'Recording of Whatool on iPhone: “beach” typed in the search of the Family chat, the matches highlighted as they appear')}
         </div>
       </div>
     </div>

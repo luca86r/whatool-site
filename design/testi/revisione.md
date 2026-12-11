@@ -133,3 +133,4 @@ Rivisto: «Whatool in dark mode on three iPhones: the chat list with Family just
 - **Accolta in parte**: le virgolette anche negli altri due testi della pagina che citano beach (alt di `senza-rete`, video della ricerca). Sono testi già approvati: li lascio a Luca.
 - **Accolta**: «Family chat» una volta sola, la frase si accorcia.
 - **Rimandata a #4**: per Google conta l'`alt` delle immagini, non l'`aria-label` del contenitore. Le tre catture hanno `alt=""`; all'implementazione la cattura centrale avrà un alt vero, senza che lo screen reader legga due volte lo stesso testo. È una scelta tecnica, non di testo.
+- **Poi accolta per intero** (Luca, 11-12-2026): le virgolette anche nell'alt di `senza-rete` («…the Family chat searched for “beach”») e nel video della ricerca («Recording of Whatool on iPhone: “beach” typed in the search…»).
