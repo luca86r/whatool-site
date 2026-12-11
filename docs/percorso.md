@@ -8,6 +8,8 @@ Si rilegge prima di cominciare ogni passo. Quando una decisione cambia l'approcc
 
 Il sito esiste per **portare download dell'app** e, in secondo luogo, per ospitare le risorse che l'app richiede (privacy, supporto, guida, FAQ, novità). Ogni scelta di design si misura su quanto aiuta chi arriva a capire l'app e a scaricarla.
 
+**È un sito promozionale** (Luca, 11-12-2026, #21): l'obiettivo è vendere più copie possibile dell'app e portare il massimo dei ricavi. Ogni testo e ogni pagina, in ogni ambito, si giudicano su questo. Un'informazione vera ma che frena il download non va sulle pagine che promuovono.
+
 ## La sequenza (decisa il 06-12-2026)
 
 Un passo comincia solo quando Luca ha approvato il precedente.
@@ -36,7 +38,9 @@ Le parti tecniche (DNS, Analytics, SEO) si fanno nella fase di implementazione.
 Senza revisione i testi escono di qualità bassa. Perciò **ogni testo destinato al sito passa da una revisione di marketing prima di essere proposto a Luca**: home, guida, FAQ, novità, titoli e descrizioni per i motori di ricerca, pulsanti.
 
 - **Il revisore è indipendente**: un agente distinto da chi ha scritto il testo, che riceve il testo, questo file (scopo, principi di conversione, regole) e la scheda dei fatti, e non la conversazione in cui il testo è nato.
-- **Il suo mandato è la conversione**: chiarezza della proposta nei primi secondi, rilevanza per chi arriva da una ricerca, forza dell'invito all'app, credibilità, coerenza della voce. Segnala anche ciò che manca, non solo ciò che c'è di sbagliato.
+- **Il suo mandato è vendere** (ampliato l'11-12-2026, #21): è il massimo esperto di marketing e mette il suo giudizio da tutti i punti di vista, non solo sull'esattezza. Si accerta che il sito sia al top per essere pubblicato e per portare più download e ricavi possibile: chiarezza della proposta nei primi secondi, rilevanza per chi arriva da una ricerca, forza dell'invito all'app, credibilità, voce, e ciò che frena. Non lascia passare nulla che scoraggi il download. Segnala anche ciò che manca, e giudica le pagine nel loro insieme, non frase per frase.
+- **La scheda dei fatti è un limite, non un elenco di cose da dire**: nessun testo afferma più di quanto i fatti dicano, ma un fatto non entra in una pagina solo perché è vero.
+- **Pubblicità, acquisti in-app, limiti della versione gratuita e prezzi** (Luca, 11-12-2026, #21) non compaiono sulle pagine che promuovono: home, novità, note legali, articoli della guida. Stanno solo dove qualcuno li cerca: la pagina privacy (pubblicità e statistiche vanno dichiarate), il ripristino degli acquisti nel supporto e nella guida, e la FAQ se l'esperto di marketing lo ritiene utile. La scheda dell'app dice «Free on the App Store».
 - **Ogni correzione si verifica prima di accoglierla**: se il revisore afferma un fatto sull'app, su WhatsApp o sul mercato, si controlla alla fonte. Un revisore può avere torto, e lo si è misurato nelle traduzioni dell'app.
 - **A Luca arriva il testo rivisto**, con l'elenco delle osservazioni del revisore: accolte, respinte e perché.
 - Si aggiunge il controllo automatico `copy-lint` della skill taste, che non sostituisce la revisione.
@@ -44,6 +48,7 @@ Senza revisione i testi escono di qualità bassa. Perciò **ogni testo destinato
 ## Regole del design
 
 - **Skill taste** (`taste-skill:design-taste-frontend`), tipo di pagina *software*, con il suo gate superato a ogni larghezza.
+- **Revisione di design indipendente** (decisa l'11-12-2026, #21): il gate della skill verifica regole (altezze, margini, contrasto), non dice se il lavoro è il migliore possibile. Perciò ogni insieme di pagine, prima di andare a Luca, passa da un esperto di design: un agente distinto, che riceve le catture delle pagine vere a desktop e su iPhone, questo file e l'obiettivo, e non la conversazione. Giudica UI, UX, impatto grafico, gerarchia, accessibilità e quanto la pagina spinge al download, e segnala ciò che manca. Come per i testi, a Luca arriva l'elenco delle osservazioni: accolte, respinte e perché.
 - **Palette dell'app**, non estratta a sorte: verde brand `#46c832` (chiaro) / `#26701c` (scuro), evidenziazione `#ff8000` / `#ff9f0a`, bolle e superfici dal prototipo `whatool-swift/design/prototipo/prototipo-whatool.html`.
 - **Direzione C, scura** (#5, scelta da Luca il 06-12-2026): fondo quasi nero, il verde del marchio come azione, l'app in modalità scura.
 - **Interfaccia vera dell'app, in catture vere** (decisa il 06-12-2026, al posto delle schermate rifatte in HTML, che rendevano poco). Le catture e i brevi video dell'app in scuro li produce lo sviluppo con un piano di cattura nel repository dell'app (whatool-swift#537), e li deposita nel suo perimetro, dove già stanno le catture dell'app. Il sito li va a prendere lì: niente cartelle intermedie, niente repository mescolati. Le animazioni che mostrano l'app sono quei video, non disegni. Mai un'interfaccia generica.
