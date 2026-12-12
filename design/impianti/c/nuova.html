@@ -243,9 +243,8 @@
           <h2 id="keep-h">A copy that outlives the phone</h2>
           <p class="t-lead section-lead">The chat with someone you miss, the group from a trip. Export them before you change phone, keep the files in Files or iCloud Drive, and Whatool opens them on any iPhone or iPad, years later.</p>
         </div>
-        <div class="n-art n-art--keep span-6 start-7" role="img" aria-label="Whatool on iPad with the chat list beside the Family chat, and on iPhone four WhatsApp chat exports kept in the Files app">
-          <div class="n-at" style="--y: 0px"><figure class="device device--ipad"><img src="../catture/cerca-chat__iPadPro13M5.jpg" width="1200" height="1600" alt="" loading="lazy" decoding="async"></figure></div>
-          <div class="n-at n-at--front n-at--first" style="--y: 200px; --mr: var(--s-5)"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
+        <div class="n-art span-6 start-7" role="img" aria-label="Four WhatsApp chat exports kept in the Files app on iPhone: Family, Lisbon 2026, Mom and Thursday soccer">
+          <div class="n-at" style="--y: 0px"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
         </div>
       </div>
     </div>
@@ -338,7 +337,7 @@
     width: min(var(--max, 420px), calc((100svh - var(--top, 300px) - var(--y)) * var(--k, 1) / var(--r, 2.116))); }
   .n-at .device { width: 100%; }
   .n-split .n-at { --top: 300px; } .n-art--wide .n-at { --top: 500px; }
-  #keep .n-at:not(.n-at--front) { --r: 1.32; --max: 31vw; } #keep .n-at--front { --k: .62; }
+
   .n-at--first { order: -1; } .n-at--front { z-index: 1; }
   .n-more { margin-top: var(--s-4); color: var(--muted); }
   @media (min-width: 1280px) { #faq { padding-bottom: 72px; } #faq > .wrap { justify-content: center; } #faq .faq__item { padding-block: var(--s-6); } }
@@ -358,7 +357,7 @@
     .n-art, .n-art--wide { flex: none; margin-top: var(--s-7); justify-content: center; }
     #keep .n-art { justify-content: center; }
     .n-at, .n-at--front, .n-at--back, #keep .n-at--front { width: min(260px, 66vw); margin: 0; }
-    #search .n-at--back, #merge .n-at:first-child, #keep .n-at:not(.n-at--front) { display: none; }
+    #search .n-at--back, #merge .n-at:first-child { display: none; }
     .n-steps { grid-template-columns: 1fr; row-gap: var(--s-8); }
     .n-step .n-cut { display: flex; justify-content: flex-start; } .n-step .device { width: 200px; }
     #merge .grid > p, #search .grid > div { margin-top: var(--s-4); }
