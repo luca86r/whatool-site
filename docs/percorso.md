@@ -61,7 +61,7 @@ Senza revisione i testi escono di qualità bassa. Perciò **ogni testo destinato
 L'app ha una roadmap con un rinnovo pesante dell'interfaccia: la 3.0, prima della submission di aprile 2027 (`whatool-swift/design/smontaggio.md`). Il sito deve seguirla senza essere ridisegnato.
 
 - **Ogni cattura è un file sostituibile, identificato dal suo nome** (`cerca-chat`, `merge`…), non dal suo contenuto. Una cattura nuova con lo stesso nome entra nella pagina senza toccare il layout. Il sito non disegna niente sopra le catture: nessuna etichetta, freccia o evidenziazione posizionata sui pixel dell'app.
-- **Le catture si rifanno a ogni versione dell'app che cambia uno schermo fotografato**, come quelle dello store. Una cattura che sparisce o cambia nome si nota nel manifesto, non nella pagina.
+- **Le catture si rifanno a ogni versione dell'app che cambia uno schermo fotografato**, come quelle dello store. Una cattura che sparisce o cambia nome si nota nel manifesto, non nella pagina. Le catture di oggi vengono dalla 3.0 in sviluppo: si rifanno appena la 3.0 è pubblicata sullo store (decisione di Luca del 12-12-2026, #21).
 - **Le cornici e i formati vengono dal dispositivo** (iPhone, iPad), non dall'interfaccia: una cattura alta o larga diversamente si adatta alla sua cornice.
 - **I testi non descrivono l'interfaccia più del necessario.** Le etichette dell'app citate nella guida (per esempio «Import to Whatool») si ricontrollano a ogni versione che le cambia, insieme alle catture.
 
