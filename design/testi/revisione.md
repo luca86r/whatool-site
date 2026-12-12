@@ -166,3 +166,13 @@ Dopo la correzione di Luca (il sito è promozionale; pubblicità e acquisti solo
 ### Da decidere con Luca
 
 Le osservazioni che toccano scelte già fatte o lavoro nuovo sono in #21, nella sezione «Domande per Luca».
+
+## Nuova home e nuovo articolo, proposte sulla tavola (#21, 12-12-2026)
+
+Preparati su decisione di Luca, accanto alle pagine di oggi (`c/nuova.html` da `genera/build_nuova.py`, `c/articolo-nuovo.html` da `genera/build_articolo.py`, entrambe `noindex`). Testi invariati: nessun passaggio dal revisore di marketing.
+
+Esperto di design indipendente sulla prima versione della nuova home (oggi 5,5; nuova 6,5 su desktop, 5 su iPhone).
+
+- **Accolte:** telefoni interi invece che tagliati (il taglio a 72 px dal bordo, imposto dal kit, sembrava un errore); su iPhone la cattura che serve alla frase (i tre passi, i file su iPhone nella sezione della copia); meno doppioni di «beach» (da 8 a 4: la privacy mostra la chat Family aperta, il passo 3 i risultati evidenziati, la ricerca i filtri davanti); contorno chiaro sulle cornici; chiusura con l'alone verde dell'hero.
+- **Respinte:** testo centrato in verticale nelle colonne affiancate (il kit vuole le colonne allineate in alto); su iPhone in MERGE la scelta delle chat invece della cronologia unita (il testo parla del risultato, «reads as one conversation»); fila di catture scorrevole su iPhone (il kit vieta i caroselli: ogni passo ha la sua cattura accanto).
+- **Limite del kit:** testo sempre a sinistra nelle colonne affiancate e niente testo largo centrato, quindi l'alternanza si fa con le catture e con i tre passi a scala su due schermi.
