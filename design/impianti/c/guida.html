@@ -48,7 +48,7 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="../assets/moments/moments.js">
 <link rel="modulepreload" href="../assets/moments/lib.js">
-<link rel="modulepreload" href="../assets/moments/iris-opens/moment.js">
+<link rel="modulepreload" href="../assets/moments/marquee-row/moment.js">
 <style>
   .nav__logo img { width: 28px; height: 28px; border-radius: 7px; }
   :is(a, button, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -253,85 +253,57 @@
     </div></div>
   </section>
 
-  <section class="section" id="steps" aria-labelledby="steps-h">
+  <section class="section n-article" id="steps" aria-labelledby="steps-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
+      <div class="grid n-article__grid">
+        <article class="n-read span-7">
           <h2 id="steps-h">Export a chat, step by step</h2>
           <ol class="steps"><li>Open WhatsApp and the chat you want to keep: a person or a group.</li><li>Tap the name at the top of the screen.</li><li>Scroll down and tap “Export chat”.</li><li>If the chat has photos or videos, WhatsApp asks about them: “With all media”, “With selected media…” or “Without media”. “Without media” makes a small file with the messages; the other two attach photos and videos and make it much larger. To read the chat in Whatool, choose “Without media”: Whatool only needs the text.</li><li>The share sheet opens. Choose where the file goes: Messages, Save to Files, Notes, Mail or an app such as Whatool.</li></ol>
-        </div>
-        <div class="frame frame--lit frame--split stage-device span-6 start-7">
-          <figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="Step 5 on iPhone: the share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions" loading="lazy" decoding="async"></figure>
-        </div>
-      </div>
-    </div>
-  </section>
+          <figure class="n-fig"><figure class="device device--iphone"><img src="../catture/condividi__iPhone18ProMax.jpg" width="780" height="1694" alt="Step 5 on iPhone: the share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions" loading="lazy" decoding="async"></figure></figure>
 
-  <section class="section ground-inverse" id="contains" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="contains-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
+          <div class="n-open" id="open">
+            <div class="n-open__text">
+              <h3 id="open-h">Open the export in Whatool</h3>
+              <p>Opened in Files, the export is one long text file. Whatool turns it back into a readable chat on your iPhone or iPad and searches it by word, sender or date. Install it, then tap “Import to Whatool” at step 5; if it is not listed, tap “Edit Actions…” and add it. Already saved the file? Share it from Files the same way.</p>
+              <p class="card-proof">Free on the App Store · the chat stays on your device</p>
+              <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-guide-inline&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+            </div>
+            <div class="n-open__dev"><figure class="device device--iphone"><video data-app-video src="../catture/video-importa__iPhone18ProMax.mp4" poster="../catture/video-importa__iPhone18ProMax.jpg" width="720" height="1564" muted loop playsinline preload="none" aria-label="Recording on iPhone: the share sheet, Import to Whatool, the arrow, and the Family chat appears in Whatool"></video></figure></div>
+          </div>
+
           <h2 id="contains-h">What the export contains</h2>
-          <p class="section-lead">WhatsApp makes a <code>.zip</code> file named after the chat, such as “WhatsApp Chat - Family.zip”. Inside is a text file with the messages, each with its sender and the time it was sent, and the media too if you chose to include them. View once messages are not exported.</p>
-          <p>The file is a copy. Deleting the chat in WhatsApp later leaves the export as it is.</p>
-        </div>
-        <div class="frame frame--square txt-stage span-6 start-7" role="img" aria-label="The Family export opened as plain text: one line per message, with the date, the time, the sender and the words">
-          <div class="ui ui-whatool wt wt-txt ">
+          <p>WhatsApp makes a <code>.zip</code> file named after the chat, such as “WhatsApp Chat - Family.zip”. Inside is a text file with the messages, each with its sender and the time it was sent, and the media too if you chose to include them. View once messages are not exported.</p>
+          <div class="n-txt" role="img" aria-label="The Family export opened as plain text: one line per message, with the date, the time, the sender and the words"><div class="ui ui-whatool wt wt-txt ">
             <div class="wt-txt__head"><span class="wt-file__ic" aria-hidden="true"></span><b>WhatsApp Chat - Family.zip</b><small>ZIP archive</small></div>
             <div class="wt-txt__body"><span>[</span>12/07/24, 18:20:31<span>]</span> Mom: Who’s coming to the beach on Sunday? I’ll make sandwiches
 <span>[</span>12/07/24, 18:24:02<span>]</span> Dad: Count me in, I’ll bring the chairs
 <span>[</span>12/07/24, 18:31:47<span>]</span> Mom: Bring the big umbrella
 <span>[</span>13/07/24, 09:02:15<span>]</span> Leo: I’ll bring the football
 <span>[</span>13/07/24, 09:05:40<span>]</span> Anna: Leaving at 10, the car is full</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          </div></div>
+          <p>The file is a copy. Deleting the chat in WhatsApp later leaves the export as it is.</p>
 
-  <section class="section" id="open" aria-labelledby="open-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <h2 id="open-h">Open the export in Whatool</h2>
-          <p class="t-lead section-lead">Opened in Files, the export is one long text file. Whatool turns it back into a readable chat on your iPhone or iPad and searches it by word, sender or date. Install it, then tap “Import to Whatool” at step 5; if it is not listed, tap “Edit Actions…” and add it. Already saved the file? Share it from Files the same way.</p>
-          <p class="card-proof">Free on the App Store · the chat stays on your device</p>
-          <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-guide-inline&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
-        </div>
-        <div class="frame frame--lit frame--split stage-device span-6 start-7">
-          <figure class="device device--iphone"><video data-app-video src="../catture/video-importa__iPhone18ProMax.mp4" poster="../catture/video-importa__iPhone18ProMax.jpg" width="720" height="1564" muted loop playsinline preload="none" aria-label="Recording on iPhone: the share sheet, Import to Whatool, the arrow, and the Family chat appears in Whatool"></video></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="backup" aria-labelledby="backup-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
           <h2 id="backup-h">Export or backup</h2>
-          <p class="t-lead section-lead">A WhatsApp backup restores your chats into WhatsApp when you change or lose your phone. An export is a text file of one chat: WhatsApp can't import it back, but you can keep it, open it and search it.</p>
-        </div>
-        <div class="card card--open span-6 start-7 files-card">
-          <div class="panel stage-device"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer" loading="lazy" decoding="async"></figure></div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <p>A WhatsApp backup restores your chats into WhatsApp when you change or lose your phone. An export is a text file of one chat: WhatsApp can't import it back, but you can keep it, open it and search it.</p>
+          <figure class="n-fig"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer" loading="lazy" decoding="async"></figure></figure>
 
-  <section class="section" id="missing" aria-labelledby="missing-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
           <h2 id="missing-h">When “Export chat” is missing</h2>
-          <p class="t-lead section-lead">The chat probably has Restricted chat turned on, called Advanced chat privacy in earlier versions of WhatsApp. While it is on, nobody in the chat can export it. In a group, an admin can turn it on or off; in a chat between two people, either of you can.</p>
-        </div>
-        <div class="frame frame--lit frame--square who-frame span-6 start-7">
-          <div class="ui ui-whatool wt wt--dark" role="img" aria-label="Who can turn Restricted chat on or off: in a group, an admin; in a chat between two people, either of you"><div class="wt-list who-can">
+          <p>The chat probably has Restricted chat turned on, called Advanced chat privacy in earlier versions of WhatsApp. While it is on, nobody in the chat can export it. In a group, an admin can turn it on or off; in a chat between two people, either of you can.</p>
+          <div class="n-who ui ui-whatool wt wt--dark" role="img" aria-label="Who can turn Restricted chat on or off: in a group, an admin; in a chat between two people, either of you"><div class="wt-list who-can">
               <div class="wt-row"><span class="wt-av"><svg viewBox="0 0 20 20"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="8" r="2.4"/><path d="M1.5 16c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5zM12.5 12.2c2.6-.3 5 .8 5.5 3.8h-4"/></svg></span><span><b>In a group</b><small>Ask an admin to turn off Restricted chat, then export again</small></span></div>
               <div class="wt-row"><span class="wt-av"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.4"/><path d="M3.5 17c.6-3.6 3.3-5.2 6.5-5.2s5.9 1.6 6.5 5.2z"/></svg></span><span><b>In a chat between two people</b><small>Tap the name, then Restricted chat, and turn it off</small></span></div>
             </div></div>
-        </div>
+        </article>
+        <aside class="n-aside span-4 start-9" aria-label="Get Whatool">
+          <div class="n-aside__card">
+            <div class="store-card" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store">
+            <img src="../comune/icona-whatool.png" alt="" width="96" height="96">
+            <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div>
+          </div>
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-guide-aside&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <div class="hero__qr"><img src="../comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -363,7 +335,11 @@
         <h2 id="close-h">Read and search your exported chat on iPhone and iPad</h2>
         <p>Free, and the chat stays on your device.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-guide-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="close__row"><a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-guide-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
+      <div class="close__langs" data-moment="marquee-row" data-moment-opts='{"speed": 30}' aria-label="The ten languages of Whatool">
+        <ul class="mo-mq__track"><li>English</li><li>Italiano</li><li>Deutsch</li><li>Español</li><li>Français</li><li>Português</li><li>Türkçe</li><li>Tiếng Việt</li><li>Bahasa Indonesia</li><li><span lang="ar">العربية</span></li></ul>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -391,5 +367,71 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <script type="module" src="../comune/barra.js"></script>
 <script type="module" src="../comune/video.js"></script>
+<style>
+  /* the article model: one reading column, the app's card held at the side while you read */
+  html[data-ground] { --ground-bg: #141712; --ground-surface: #1d211b; --ground-ink: #f2f4ef; --ground-muted: #a3ab9e; --ground-accent: #46c832; }
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  .n-article { --h: auto; height: auto; min-height: 0; }
+  .n-article__grid { align-items: start; }
+  .n-read { max-width: 680px; }
+  .n-read > h2 { margin-top: var(--s-10); } .n-read > h2:first-child { margin-top: 0; }
+  .n-read > p { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.6; color: var(--muted); }
+  .n-read > p code { color: var(--ink); }
+  .n-read .steps { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.6; }
+  .n-fig { margin: var(--s-7) 0 0; height: 520px; overflow: hidden; display: flex; justify-content: center; border-radius: var(--radius-lg, 24px); background: var(--p-surface); padding-top: var(--s-7); }
+  .n-fig .device { --dev-w: 300px; }
+  .n-open { margin-top: var(--s-9); display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s-7); align-items: start; padding: var(--s-7); border-radius: var(--radius-lg, 24px); background: var(--p-surface); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); }
+  .n-open h3 { font-size: var(--t-card); }
+  .n-open p { margin-top: var(--s-4); color: var(--muted); }
+  .n-open .card-proof { color: var(--ink); }
+  .n-open .btn-row { margin-top: var(--s-5); }
+  .n-open__dev .device { --dev-w: 240px; }
+  .n-txt { margin-top: var(--s-6); }
+  .n-who { margin-top: var(--s-6); }
+  .n-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); }
+  .n-aside__card { display: grid; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); }
+  .n-aside__card .btn { width: 100%; justify-content: center; }
+  .n-aside .hero__qr { margin-top: 0; display: flex; gap: var(--s-4); align-items: center; }
+  @media (max-width: 1023px) {
+    .n-aside { display: none; }
+    .n-read { max-width: none; }
+    .n-open { grid-template-columns: 1fr; } .n-open__dev { display: flex; justify-content: center; }
+  }
+  @media (max-width: 639px) { .n-fig { height: 400px; } .n-fig .device { --dev-w: 240px; } .n-open { padding: var(--s-5); } }
+</style>
+<style>
+  /* the regia of the home on every page: dark grounds only, alternating; no sage, no fog */
+  html[data-ground] { --ground-bg: #121510; --ground-surface: #1c2119; --ground-ink: #f2f4ef; --ground-muted: #adb5a8; --ground-accent: #46c832; }
+  :root { --p-muted: #b0b8ab; }
+  body { background: #121510; }
+  .n-g-surface { background: #1c2119; }
+  .n-g-green { background: radial-gradient(70% 90% at 85% 20%, rgb(70 200 50 / .22), transparent 70%), linear-gradient(160deg, #1a4314, #0f2c0d); --p-muted: #c4ccc2; }
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink);
+    background: radial-gradient(60% 80% at 85% 20%, rgb(70 200 50 / .16), transparent 70%), #121510; }
+  .device { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 0 0 1px rgb(255 255 255 / .10), 0 40px 80px -20px rgb(0 0 0 / .6); }
+  /* the second colour: a word searched is highlighted as the app highlights a match */
+  mark.n-hit { background: #ff9f0a; color: #1a1000; padding: 0 .18em; border-radius: 4px; }
+  /* a detail of a real capture, cut and enlarged so the app's own text reads; never drawn over */
+  .n-crop { margin: 0; border-radius: 22px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 30px 60px -24px rgb(0 0 0 / .7); }
+  .n-crop img { display: block; width: 100%; height: auto; }
+  /* the panels that hold a capture: near black like the app's own screen, a light rim, no fade at the cut */
+  .panel { background: #0a0b09; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .10); }
+  .stage-device { -webkit-mask-image: none; mask-image: none; }
+  /* in a card's panel and in the FAQ strips the capture is a detail: no frame, the panel's width, enlarged, framed on the
+     part the words describe (--zy: how far down the capture the window sits) */
+  :is(.card .panel .stage-device, .faq-flow .flow__cell) { height: 100%; padding: 0; }
+  :is(.card .panel .stage-device, .faq-flow .flow__cell) .device { --dev-w: 100%; width: 100%; height: 100%; max-width: none; aspect-ratio: auto;
+    padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  :is(.card .panel .stage-device, .faq-flow .flow__cell) .device > :is(img, video) { object-fit: cover; object-position: 50% var(--zy, 0%); border-radius: 0; }
+  .faq-flow { column-gap: 2px; background: #0a0b09; overflow: hidden; }
+  /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
+  @media (prefers-reduced-motion: reduce) {
+    .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
+    .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
+  img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
+</style>
 </body>
 </html>

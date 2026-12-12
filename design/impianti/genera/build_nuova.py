@@ -5,9 +5,11 @@ Seconda versione (stesso giorno, dopo le osservazioni di Luca: piatta, fondo ugu
 - dove la frase parla di un dettaglio, la cattura è ritagliata e ingrandita (catture.py, RITAGLI), così il testo dell'app
   si legge; dove la frase parla di una schermata intera, il dispositivo resta intero;
 - l'arancione dei risultati come secondo colore: la parola cercata nel testo della ricerca è evidenziata come nell'app.
-Stessi testi e stesso hero (il ventaglio scelto da Luca). Scrive c/nuova.html partendo dalla home generata da build_c.py."""
+Stessi testi e stesso hero (il ventaglio scelto da Luca). Approvata da Luca il 12-12-2026: è la home. Scrive c/index.html
+partendo dalla home generata da build_c.py, che sovrascrive."""
 import os, re, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import build_c as C
+import regia as R
 from ui import HOW, btn
 
 CROP_ALT = {
@@ -199,8 +201,8 @@ def build():
     assert langs in s
     s = s.replace(langs, '      <img class="n-close-icon" src="../comune/icona-whatool.png" alt="" width="240" height="240" loading="lazy" decoding="async">\n' + langs, 1)
     s = s.replace('</body>', NCSS + '\n</body>', 1)
-    s = s.replace('<link rel="canonical" href="https://whatool.lucarubin.com/">', '<link rel="canonical" href="https://whatool.lucarubin.com/">\n<meta name="robots" content="noindex">', 1)
-    open(C.D + 'nuova.html', 'w').write(s)
+    s = s.replace('</body>', R.REGIA_CSS + '\n</body>', 1)
+    open(C.D + 'index.html', 'w').write(s)
 
 if __name__ == '__main__':
-    build(); print('nuova ok')
+    build(); print('home ok')

@@ -1,10 +1,11 @@
 """Il modello di articolo con la colonna di lettura (#21, decisione di Luca del 12-12-2026): da confrontare sulla tavola
 con l'articolo di oggi. Stessi testi e stesso hero; dopo l'hero l'articolo si legge in una colonna, con la scheda
 dell'app ferma a lato (pulsante e QR), e il blocco «Open the export in Whatool» subito dopo il passo 5.
-È un'eccezione alla regola del kit «una sezione per schermo»: se Luca la sceglie, va scritta in docs/percorso.md.
-Scrive c/articolo-nuovo.html partendo dall'articolo generato da build_c.py."""
+È un'eccezione alle regole del kit, scelta da Luca il 12-12-2026 e scritta in docs/percorso.md: è il modello degli articoli.
+Scrive c/guida.html partendo dall'articolo generato da build_c.py, che sovrascrive."""
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import build_c as C
+import regia as R
 from ui import STEPS_OL, STORE_CARD, txt, who_can, btn
 
 ARTICLE = f'''  <section class="section n-article" id="steps" aria-labelledby="steps-h">
@@ -65,7 +66,7 @@ ACSS = '''<style>
   .n-fig { margin: var(--s-7) 0 0; height: 520px; overflow: hidden; display: flex; justify-content: center; border-radius: var(--radius-lg, 24px); background: var(--p-surface); padding-top: var(--s-7); }
   .n-fig .device { --dev-w: 300px; }
   .n-open { margin-top: var(--s-9); display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s-7); align-items: start; padding: var(--s-7); border-radius: var(--radius-lg, 24px); background: var(--p-surface); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); }
-  .n-open h3 { font-size: var(--t-h3, 28px); }
+  .n-open h3 { font-size: var(--t-card); }
   .n-open p { margin-top: var(--s-4); color: var(--muted); }
   .n-open .card-proof { color: var(--ink); }
   .n-open .btn-row { margin-top: var(--s-5); }
@@ -90,9 +91,14 @@ def build():
     a = s.index('  <section class="section" id="steps"'); b = s.index('  <section class="section" id="related"')
     s = s[:a] + ARTICLE + s[b:]
     s = s.replace('data-moment="iris-opens"', '')
+    # the moment of the article: the languages running under the closing button, as on the other pages (the iris went
+    # with the section it opened); the close gains the QR code the other pages have
+    s = s.replace('../assets/moments/iris-opens/moment.js', '../assets/moments/marquee-row/moment.js', 1)
+    a = s.index('    <div class="closing__cta close--type">'); b = s.index('    <div class="closing__links">')
+    s = s[:a] + C.close('Read and search your exported chat on iPhone and iPad', 'Free, and the chat stays on your device.', 'en-guide-close') + '\n' + s[b:]
     s = s.replace('</body>', ACSS + '\n</body>', 1)
-    s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
-    open(C.D + 'articolo-nuovo.html', 'w').write(s)
+    s = s.replace('</body>', R.REGIA_CSS + '\n</body>', 1)
+    open(C.D + 'guida.html', 'w').write(s)
 
 if __name__ == '__main__':
     build(); print('articolo ok')

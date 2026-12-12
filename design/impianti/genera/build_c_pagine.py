@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from ui import *; from head import *
 import build_b as B
 import build_c as C
+import regia as R
 
 D = C.D
 def nav(page, here=None):
@@ -45,6 +46,7 @@ def page(name, *, page_type, meta, body, css='', moments=('marquee-row',), here=
     if hm:
         css += hm_css(hm)
     out = C.dev_head(h) + C.CSS + '\n' + C.LINK_CSS + '\n' + PCSS + ('\n' + css if css else '') + '\n' + body.replace(SCRIPTS, SCRIPTS + C.VIDEO_JS)
+    out = out.replace('</body>', R.REGIA_CSS + '\n' + R.ALTERNATE_CSS + '\n</body>', 1)
     open(D + name, 'w').write(out)
 
 def meta(title, desc, canonical, og_type='website'):

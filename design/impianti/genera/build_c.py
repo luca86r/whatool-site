@@ -435,3 +435,8 @@ def build_guide():
 
 if __name__ == '__main__':
     build_guide(); print('c guide ok')
+
+if __name__ == '__main__':
+    # the home and the article approved on 12-12-2026 are built on top of these two and replace them (#21)
+    import build_nuova, build_articolo
+    build_nuova.build(); build_articolo.build(); print('home and article ok')
