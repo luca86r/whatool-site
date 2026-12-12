@@ -176,3 +176,34 @@ Esperto di design indipendente sulla prima versione della nuova home (oggi 5,5; 
 - **Accolte:** telefoni interi invece che tagliati (il taglio a 72 px dal bordo, imposto dal kit, sembrava un errore); su iPhone la cattura che serve alla frase (i tre passi, i file su iPhone nella sezione della copia); meno doppioni di «beach» (da 8 a 4: la privacy mostra la chat Family aperta, il passo 3 i risultati evidenziati, la ricerca i filtri davanti); contorno chiaro sulle cornici; chiusura con l'alone verde dell'hero.
 - **Respinte:** testo centrato in verticale nelle colonne affiancate (il kit vuole le colonne allineate in alto); su iPhone in MERGE la scelta delle chat invece della cronologia unita (il testo parla del risultato, «reads as one conversation»); fila di catture scorrevole su iPhone (il kit vieta i caroselli: ogni passo ha la sua cattura accanto).
 - **Limite del kit:** testo sempre a sinistra nelle colonne affiancate e niente testo largo centrato, quindi l'alternanza si fa con le catture e con i tre passi a scala su due schermi.
+
+## Nuova home, seconda versione (12-12-2026, #21)
+
+Luca ha chiesto a Claude di scegliere da designer fra la home di oggi e la nuova: si va avanti con la nuova, corretta sui difetti che Luca aveva segnalato (piatta, fondo uguale, troppo da scorrere, catture illeggibili). Esperto di design indipendente sulla seconda versione: 6 su desktop, 6 su iPhone; la home di oggi 5.
+
+### Revisione di design: accolte
+1. **Hero:** davanti al ventaglio va la ricerca «beach» in tutte le chat, con i risultati arancioni; su iPhone è l'unico telefono.
+2. **Ricerca:** un solo ritaglio grande dei risultati in tutte le chat, invece di due piccoli (il ritaglio dei filtri aveva anche frammenti sui bordi). Banda di un verde che si legge come banda; grigio secondario schiarito su quella banda.
+3. **Testo della ricerca** allineato alla cattura (Mom, 2024, beach): passato dalla revisione di marketing, sotto.
+4. **Privacy:** telefono a filo destro, come le altre immagini.
+5. **Scheda dell'app nelle domande:** aggiunto il pulsante per l'App Store (`ct=en-home-faq`).
+6. **MERGE:** al posto del telefono piccolo e sfalsato, il ritaglio della scelta delle chat con le spunte, allineato in alto con la registrazione.
+7. **Schermi mezzi vuoti:** telefoni più alti (formula sull'altezza da 300 a 240 px), file fino alla quarta esportazione, domande allineate in alto, icona grande dell'app nella chiusura.
+8. **Passo 1 su iPhone:** il ritaglio mostra l'etichetta «Import to Whatool».
+9. **Lingue con il movimento ridotto:** griglia ordinata (5 colonne a desktop, 2 su iPhone), l'arabo da destra a sinistra.
+
+### Revisione di design: respinte
+- **«keys» bianco su arancione, contrasto 2,1:1:** non è così; il testo è scuro (`#1a1000` su `#ff9f0a`, verificato nello stile calcolato e nella cattura).
+- **Togliere un telefono dall'hero:** il ventaglio di tre è la scelta di Luca; si cambia solo quale cattura sta davanti.
+- **Pulsante dell'hero più alto (56 px):** le misure dei pulsanti sono del sistema, uguali in tutte le pagine.
+- **Lista «No account / No upload / Works offline» nella privacy:** ripete parola per parola il testo dell'hero.
+- **Barra fissa su iPhone nella home:** la pagina ha già lo Smart App Banner di Safari, che resta in cima; la barra fissa è prevista per gli articoli della guida (`docs/percorso.md`).
+- **Ridurre i file e affiancare la lista di Whatool nella sezione della copia:** la lista è già nel passo 2, e due ritagli affiancati dimezzerebbero la leggibilità. La sezione parla dei file che restano.
+- **Rimescolare i ritagli dei passi a desktop:** il passo 1 mostra ciò che l'esportazione produce, il file nel foglio di condivisione; il passo 2 mostra il risultato dell'importazione.
+- **Invito secondario nella banda della ricerca:** a desktop il pulsante della barra in alto resta sempre visibile.
+- **LINE nel piede della pagina:** l'app apre anche le chat di LINE; resta, ma va valutato con i testi del piede.
+
+### Revisione di marketing: testo della ricerca
+- Prima: «Filters combine, so one search can ask for every message one person sent in June 2019 that mentions “keys”.»
+- Dopo: «Combine filters to find every message Mom sent in 2024 that mentions beach.» (beach evidenziato in arancione, senza virgolette).
+- Perché: l'esempio del testo corrisponde a ciò che si vede accanto (beach, Mom, un risultato del 2024); «Mom» è più concreto di «one person»; il 2019 era fuori dagli anni della chat di prova; l'imperativo fa coppia con «Jump straight to a day»; regge anche senza l'arancione.

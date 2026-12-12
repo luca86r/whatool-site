@@ -30,9 +30,9 @@ RITAGLI = {  # nome del ritaglio: (cattura, da y, a y)
     'ritaglio-condividi': ('condividi', 800, 2240),
     'ritaglio-lista': ('lista', 0, 1440),
     'ritaglio-cerca': ('cerca-chat', 0, 1440),
-    'ritaglio-tutte': ('cerca-tutte', 0, 1880),
-    'ritaglio-filtri': ('filtri', 1340, 2860),
-    'ritaglio-file': ('file', 160, 1120),
+    'ritaglio-tutte': ('cerca-tutte', 0, 2060),
+    'ritaglio-merge': ('merge-scelta', 0, 1120),
+    'ritaglio-file': ('file', 160, 1700),
 }
 
 def run(*a):
