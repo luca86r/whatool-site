@@ -33,7 +33,6 @@ ARTICLE = f'''  <section class="section n-article" id="steps" aria-labelledby="s
 
           <h2 id="backup-h">Export or backup</h2>
           <p>A WhatsApp backup restores your chats into WhatsApp when you change or lose your phone. An export is a text file of one chat: WhatsApp can't import it back, but you can keep it, open it and search it.</p>
-          <figure class="n-fig">{C.cap('file', C.ALT['file'])}</figure>
 
           <h2 id="missing-h">When “Export chat” is missing</h2>
           <p>The chat probably has Restricted chat turned on, called Advanced chat privacy in earlier versions of WhatsApp. While it is on, nobody in the chat can export it. In a group, an admin can turn it on or off; in a chat between two people, either of you can.</p>
@@ -73,8 +72,8 @@ ACSS = '''<style>
   .n-open__dev .device { --dev-w: 240px; }
   .n-txt { margin-top: var(--s-6); }
   .n-who { margin-top: var(--s-6); }
-  .n-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); }
-  .n-aside__card { display: grid; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); }
+  .n-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); align-self: start; }
+  .n-aside__card { display: grid; align-content: start; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); }
   .n-aside__card .btn { width: 100%; justify-content: center; }
   .n-aside .hero__qr { margin-top: 0; display: flex; gap: var(--s-4); align-items: center; }
   @media (max-width: 1023px) {

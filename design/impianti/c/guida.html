@@ -285,7 +285,6 @@
 
           <h2 id="backup-h">Export or backup</h2>
           <p>A WhatsApp backup restores your chats into WhatsApp when you change or lose your phone. An export is a text file of one chat: WhatsApp can't import it back, but you can keep it, open it and search it.</p>
-          <figure class="n-fig"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer" loading="lazy" decoding="async"></figure></figure>
 
           <h2 id="missing-h">When “Export chat” is missing</h2>
           <p>The chat probably has Restricted chat turned on, called Advanced chat privacy in earlier versions of WhatsApp. While it is on, nobody in the chat can export it. In a group, an admin can turn it on or off; in a chat between two people, either of you can.</p>
@@ -388,8 +387,8 @@
   .n-open__dev .device { --dev-w: 240px; }
   .n-txt { margin-top: var(--s-6); }
   .n-who { margin-top: var(--s-6); }
-  .n-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); }
-  .n-aside__card { display: grid; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); }
+  .n-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); align-self: start; }
+  .n-aside__card { display: grid; align-content: start; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); }
   .n-aside__card .btn { width: 100%; justify-content: center; }
   .n-aside .hero__qr { margin-top: 0; display: flex; gap: var(--s-4); align-items: center; }
   @media (max-width: 1023px) {
@@ -425,6 +424,21 @@
     padding: 0; background: none; box-shadow: none; border-radius: 0; }
   :is(.card .panel .stage-device, .faq-flow .flow__cell) .device > :is(img, video) { object-fit: cover; object-position: 50% var(--zy, 0%); border-radius: 0; }
   .faq-flow { column-gap: 2px; background: #0a0b09; overflow: hidden; }
+  /* a hero that holds one piece (a version): one glow, no inner box; the icon stays in the app card below */
+  .hero__art.art-solo { background: radial-gradient(70% 60% at 50% 40%, rgb(70 200 50 / .20), transparent 70%), var(--surface); }
+  .art-solo > .version-card { background: none; box-shadow: none; border: 0; }
+  .art-solo > .version-card img { display: none; }
+  /* the FAQ strips: three details of the app, side by side, 24px apart */
+  .n-strip { margin-top: var(--s-6); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); height: 260px; }
+  .n-strip .n-crop { height: 100%; } .n-strip .n-crop img { height: 100%; object-fit: cover; object-position: top; }
+  .n-strip img[src*="ritaglio-importa"] { object-position: center; }
+  @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
+  /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
+  p > a.link:not(:only-child) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
+  p > a.link:not(:only-child)::after { content: none; }
+  /* the app's big card: on a phone a compact row, not a screen of icon */
+  @media (max-width: 639px) { .store-card--big { min-height: 0 !important; height: auto !important; flex: none !important; } }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
     .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }

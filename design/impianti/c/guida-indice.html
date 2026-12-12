@@ -151,12 +151,12 @@
   .out-cards .card.card--open.page-card > .panel { --p-h: 400px; }
   @media (min-width: 640px) and (max-width: 1023px) { .out-cards .card.card--open.page-card > .panel { --p-h: calc(100svh - 500px); } }
   .rows { display: grid; gap: var(--s-5); }
-  .row-card { display: grid; grid-template-columns: 112px 1fr; gap: var(--s-5); align-items: center; padding: var(--s-4); border-radius: var(--r-lg); background: var(--surface); }
+  .row-card { padding: var(--s-5) 0; border-top: 1px solid var(--line); } .row-card:first-child { border-top: 0; padding-top: 0; }
   .row-card__pic { height: 104px; overflow: hidden; display: flex; justify-content: center; padding-top: 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); }
   .row-card__pic .device { --dev-w: 72px; }
   .row-card h3 { font-size: var(--t-card); } .row-card p { margin-top: var(--s-2); color: var(--muted); }
   @media (max-width: 1023px) { .rows { margin-top: var(--s-6); } .big-card .panel { height: 440px; } }
-  @media (max-width: 639px) { .big-card .panel { height: 360px; } .big-card .device { --dev-w: 220px; } .row-card { grid-template-columns: 84px 1fr; } .row-card__pic { height: 104px; } .row-card__pic .device { --dev-w: 64px; } }
+  @media (max-width: 639px) { .big-card .panel { height: 360px; } .big-card .device { --dev-w: 220px; } }
   @media (max-width: 639px) { .page-card .panel { --p-h: 240px; } }
   .faq .more { display: inline-block; margin-top: var(--s-2); font-size: var(--t-small); }
   .faq-short { margin-top: var(--s-6); }
@@ -311,7 +311,7 @@
           <p>Tap the chat’s name, then “Export chat”, and choose where the file goes.</p>
         </article>
         <article class="card card--open page-card span-6" id="a-line">
-          <div class="panel" aria-hidden="true"><div class="stage-device"><figure class="device device--iphone"><img src="../catture/chat__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
+          <div class="panel" aria-hidden="true"><div class="stage-device"><figure class="device device--iphone"><img src="../catture/file__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div></div>
           <h3>How to export a LINE chat</h3>
           <p>Save a LINE chat as a file that Whatool opens.</p>
         </article>
@@ -328,15 +328,12 @@
         </article>
         <div class="span-6 rows">
           <article class="row-card" id="a-open">
-            <div class="row-card__pic" aria-hidden="true"><figure class="device device--iphone"><img src="../catture/lista__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
             <div><h3>How to open an exported WhatsApp chat</h3><p>From the share sheet, or from a file you saved in Files.</p></div>
           </article>
           <article class="row-card" id="a-old">
-            <div class="row-card__pic" aria-hidden="true"><figure class="device device--iphone"><img src="../catture/cerca-tutte__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
             <div><h3>How to find old WhatsApp messages</h3><p>In a chat you’ve exported, jump to a day instead of scrolling back through years.</p></div>
           </article>
           <article class="row-card" id="a-merge">
-            <div class="row-card__pic" aria-hidden="true"><figure class="device device--iphone"><img src="../catture/merge-scelta__iPhone18ProMax.jpg" width="780" height="1694" alt="" loading="lazy" decoding="async"></figure></div>
             <div><h3>How to merge WhatsApp chats</h3><p>Several chats on one timeline, in order.</p></div>
           </article>
         </div>
@@ -351,7 +348,7 @@
           <div class="faq-list page-cards"><div id="a-purchases"><h3>How to restore your Whatool purchases</h3><p>Get your purchases back on a new iPhone or iPad.</p></div><div id="a-troubleshooting"><h3>When an exported chat won’t open</h3><p>What to check, from the missing “Export chat” to a file Whatool can’t read.</p></div></div>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7">
-          <figure class="device device--iphone"><img src="../catture/lista__iPhone18ProMax.jpg" width="780" height="1694" alt="Your Chats in Whatool: the Family chat just imported at the top, ready to open" loading="lazy" decoding="async"></figure>
+          <figure class="device device--iphone"><img src="../catture/importa__iPhone18ProMax.jpg" width="780" height="1694" alt="Import to Whatool: the file WhatsApp Chat - Family.zip, 17 KB, and the arrow button" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </div>
@@ -361,8 +358,8 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Whatool opens the chats you export and searches them by word, sender or date</h2>
-        <p>Free for iPhone and iPad, and your chats stay on your device.</p>
+        <h2 id="close-h">Your old chats, searchable on iPhone</h2>
+        <p>Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.</p>
       </div>
       <div class="close__row"><a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-guide-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
@@ -422,12 +419,27 @@
     padding: 0; background: none; box-shadow: none; border-radius: 0; }
   :is(.card .panel .stage-device, .faq-flow .flow__cell) .device > :is(img, video) { object-fit: cover; object-position: 50% var(--zy, 0%); border-radius: 0; }
   .faq-flow { column-gap: 2px; background: #0a0b09; overflow: hidden; }
+  /* a hero that holds one piece (a version): one glow, no inner box; the icon stays in the app card below */
+  .hero__art.art-solo { background: radial-gradient(70% 60% at 50% 40%, rgb(70 200 50 / .20), transparent 70%), var(--surface); }
+  .art-solo > .version-card { background: none; box-shadow: none; border: 0; }
+  .art-solo > .version-card img { display: none; }
+  /* the FAQ strips: three details of the app, side by side, 24px apart */
+  .n-strip { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); height: 200px; }
+  #import .n-strip { height: 160px; }
+  .n-strip .n-crop { height: 100%; } .n-strip .n-crop img { height: 100%; object-fit: cover; object-position: top; }
+  .n-strip img[src*="ritaglio-importa"] { object-position: center; }
+  @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
+  /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
+  p > a.link:not(:only-child) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
+  p > a.link:not(:only-child)::after { content: none; }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
     .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
   @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
+  .restore-card .panel { height: 420px; }
   img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
 </style>
 <style>

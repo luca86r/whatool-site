@@ -6,3 +6,4 @@ design/impianti/*/.taste-skill/*
 !design/impianti/*/.taste-skill/waivers.json
 
 __pycache__/
+design/impianti/.taste-skill/chrome-*/

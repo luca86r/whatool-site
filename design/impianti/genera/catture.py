@@ -32,6 +32,7 @@ RITAGLI = {  # nome del ritaglio: (cattura, da y, a y)
     'ritaglio-cerca': ('cerca-chat', 0, 1440),
     'ritaglio-tutte': ('cerca-tutte', 0, 2060),
     'ritaglio-merge': ('merge-scelta', 0, 1120),
+    'ritaglio-importa': ('importa', 900, 2160),
     'ritaglio-file': ('file', 160, 1700),
 }
 

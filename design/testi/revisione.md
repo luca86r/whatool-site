@@ -207,3 +207,33 @@ Luca ha chiesto a Claude di scegliere da designer fra la home di oggi e la nuova
 - Prima: «Filters combine, so one search can ask for every message one person sent in June 2019 that mentions “keys”.»
 - Dopo: «Combine filters to find every message Mom sent in 2024 that mentions beach.» (beach evidenziato in arancione, senza virgolette).
 - Perché: l'esempio del testo corrisponde a ciò che si vede accanto (beach, Mom, un risultato del 2024); «Mom» è più concreto di «one person»; il 2019 era fuori dagli anni della chat di prova; l'imperativo fa coppia con «Jump straight to a day»; regge anche senza l'arancione.
+
+## Tutte le pagine con la nuova regia (12-12-2026)
+
+Esperto di design indipendente, su tutte le pagine a 1440 e 390 dopo l'estensione della regia. Voti: home 7/6, guida 6/5, indice della guida 4/6, FAQ 5/5, novità 5/4, novità 2.5 4/4, supporto 5/5, privacy 6/6, note legali 5/5, 404 7/7.
+
+### Accolte
+
+1. **Indice della guida, chiusura sovrapposta al piede.** Verificato: il titolo di chiusura andava su quattro righe. Ora usa quello di due righe delle altre pagine.
+2. **«Free · In-App Purchases» nella scheda dell'app** di novità e note legali: viola la regola sulle pagine che promuovono. Ora dice «Free on the App Store».
+3. **Supporto, «Restore your purchases».** Mostrava la lista intera. Ora mostra la barra in alto di «Your Chats», ingrandita sull'ingranaggio delle impostazioni di cui parla la frase.
+4. **FAQ, le strisce di catture.** Erano barre di intestazione tagliate e attaccate fra loro. Ora sono tre ritagli leggibili, a 24 px di distanza: risultati in tutte le chat, MERGE e ricerca in una chat; poi foglio di condivisione, importazione (nuovo ritaglio `ritaglio-importa`) e file.
+5. **Indice della guida.**
+   - La scheda LINE mostrava una chat di Whatool: ora mostra i file salvati.
+   - Le tre righe di «Read and search» avevano miniature illeggibili: ora sono un elenco di solo testo con le linee di separazione.
+   - «Help» mostrava la lista delle chat: ora mostra la schermata di importazione, che riguarda «When an exported chat won't open».
+6. **Novità 2.5, pannello dell'hero.** Verificato il rettangolo interno con il bordo netto e l'alone tagliato. Ora c'è un solo alone, senza riquadro, e senza l'icona, che è già nella scheda dell'app sotto.
+7. **Articolo, «Export or backup».** Tolto il telefono con i file, quasi tutto nero, che ripeteva l'immagine d'attesa del video. Il riquadro laterale ora è alto quanto il suo contenuto.
+8. **Link dentro una frase.** Ora restano nella riga: sottolineati come testo, senza freccia. La freccia resta ai link da soli.
+9. **Privacy, «The Whatool website».** La cattura mostrava un sito vecchio. Rifatta dalla home di oggi su iPhone.
+10. **Ripetizioni della lista.** L'hero della FAQ ora mostra la chat aperta e quello di novità MERGE. La lista resta nelle note legali e nella versione gratuita.
+
+### Respinte o rinviate
+
+- **Note legali, «Fonts» nella colonna di testo.** Provato: la colonna di testo superava l'altezza della sezione. I font restano sotto la scheda dell'app, che è comunque il posto dei crediti.
+- **Supporto, «Report a problem» con un riquadro email al posto del telefono.** Rinviata. La soluzione giusta è la cattura delle impostazioni con «Bug report», che non esiste ancora: va chiesta nell'issue dell'app (domanda a Luca).
+- **Novità 2.5, il telefono con la lista nell'hero.** Respinta: le catture sono della 3.0 e mostrerebbero in una pagina della 2.5 un'interfaccia che quella versione non aveva.
+- **Novità, il riquadro dell'app compatto su iPhone.** Provato: il kit gli dà l'altezza minima che tiene la sezione in uno schermo, e ridurlo rompe l'altezza della sezione. Resta.
+- **FAQ, la cattura iPad per «Which devices».** Rinviata: il ritaglio della ricerca in una chat dice di più nella striscia. L'iPad potrà entrare quando ci sarà una sezione sui dispositivi.
+- **Articolo, sostituire il secondo telefono dell'hero e il telefono del riquadro «Open the export».** Respinte: il video dell'importazione è il momento che mostra il passaggio, e un ritaglio lo ripeterebbe.
+- **Pulsante della chiusura più grande degli altri** (circa 530×82 contro 271×44) **e freccia contro chevron.** È così anche nella home approvata: decide Luca (domanda su #21).

@@ -34,12 +34,27 @@ REGIA_CSS = f'''<style>
     padding: 0; background: none; box-shadow: none; border-radius: 0; }}
   :is(.card .panel .stage-device, .faq-flow .flow__cell) .device > :is(img, video) {{ object-fit: cover; object-position: 50% var(--zy, 0%); border-radius: 0; }}
   .faq-flow {{ column-gap: 2px; background: #0a0b09; overflow: hidden; }}
+  /* a hero that holds one piece (a version): one glow, no inner box; the icon stays in the app card below */
+  .hero__art.art-solo {{ background: radial-gradient(70% 60% at 50% 40%, rgb(70 200 50 / .20), transparent 70%), var(--surface); }}
+  .art-solo > .version-card {{ background: none; box-shadow: none; border: 0; }}
+  .art-solo > .version-card img {{ display: none; }}
+  /* the FAQ strips: three details of the app, side by side, 24px apart */
+  .n-strip {{ margin-top: var(--s-5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); height: 200px; }}
+  #import .n-strip {{ height: 160px; }}
+  .n-strip .n-crop {{ height: 100%; }} .n-strip .n-crop img {{ height: 100%; object-fit: cover; object-position: top; }}
+  .n-strip img[src*="ritaglio-importa"] {{ object-position: center; }}
+  @media (max-width: 639px) {{ .n-strip {{ grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); }} .n-strip .n-crop:not(:first-child) {{ display: none; }} .n-strip .n-crop img {{ height: auto; }} }}
+  /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
+  p > a.link:not(:only-child) {{ display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }}
+  p > a.link:not(:only-child)::after {{ content: none; }}
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {{
     .close__langs .mo-mq__track {{ display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }}
     .close__langs .mo-mq__track [lang="ar"] {{ direction: rtl; }}
   }}
   @media (prefers-reduced-motion: reduce) and (max-width: 639px) {{ .close__langs .mo-mq__track {{ grid-template-columns: 1fr 1fr; }} }}
+  .restore-card .panel {{ height: 420px; }}
   img[src*="/condividi__"] {{ --zy: 40%; }} img[src*="/importa__"] {{ --zy: 38%; }} img[src*="/filtri__"] {{ --zy: 70%; }}
 </style>'''
 

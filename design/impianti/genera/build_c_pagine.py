@@ -22,7 +22,7 @@ def footer(page, cta=''):
 # needs more than one screen at 390x844 takes the whole number of screens, so no neighbour peeks in (--hm)
 # (screens, the picture that grows to fill them, its least height)
 HM = {'guida-indice.html': {'out': (2, '.panel', 300), 'read': (2, '.big-card > .panel', 300)},
-      'faq.html': {'app': (2, '.faq-flow', 200), 'import': (2, '.faq-flow', 140), 'purchases': (2, '.price-dev', 340)},
+      'faq.html': {'app': (2, '.n-strip', 200), 'import': (2, '.n-strip', 140), 'purchases': (2, '.price-dev', 340)},
       'novita.html': {'versions': (2, '.store-card--big', 300)},
       **{f'novita-2-{i}.html': {'notes': (2, '.store-card--big', least)} for i, least in ((4, 220), (3, 300), (2, 300), (0, 300))},  # 2.5 and 2.1 fit in under 1.5 screens
       'supporto.html': {'try': (2, '.panel', 300)}, 'privacy.html': {'app': (2, '.files-card > .panel', 340)},
@@ -74,12 +74,12 @@ PCSS = '''<style>
   .out-cards .card.card--open.page-card > .panel { --p-h: 400px; }
   @media (min-width: 640px) and (max-width: 1023px) { .out-cards .card.card--open.page-card > .panel { --p-h: calc(100svh - 500px); } }
   .rows { display: grid; gap: var(--s-5); }
-  .row-card { display: grid; grid-template-columns: 112px 1fr; gap: var(--s-5); align-items: center; padding: var(--s-4); border-radius: var(--r-lg); background: var(--surface); }
+  .row-card { padding: var(--s-5) 0; border-top: 1px solid var(--line); } .row-card:first-child { border-top: 0; padding-top: 0; }
   .row-card__pic { height: 104px; overflow: hidden; display: flex; justify-content: center; padding-top: 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); }
   .row-card__pic .device { --dev-w: 72px; }
   .row-card h3 { font-size: var(--t-card); } .row-card p { margin-top: var(--s-2); color: var(--muted); }
   @media (max-width: 1023px) { .rows { margin-top: var(--s-6); } .big-card .panel { height: 440px; } }
-  @media (max-width: 639px) { .big-card .panel { height: 360px; } .big-card .device { --dev-w: 220px; } .row-card { grid-template-columns: 84px 1fr; } .row-card__pic { height: 104px; } .row-card__pic .device { --dev-w: 64px; } }
+  @media (max-width: 639px) { .big-card .panel { height: 360px; } .big-card .device { --dev-w: 220px; } }
   @media (max-width: 639px) { .page-card .panel { --p-h: 240px; } }
   .faq .more { display: inline-block; margin-top: var(--s-2); font-size: var(--t-small); }
   .faq-short { margin-top: var(--s-6); }
@@ -193,7 +193,7 @@ def section(sid, h2, inner, cls='section', extra=''):
 GUIDE = [
     ('out', 'Get your chats out of WhatsApp', [
         ('export', 'How to export a WhatsApp chat on iPhone', 'Tap the chat’s name, then “Export chat”, and choose where the file goes.', 'condividi', 'guida.html'),
-        ('line', 'How to export a LINE chat', 'Save a LINE chat as a file that Whatool opens.', 'chat', None)]),
+        ('line', 'How to export a LINE chat', 'Save a LINE chat as a file that Whatool opens.', 'file', None)]),
     ('read', 'Read and search your chats', [
         ('open', 'How to open an exported WhatsApp chat', 'From the share sheet, or from a file you saved in Files.', 'lista', None),
         ('search', 'How to search a WhatsApp chat', 'By word, sender or date, in one chat or in all of them.', 'filtri', None),
@@ -206,7 +206,6 @@ GUIDE = [
 def row(cid, title, line, capture, href=None):
     t = f'<a href="{href}">{title}</a>' if href else title
     return f'''          <article class="row-card" id="a-{cid}">
-            <div class="row-card__pic" aria-hidden="true">{cap(capture)}</div>
             <div><h3>{t}</h3><p>{line}</p></div>
           </article>
 '''
@@ -233,7 +232,7 @@ def build_guide_index():
           <div class="faq-list page-cards">{items}</div>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7">
-          {cap('lista', C.ALT['lista'])}
+          {cap('importa', C.ALT['importa'])}
         </div>
       </div>''')
     secs = [sec_out, sec_read, sec_help]
@@ -248,7 +247,7 @@ def build_guide_index():
       buttons=btn('Download on the App Store', 'en-guide-hero') + '<a class="btn btn--secondary" href="guida.html">Start with the export</a>')}
 {chr(10).join(secs)}
 </main>
-{footer('guide', close_langs('Whatool opens the chats you export and searches them by word, sender or date', 'Free for iPhone and iPad, and your chats stay on your device.', 'en-guide-close'))}
+{footer('guide', close_langs('Your old chats, searchable on iPhone', 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.', 'en-guide-close'))}
 {SCRIPTS}</body>
 </html>
 '''
@@ -296,11 +295,11 @@ def build_faq():
     for n, (sid, h2, capture, qs) in enumerate(FAQ):
         if len(qs) > 3:
             # six questions: a band of three captures over three columns of two
-            shots = {'app': ('cerca-tutte', 'merge', 'chat'), 'import': ('condividi', 'importa', 'file')}[sid]
+            shots = {'app': ('tutte', 'merge', 'cerca'), 'import': ('condividi', 'importa', 'file')}[sid]
             third = len(qs) // 3
             cols = ''.join(f'<div class="faq span-4">{items(qs[i*third:(i+1)*third])}</div>' for i in range(3))
             inner = f'''      <div class="section-head"><h2 id="{sid}-h">{h2}</h2></div>
-      <div class="flow faq-flow" aria-hidden="true">{''.join(f'<div class="flow__cell">{cap(s)}</div>' for s in shots)}</div>
+      <div class="n-strip" aria-hidden="true">{''.join(f'<figure class="n-crop"><img src="../catture/ritaglio-{s}.jpg" alt="" loading="lazy" decoding="async"></figure>' for s in shots)}</div>
       <div class="grid grid--top faq-wide">{cols}</div>'''
         else:
             vis = (f'<div class="card card--open span-6 start-7 price-card"><div class="panel stage-device price-dev">{cap(capture, FAQ_ALT[capture])}</div></div>'
@@ -321,7 +320,7 @@ def build_faq():
 {nav('faq', 'faq.html')}
 <main id="top">
 {hero('Questions about exported WhatsApp chats on iPhone', 'Whatool opens the chats you export from WhatsApp and lets you search them on iPhone and iPad. Short answers below, with a link to the guide where there’s more to say.',
-      main='lista', label='The chat list of Whatool on iPhone, in dark mode',
+      main='chat', label='Whatool on iPhone in dark mode: the Family chat open, read on the phone',
       buttons=btn('Download on the App Store', 'en-faq-hero'))}
 {chr(10).join(secs)}
 </main>
@@ -388,9 +387,9 @@ VERSIONS = [
       'In a conversation, the last message is fully visible on every screen size, and renaming yourself updates the screen straight away.',
       'Viber no longer offers a way to export a conversation, so the instructions for it are gone. Viber files you already have still open as before.'], None),
 ]
-STORE_CARD = ('<div class="store-card store-card--big" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free with in-app purchases">'
+STORE_CARD = ('<div class="store-card store-card--big" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store">'
               '<img src="../comune/icona-whatool.png" alt="" width="128" height="128">'
-              '<div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free · In-App Purchases</span><span>iPhone and iPad · 10 languages</span></div></div>')
+              '<div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div></div>')
 # two screens when the notes do not fit one (708px of content at 1440x900): about 55 characters a line of 30px, 24px between notes
 long_notes = lambda notes: sum(-(-len(n) // 70) * 26 + 16 for n in notes) + 150 > 708
 ALT_FILE = C.ALT['file']
@@ -404,7 +403,7 @@ def build_news():
 {nav('news')}
 <main id="top">
 {hero('What’s new in Whatool, the chat search app', 'On the App Store since 2014 and rebuilt in 2026. Every version since then, newest first.',
-      main='lista', label='The chat list of Whatool on iPhone, in dark mode', buttons=btn('Download on the App Store', 'en-news-hero') + f'<a class="btn btn--secondary" href="{vfile(VERSIONS[0][0])}">What’s new in {VERSIONS[0][0]}</a>')}
+      main='merge', label='Whatool on iPhone: two chats read as one timeline with MERGE', buttons=btn('Download on the App Store', 'en-news-hero') + f'<a class="btn btn--secondary" href="{vfile(VERSIONS[0][0])}">What’s new in {VERSIONS[0][0]}</a>')}
 {section('versions', 'Versions', f"""      <div class="grid grid--top">
         <div class="span-6">
           <h2 id="versions-h">Versions since 2.0</h2>
@@ -480,7 +479,7 @@ def build_support():
           <h2 id="restore-h">Restore your purchases</h2>
           <p class="t-lead section-lead">On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you’re signed in with.</p>
         </div>
-        <div class="card card--open span-6 start-7 price-card"><div class="panel stage-device price-dev">{cap('lista', C.ALT['lista'])}</div></div>
+        <div class="card card--open span-6 start-7 price-card restore-card"><div class="panel"><div class="stage-device">{cap('lista', 'Your Chats in Whatool on iPhone: at the top, the Settings gear beside Select and Help')}</div></div></div>
       </div>""")}
 </main>
 {footer('support', close_langs('Your old chats, searchable on iPhone', 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.', 'en-support-close'))}
