@@ -13,6 +13,9 @@ MP4 -> MP4 H.264 senza audio a 720 px, più l'immagine di attesa in JPEG: il pri
 dove la registrazione finisce sul risultato (FINE). TAGLIO toglie i primi secondi di una registrazione
 che comincia a metà di una transizione (video-cerca parte mentre si chiude «Who are you in Family?»).
 Copia anche il manifesto, che dice da quale versione dell'app vengono.
+RITAGLI: dettagli ritagliati dalla cattura intera, a tutta larghezza, fra due altezze in pixel della cattura originale
+(1320 x 2868), per mostrare grande ciò che la frase dice (docs/percorso.md, «Catture ritagliate e ingrandite»).
+Si ritaglia e si ingrandisce, non si disegna sopra. Quando una cattura cambia, le altezze vanno ricontrollate.
 """
 import json, os, subprocess, sys
 
@@ -23,6 +26,14 @@ OUT = os.path.join(HERE, '..', 'catture')
 WIDTH = {'iPhone18ProMax': 780, 'iPadPro13M5': 1200}
 TAGLIO = {'video-cerca': 0.5}
 FINE = {'video-cerca', 'video-merge', 'video-importa'}
+RITAGLI = {  # nome del ritaglio: (cattura, da y, a y)
+    'ritaglio-condividi': ('condividi', 800, 2240),
+    'ritaglio-lista': ('lista', 0, 1440),
+    'ritaglio-cerca': ('cerca-chat', 0, 1440),
+    'ritaglio-tutte': ('cerca-tutte', 0, 1880),
+    'ritaglio-filtri': ('filtri', 1340, 2860),
+    'ritaglio-file': ('file', 160, 1120),
+}
 
 def run(*a):
     subprocess.run(a, check=True)
@@ -44,6 +55,9 @@ def main():
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(OUT, name + '.mp4'))
             at = ['-sseof', '-0.2'] if base in FINE else cut
             run('ffmpeg', '-v', 'error', '-y', *at, '-i', src, '-vf', 'scale=720:-2:flags=lanczos', '-frames:v', '1', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
+    for out, (base, y0, y1) in RITAGLI.items():
+        src = os.path.join(SRC, base + '__iPhone18ProMax.png')
+        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'crop=1320:{y1 - y0}:0:{y0},scale=1100:-2:flags=lanczos', '-q:v', '3', os.path.join(OUT, out + '.jpg'))
     json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2, ensure_ascii=False)
     print(f"{len(man['files'])} catture da {SRC} (app {man.get('app_version')}, {man.get('generated')})")
 
