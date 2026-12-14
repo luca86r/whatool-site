@@ -19,7 +19,7 @@ def close(h2, line, ct):
         <h2 id="close-h">{h2}</h2>
         <p>{line}</p>
       </div>
-      <div class="close__row"><a class="btn btn--primary btn--xl btn--wide" href="{AS.format(ct)}">Download on the App Store{ARROW}</a>
+      <div class="close__row"><a class="btn btn--primary" href="{AS.format(ct)}">Download on the App Store{ARROW}</a>
         <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{{"speed": 30}}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track">{items}</ul>
@@ -162,12 +162,11 @@ CSS = '''<style>
   .footer--statement.closing { padding-top: var(--s-8); }
   @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
   .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: 1 1 auto; min-width: 0; } @media (min-width: 1024px) { .closing__cta .close__row > .btn { flex: none; width: auto; padding-inline: var(--s-8); } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: none; } @media (max-width: 639px) { .close__row > .btn { flex: 1 1 auto; min-width: 0; } } @media (min-width: 1024px) { .close__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); } .close__row > .btn { grid-column: 1 / span 4; justify-self: start; } .close__row > .close__qr { grid-column: 5 / span 4; } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
   @media (max-width: 1023px) { .close__qr { display: none !important; } }
   .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
-  @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
 </style>'''
 
 def build_home():

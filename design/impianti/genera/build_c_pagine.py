@@ -58,7 +58,6 @@ def close_langs(h2, line, ct):
 
 PCSS = '''<style>
   /* the pages of #21: one hero with a capture, sections of cards that carry a capture each */
-  .closing__cta .btn--xl { height: 72px; flex: none; }
   .crumbs { color: var(--muted); margin-bottom: var(--s-5); } .crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
   @media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } }
   .art-solo > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); }

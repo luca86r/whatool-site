@@ -121,12 +121,11 @@
   .footer--statement.closing { padding-top: var(--s-8); }
   @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
   .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: 1 1 auto; min-width: 0; } @media (min-width: 1024px) { .closing__cta .close__row > .btn { flex: none; width: auto; padding-inline: var(--s-8); } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: none; } @media (max-width: 639px) { .close__row > .btn { flex: 1 1 auto; min-width: 0; } } @media (min-width: 1024px) { .close__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); } .close__row > .btn { grid-column: 1 / span 4; justify-self: start; } .close__row > .close__qr { grid-column: 5 / span 4; } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
   @media (max-width: 1023px) { .close__qr { display: none !important; } }
   .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
-  @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
 </style>
 <style>
   .crumbs { color: var(--muted); margin-bottom: var(--s-5); } .crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
@@ -334,7 +333,7 @@
         <h2 id="close-h">Read and search your exported chat on iPhone and iPad</h2>
         <p>Free, and the chat stays on your device.</p>
       </div>
-      <div class="close__row"><a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-guide-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="close__row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-guide-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{"speed": 30}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track"><li>English</li><li>Italiano</li><li>Deutsch</li><li>Español</li><li>Français</li><li>Português</li><li>Türkçe</li><li>Tiếng Việt</li><li>Bahasa Indonesia</li><li><span lang="ar">العربية</span></li></ul>
@@ -429,7 +428,8 @@
   .art-solo > .version-card { background: none; box-shadow: none; border: 0; }
   .art-solo > .version-card img { display: none; }
   /* the FAQ strips: three details of the app, side by side, 24px apart */
-  .n-strip { margin-top: var(--s-6); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); height: 260px; }
+  .n-strip { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); height: 200px; }
+  #import .n-strip { height: 160px; }
   .n-strip .n-crop { height: 100%; } .n-strip .n-crop img { height: 100%; object-fit: cover; object-position: top; }
   .n-strip img[src*="ritaglio-importa"] { object-position: center; }
   @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
@@ -437,14 +437,13 @@
   p > a.link:not(:only-child) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
   p > a.link:not(:only-child)::after { content: none; }
-  /* the app's big card: on a phone a compact row, not a screen of icon */
-  @media (max-width: 639px) { .store-card--big { min-height: 0 !important; height: auto !important; flex: none !important; } }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
     .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
   @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
+  .restore-card .panel { height: 420px; }
   img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
 </style>
 </body>

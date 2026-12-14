@@ -236,4 +236,5 @@ Esperto di design indipendente, su tutte le pagine a 1440 e 390 dopo l'estension
 - **Novità, il riquadro dell'app compatto su iPhone.** Provato: il kit gli dà l'altezza minima che tiene la sezione in uno schermo, e ridurlo rompe l'altezza della sezione. Resta.
 - **FAQ, la cattura iPad per «Which devices».** Rinviata: il ritaglio della ricerca in una chat dice di più nella striscia. L'iPad potrà entrare quando ci sarà una sezione sui dispositivi.
 - **Articolo, sostituire il secondo telefono dell'hero e il telefono del riquadro «Open the export».** Respinte: il video dell'importazione è il momento che mostra il passaggio, e un ritaglio lo ripeterebbe.
-- **Pulsante della chiusura più grande degli altri** (circa 530×82 contro 271×44) **e freccia contro chevron.** È così anche nella home approvata: decide Luca (domanda su #21).
+- **Pulsante della chiusura più grande degli altri** (circa 530×82 contro 271×44). Luca ha deciso il 14-12-2026: ora ha la misura di tutti gli altri, con il QR allineato alla quinta colonna.
+- **Freccia contro chevron nei pulsanti.** Rinviata: viene dagli stili di pulsante del kit, e si sceglie quando i pulsanti passano ad Astro (passo #4).

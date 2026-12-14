@@ -121,12 +121,11 @@
   .footer--statement.closing { padding-top: var(--s-8); }
   @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
   .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: 1 1 auto; min-width: 0; } @media (min-width: 1024px) { .closing__cta .close__row > .btn { flex: none; width: auto; padding-inline: var(--s-8); } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: none; } @media (max-width: 639px) { .close__row > .btn { flex: 1 1 auto; min-width: 0; } } @media (min-width: 1024px) { .close__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); } .close__row > .btn { grid-column: 1 / span 4; justify-self: start; } .close__row > .close__qr { grid-column: 5 / span 4; } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
   @media (max-width: 1023px) { .close__qr { display: none !important; } }
   .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
-  @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
 </style>
 <style>
   .footer__cookie { all: unset; cursor: pointer; color: inherit; font: inherit; }
@@ -135,7 +134,6 @@
 </style>
 <style>
   /* the pages of #21: one hero with a capture, sections of cards that carry a capture each */
-  .closing__cta .btn--xl { height: 72px; flex: none; }
   .crumbs { color: var(--muted); margin-bottom: var(--s-5); } .crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
   @media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } }
   .art-solo > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); }
@@ -319,7 +317,7 @@
         <h2 id="close-h">Your old chats, searchable on iPhone</h2>
         <p>Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.</p>
       </div>
-      <div class="close__row"><a class="btn btn--primary btn--xl btn--wide" href="https://apps.apple.com/app/id818579485?ct=en-legal-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="close__row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-legal-close&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{"speed": 30}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track"><li>English</li><li>Italiano</li><li>Deutsch</li><li>Español</li><li>Français</li><li>Português</li><li>Türkçe</li><li>Tiếng Việt</li><li>Bahasa Indonesia</li><li><span lang="ar">العربية</span></li></ul>
