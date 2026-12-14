@@ -19,7 +19,8 @@ def close(h2, line, ct):
         <h2 id="close-h">{h2}</h2>
         <p>{line}</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="{AS.format(ct)}">Download on the App Store{ARROW}</a>
+      <div class="close__row"><a class="btn btn--primary" href="{AS.format(ct)}">Download on the App Store{ARROW}</a>
+        <div class="hero__qr close__qr"><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{{"speed": 30}}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track">{items}</ul>
       </div>
@@ -39,16 +40,16 @@ def rec(name, label, d='iPhone18ProMax', cls=''):
     return (f'<figure class="device device--{kind}{" " + cls if cls else ""}"><video data-app-video src="{CAT}{name}__{d}.mp4" poster="{CAT}{name}__{d}.jpg" '
             f'width="720" height="1564" muted loop playsinline preload="none" aria-label="{label}"></video></figure>')
 ALT = {
-    'cerca-chat': 'Whatool on iPhone in dark mode: the Family chat searched for beach, four messages found across two years, each match highlighted',
+    'cerca-chat': 'Whatool on iPhone in dark mode: the Family chat searched for “beach”, four messages found across two years, each match highlighted',
     'condividi': 'The iPhone share sheet for WhatsApp Chat - Family.zip, with Import to Whatool among the actions',
     'lista': 'Your Chats in Whatool: the Family chat just imported at the top, ready to open',
-    'senza-rete': 'Whatool on an iPhone with no connection, the Family chat searched for beach',
+    'senza-rete': 'Whatool on iPhone, the Family chat searched for “beach”',
     'file': 'Four WhatsApp chat exports kept in the Files app: Family, Lisbon 2026, Mom and Thursday soccer',
     'gratis': 'The free version of Whatool: three chats ready to open, the others waiting for the chat limit to be lifted',
     'guida-export': 'Whatool’s own Help page in dark mode: export a chat from WhatsApp in five steps',
     'importa': 'Import to Whatool: the file WhatsApp Chat - Family.zip, 17 KB, and the arrow button',
     'filtri': 'Search filters in Whatool: people and period',
-    'cerca-tutte': 'A search for beach across all chats in Whatool, grouped by chat',
+    'cerca-tutte': 'A search for “beach” across all chats in Whatool, grouped by chat',
 }
 def nav_menu(html):
     # the menu cards show the app too: the top of a capture, cut by the card
@@ -60,6 +61,31 @@ def nav_menu(html):
         else:
             html = html.replace(f'<div class="ui ui-whatool wt menu-ui">{old}</div>', f'<div class="stage-device menu-dev">{cap(name)}</div>')
     return html
+
+# Every link of the menu and the footer goes to a page that exists (struttura.md §3, #5): the pages of #21.
+PAGES = {'guide': 'guida-indice.html', 'article': 'guida.html', 'faq': 'faq.html', 'support': 'supporto.html', 'news': 'novita.html',
+         'privacy': 'privacy.html', 'legal': 'legale.html'}
+def site_links(html, here=None):
+    html = re.sub(r'(<a class="nav__link" href=")(?:guida\.html|#top)(")', r'\1guida-indice.html\2', html)
+    html = re.sub(r'(<a class="menu-card span-4" href=")(?:guida\.html|#top)(")', r'\1guida.html\2', html)
+    html = re.sub(r'href="(?:index\.html)?#faq"', 'href="faq.html"', html)
+    html = re.sub(r'href="(?:index\.html)?#privacy"', 'href="privacy.html"', html)
+    html = html.replace('<a class="nav__link" href="mailto:whatool@lucarubin.com">Support</a>', '<a class="nav__link" href="supporto.html">Support</a>')
+    html = html.replace('<li><a href="mailto:whatool@lucarubin.com">Support</a></li>', '<li><a href="supporto.html">Support</a></li>')
+    html = html.replace('<li><a href="#top">Export on iPhone</a></li>', '<li><a href="guida.html">Export on iPhone</a></li>')
+    html = html.replace('<li><a href="#contact">News</a></li>', '<li><a href="novita.html">News</a></li>')
+    html = html.replace('<li><a href="#contact">Legal</a></li>', '<li><a href="legale.html">Legal</a></li>')
+    # not a page: the button that opens the cookie preferences again (#8)
+    html = html.replace('<li><a href="#contact">Cookie settings</a></li>', '<li><button type="button" class="footer__cookie" data-cookie-settings>Cookie settings</button></li>')
+    html = html.replace(' aria-current="page"', '')
+    if here:
+        html = re.sub(rf'(<a class="nav__link" href="{re.escape(here)}")', r'\1 aria-current="page"', html, count=1)
+    return html
+LINK_CSS = """<style>
+  .footer__cookie { all: unset; cursor: pointer; color: inherit; font: inherit; }
+  .footer__cookie:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__cookie:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+</style>"""
 
 dev_head = lambda h: h.replace('<link rel="stylesheet" href="../comune/whatool-ui.css">', '<link rel="stylesheet" href="../comune/whatool-ui.css">\n<link rel="stylesheet" href="../comune/dispositivo.css">', 1)
 VIDEO_JS = '<script type="module" src="../comune/video.js"></script>\n'
@@ -84,6 +110,14 @@ CSS = '''<style>
     .hero__art { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
     .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
     .hero__art .phone-piece .device { width: 100%; height: auto; } }
+  /* home hero: three iPhones fanned out, the open chat in front (Luca chose C, #21) */
+  #hero-h { font-size: calc(var(--ly-h1-col) * .94); text-wrap: balance; }
+  .hero__art--fan > .ly-piece { background: none; overflow: visible; border-radius: 0; height: auto; }
+  .hero__art--fan .device { width: 100%; height: auto; }
+  .hero__art--fan > .fan__main { left: 50%; top: 5%; width: 40%; margin-left: -20%; z-index: 2; }
+  .hero__art--fan > .fan__side { top: 16%; width: 32%; }
+  .hero__art--fan > .fan__side--l { left: 4%; } .hero__art--fan > .fan__side--r { right: 4%; left: auto; }
+  @media (max-width: 1023px) { .hero__art--fan > .fan__side--l, .hero__art--fan > .fan__main { display: none; } .hero__art--fan > .ly-piece.fan__side--r { display: block; left: 50%; right: auto; top: var(--s-5); width: 66%; transform: translateX(-50%); } }
   /* how: one stage holding the three screens of the flow, the three steps under it */
   .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
@@ -128,10 +162,11 @@ CSS = '''<style>
   .footer--statement.closing { padding-top: var(--s-8); }
   @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
   .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  .close__langs { margin-top: var(--s-7); min-width: 0; max-width: 100%; }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: none; } @media (max-width: 639px) { .close__row > .btn { flex: 1 1 auto; min-width: 0; } } @media (min-width: 1024px) { .close__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); } .close__row > .btn { grid-column: 1 / span 4; justify-self: start; } .close__row > .close__qr { grid-column: 5 / span 4; } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  @media (max-width: 1023px) { .close__qr { display: none !important; } }
+  .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
-  @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }
 </style>'''
 
 def build_home():
@@ -145,26 +180,23 @@ def build_home():
            accent and the action; type Manrope + JetBrains Mono at scale 0.97. The app's own dark mode in every screen
      grounds (pick.mjs, dark; the first deal gave the hero bg-field, which is B's: dealt again): search bg-band, keep bg-dots
      moment: marquee-row, the app's ten languages running under the closing button
-     plan, at 1440x900: hero 1 · how (the flow) 1 · privacy 1 · search (band) 1 · merge 1 · keep 1 · price 1 · faq 1 · footer 1 -->
+     plan, at 1440x900: hero 1 · how (the flow) 1 · privacy 1 · search (band) 1 · keep 1 · merge 1 · faq 1 (price taken out, 11-12-2026: no ads or purchases on the pages that sell) · footer 1 -->
 {nav('home')}
 <main id="top">
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Viewer for exported WhatsApp chats on iPhone</h1>
-        <p class="hero__lead">Open the file WhatsApp gives you when you export a chat, then search years of messages by word, sender or date, even with no connection.</p>
+        <h1 id="hero-h">Search your exported WhatsApp chats on iPhone</h1>
+        <p class="hero__lead">Open the file WhatsApp makes when you export a chat, and search years of messages by word, sender or date. No account, no upload, and it works offline.</p>
         <!-- the primary stands in for Apple's official "Download on the App Store" badge, which goes in at #4 -->
         <div class="btn-row">{btn('Download on the App Store', 'en-home-hero')}<a class="btn btn--secondary" href="guida.html">See how to export a chat</a></div>
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="../comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Whatool in dark mode on iPhone: the Family chat searched for beach, four messages found across two years, each match highlighted; beside it, the iPhone share sheet with Import to Whatool">
-        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
-          {cap('cerca-chat', eager=True)}
-        </div>
-        <div class="ly-piece ly-piece--note" aria-hidden="true">
-          {cap('condividi')}
-        </div>
+      <div class="hero__art hero__art--fan span-6 start-7" role="img" aria-label="Whatool in dark mode on three iPhones: the chat list with Family just imported, the Family chat open, and a search for “beach” across all chats">
+        <div class="ly-piece fan__side fan__side--l" aria-hidden="true">{cap('lista')}</div>
+        <div class="ly-piece fan__side fan__side--r" aria-hidden="true">{cap('cerca-tutte')}</div>
+        <div class="ly-piece ly-piece--main fan__main" aria-hidden="true">{cap('chat', eager=True)}</div>
       </div>
     </div></div>
   </section>
@@ -186,8 +218,8 @@ def build_home():
       <div class="grid grid--top">
         <div class="span-5">
           <h2 id="privacy-h">Your chats stay on your iPhone</h2>
-          <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account and opens your chats with no connection. The free version shows ads; your messages are never part of them.</p>
-          <p class="section-link"><a class="link" href="#faq">Read the privacy details</a></p>
+          <p class="t-lead section-lead">Whatool reads and stores your messages on your iPhone or iPad and sends none of them to a server. It needs no account, and your chats open even with no connection, on a plane or abroad.</p>
+          <p class="section-link"><a class="link" href="privacy.html">Read the privacy details</a></p>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7">
           {cap('senza-rete', ALT['senza-rete'])}
@@ -205,7 +237,21 @@ def build_home():
           <p>Search one chat, or all of them at once.</p>
         </div>
         <div class="frame frame--split stage-device span-6 start-7">
-          {rec('video-cerca', 'Recording of Whatool on iPhone: beach typed in the search of the Family chat, the matches highlighted as they appear')}
+          {rec('video-cerca', 'Recording of Whatool on iPhone: “beach” typed in the search of the Family chat, the matches highlighted as they appear')}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-dots" id="keep" aria-labelledby="keep-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="keep-h">A copy that outlives the phone</h2>
+          <p class="t-lead section-lead">The chat with someone you miss, the group from a trip. Export them before you change phone, keep the files in Files or iCloud Drive, and Whatool opens them on any iPhone or iPad, years later.</p>
+        </div>
+        <div class="card card--open span-6 start-7 files-card">
+          <div class="panel stage-device">{cap('file', ALT['file'])}</div>
         </div>
       </div>
     </div>
@@ -225,35 +271,6 @@ def build_home():
     </div>
   </section>
 
-  <section class="section bg-dots" id="keep" aria-labelledby="keep-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <h2 id="keep-h">A copy that outlives the phone</h2>
-          <p class="t-lead section-lead">Export the chats you want to keep before you change phone or clear them. Keep the file in Files or iCloud Drive, and Whatool opens it on any iPhone or iPad, years later.</p>
-        </div>
-        <div class="card card--open span-6 start-7 files-card">
-          <div class="panel stage-device">{cap('file', ALT['file'])}</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="price" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <h2 id="price-h">Free with 3 chats, purchases for more</h2>
-          <p class="t-lead section-lead">The free version keeps up to 3 chats and shows ads. In-app purchases remove the ads, lift the chat limit and lift the MERGE limit; the App Store shows the prices in your currency.</p>
-          <p class="section-lead">Not ready to export? The app comes with a sample chat to try first.</p>
-        </div>
-        <div class="card card--open span-6 start-7 price-card">
-          <div class="panel stage-device price-dev">{cap('gratis', ALT['gratis'])}</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
@@ -267,11 +284,12 @@ def build_home():
     </div>
   </section>
 </main>
-{footer('home', close('Your old chats, searchable on iPhone', 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.', 'en-home-close'))}
+{footer('home', close('Your old chats, searchable on iPhone', 'Free on the App Store for iPhone and iPad. Try the sample chat first, then bring in your own. Made by Luca Rubin, an independent developer, on the App Store since 2014.', 'en-home-close'))}
 {SCRIPTS}</body>
 </html>
 '''
-    open(D + 'index.html', 'w').write(dev_head(h) + CSS + '\n' + body.replace(SCRIPTS, SCRIPTS + VIDEO_JS))
+    body = body.replace('<a class="link" href="mailto:whatool@lucarubin.com">See all questions</a>', '<a class="link" href="faq.html">See all questions</a>')
+    open(D + 'index.html', 'w').write(dev_head(h) + CSS + '\n' + LINK_CSS + '\n' + site_links(body.replace(SCRIPTS, SCRIPTS + VIDEO_JS)))
 
 if __name__ == '__main__':
     build_home(); print('c ok')
@@ -411,7 +429,13 @@ def build_guide():
 </html>
 '''
     css = CSS + '\n' + B.GUIDE_CSS.replace('.who-frame > .wt {', '.who-frame > .wt {') + '\n' + GCSS
-    open(D + 'guida.html', 'w').write(dev_head(h) + css + '\n' + body.replace(SCRIPTS, SCRIPTS + VIDEO_JS))
+    body = body.replace('<nav class="crumbs t-small" aria-label="Breadcrumb"><a href="#top">Guide</a>', '<nav class="crumbs t-small" aria-label="Breadcrumb"><a href="guida-indice.html">Guide</a>')
+    open(D + 'guida.html', 'w').write(dev_head(h) + css + '\n' + LINK_CSS + '\n' + site_links(body.replace(SCRIPTS, SCRIPTS + VIDEO_JS), 'guida-indice.html'))
 
 if __name__ == '__main__':
     build_guide(); print('c guide ok')
+
+if __name__ == '__main__':
+    # the home and the article approved on 12-12-2026 are built on top of these two and replace them (#21)
+    import build_nuova, build_articolo
+    build_nuova.build(); build_articolo.build(); print('home and article ok')

@@ -188,15 +188,15 @@ def phone_free(dark=False):
               <div class="wt-banner"><span>Ad</span></div>
             </div>
           </div>'''
-FAQ = [('Do my chats leave my phone?', 'No. Whatool imports and reads them on your iPhone or iPad, and uploads none of them.'),
-       ('Can I see photos and voice notes?', 'No. Whatool reads the text of your messages, which is why “Without media” is the export to choose.'),
-       ('Can Whatool open my WhatsApp backup on iCloud?', 'No. It opens chats you export from WhatsApp, one chat at a time. Your iCloud backup stays as it is.'),
-       ('Is Whatool made by WhatsApp?', 'No. Whatool is an independent app by Luca Rubin. It opens WhatsApp and LINE exports, and is not affiliated with either.')]
+FAQ = [('Is my chat private?', 'Yes. Whatool reads and stores it on your iPhone or iPad and sends none of it to a server.'),
+       ('Can I try it before exporting anything?', 'Yes. Open the sample chat in the app and search it right away.'),
+       ('Can I open a chat I exported years ago?', 'Yes. Whatool opens today’s .zip exports and older .txt files, from the share sheet, Files or iCloud Drive.'),
+       ('Is Whatool made by WhatsApp?', 'No. Whatool is an independent app by Luca Rubin, on the App Store since 2014, and is not affiliated with WhatsApp.')]
 FAQ_HTML = ''.join(f'<div class="faq__item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ)
-STORE_CARD = '''<div class="store-card" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free with in-app purchases">
+STORE_CARD = '''<div class="store-card" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store">
             <img src="../comune/icona-whatool.png" alt="" width="96" height="96">
-            <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free · In-App Purchases</span><span>iPhone and iPad · 10 languages</span></div>
+            <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div>
           </div>'''
-HOW = [('Export the chat', 'In WhatsApp, open the chat, tap its name, then “Export chat”. Pick “Without media”: Whatool reads the text.'),
+HOW = [('Export the chat', 'In WhatsApp, open the chat, tap its name, then “Export chat”. Pick “Without media” for a small file with just the messages.'),
        ('Send it to Whatool', 'With Whatool installed, tap “Import to Whatool” in the share sheet. Whatool imports the chat by itself.'),
        ('Search it', 'Type a word, pick a sender or set a range of dates. Whatool highlights every match in the chat.')]

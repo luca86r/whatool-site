@@ -79,3 +79,162 @@ Testi in `design/testi/pagine.md`. Il revisore è un agente indipendente: ha ric
 
 ### Nota sul controllo automatico
 `copy-lint` conta sul file intero 5 frasi di contrasto («instead of», «isn't»…) contro un limite di 2. Il limite vale per pagina, e nessuna pagina ne ha più di 2: si ricontrolla pagina per pagina quando sono costruite.
+
+---
+
+## Revisione dei testi cambiati costruendo le pagine in C (#21, 07-12-2026)
+
+Il controllo automatico del design ha chiesto alcuni cambi:
+- **Ogni h1 nomina la categoria**: chat, WhatsApp o viewer, in 2–8 parole e al massimo 48 caratteri.
+- **Ogni h2/h3 nomina una cosa**.
+
+Costruendo le pagine sono nati anche testi nuovi: pulsanti, titoli di sezione, schede. Il revisore indipendente ha ricevuto l'elenco «prima → ora», `docs/percorso.md`, la scheda dei fatti e `pagine.md`, ma non la conversazione. Ha fatto 25 osservazioni.
+
+### Accolte
+1. **Indice della guida:** «Read and search your chats», «How to remove ads and restore purchases in Whatool», «When an exported chat won’t open». Vanno bene come sono.
+2. **FAQ, h1:** «Whatool FAQ: exported WhatsApp chats on iPhone». I link che portano alla FAQ, nel supporto e nella 404, diventano «Whatool FAQ».
+3. **FAQ:** «Importing a WhatsApp chat», più vicino a quello che si cerca.
+4. **Niente «chat viewer» come riempitivo.** «Viewer» non è la voce dell'app, che sull'App Store si chiama «Saved Chat Search», e la riduce a un visore. I nuovi h1:
+   - novità: «What’s new in Whatool, the chat search app»;
+   - versione: «Whatool 2.5: what’s new for your chats»;
+   - note legali: «Legal notes for the Whatool chat app»;
+   - 404: «Page not found: try the Whatool chat guide».
+5. **Novità:** il secondo pulsante dell'hero portava all'elenco subito sotto. Ora porta all'ultima versione: «What’s new in 2.5».
+6. **Versione:** «Read the notes» diventa «All versions».
+7. **Versione: un solo pulsante verde verso l'App Store, come approvato.** «Get the update» diventa un link nel testo: «Update it from the App Store», con un proprio `ct` (`en-news-update`).
+8. **Supporto:** «Start with the guide and FAQ», perché la lista contiene anche la FAQ, che non è una guida.
+9. **Supporto: la frase sui marchi passa nelle note legali.** Lì sta nel blocco dei marchi, con l'indirizzo scritto per intero. Sotto «Restore your purchases» la gerarchia era sbagliata.
+10. **Supporto: tolta l'email rifatta in HTML** accanto a «Report a problem». Al suo posto c'è la cattura vera dei file esportati: `percorso.md` vuole catture vere, non schermate rifatte.
+11. **Privacy, chiusura: «Your chats are never sent to a server.»** «Nothing is sent to a server» era falso: la versione gratuita usa AdMob e Firebase, e la scheda dei fatti dice che la promessa riguarda le chat. Era l'osservazione più importante.
+12. **Privacy:** «Your exported chats» e «Your choices about ads».
+13. **Note legali:** «license» e «website» ovunque, come nel resto del sito, che usa l'inglese americano. Titoli: «Whatool website license», «Fonts on the Whatool website», «Who makes Whatool».
+14. **404: un solo invito.** Il titolo della chiusura è l'invito approvato, «Looking for a way to read an exported chat?», e non c'è più la seconda chiusura presa dalla home. Il pulsante dell'hero ha un suo `ct` (`en-404-hero`): prima aveva lo stesso della chiusura.
+15. **Supporto: tolta la riga «Free on the App Store · …»** sotto pulsanti che non portano all'App Store.
+
+### Accolte in parte
+16. **Note legali, gerarchia:** il revisore proponeva tre h2. Ma il sistema vuole un solo h2 per sezione, il primo nel suo `.wrap`. Ora la sezione ha un h2, «Trademarks, license and credits», e quattro h3 allo stesso livello. Il primo è «WhatsApp, LINE and Apple trademarks».
+
+### Respinte
+17. **Il testo dell'email di segnalazione non sarebbe nella scheda dei fatti.** *Verificato:* oggetto e testo sono quelli dell'app (`Base.lproj/Localizable.strings`, `…BUG_REPORT.E-MAIL_SUBJECT` e `…E-MAIL_BODY`). L'immagine è stata comunque tolta, per il punto 10.
+
+### Senza modifiche
+La scheda dell'app nelle novità, «Versions since 2.0», «In this version», «All versions», l'h1 del supporto con i due pulsanti, «Ads and statistics in Whatool», «The Whatool website» e il lead della privacy vanno bene così.
+
+## Revisione del testo alternativo della nuova immagine in alto della home (#21, 11-12-2026)
+
+Luca ha scelto la proposta C: tre iPhone a ventaglio (lista delle chat, chat Family aperta, ricerca in tutte le chat). Il testo alternativo dell'immagine è nuovo ed è passato dal revisore di marketing.
+
+Proposto: «Whatool in dark mode on three iPhones: Your Chats with the Family chat just imported, the Family chat open, and a search for beach across all chats»
+
+Rivisto: «Whatool in dark mode on three iPhones: the chat list with Family just imported, the Family chat open, and a search for “beach” across all chats»
+
+- **Accolta**: «Your Chats» diventa «the chat list». Verificato in `docs/percorso.md`, «Il sito segue l'app»: i testi non descrivono l'interfaccia più del necessario, e la 3.0 la rinnova.
+- **Accolta**: «beach» tra virgolette, perché si capisca che è la parola cercata. Verificato nella cattura `cerca-tutte`: l'app scrive `6 messages with "beach"`.
+- **Accolta in parte**: le virgolette anche negli altri due testi della pagina che citano beach (alt di `senza-rete`, video della ricerca). Sono testi già approvati: li lascio a Luca.
+- **Accolta**: «Family chat» una volta sola, la frase si accorcia.
+- **Rimandata a #4**: per Google conta l'`alt` delle immagini, non l'`aria-label` del contenitore. Le tre catture hanno `alt=""`; all'implementazione la cattura centrale avrà un alt vero, senza che lo screen reader legga due volte lo stesso testo. È una scelta tecnica, non di testo.
+- **Poi accolta per intero** (Luca, 11-12-2026): le virgolette anche nell'alt di `senza-rete` («…the Family chat searched for “beach”») e nel video della ricerca («Recording of Whatool on iPhone: “beach” typed in the search…»).
+- **Estesa alle altre pagine** (Luca, 11-12-2026): virgolette attorno a «beach» anche nell'immagine della pagina 404 («Whatool on iPhone, a chat searched for “beach”») e nei testi alternativi di `cerca-chat` e `cerca-tutte` in `build_c.py`, che oggi nessuna pagina mostra.
+
+## Revisione completa di marketing e di design (#21, 11-12-2026)
+
+Dopo la correzione di Luca (il sito è promozionale; pubblicità e acquisti solo dove qualcuno li cerca), due esperti indipendenti hanno rivisto tutto il sito, senza vedere la conversazione: il marketing sui testi completi delle 15 pagine, il design sulle 10 pagine fotografate sezione per sezione a 1440 e 390 px. Mandati in `docs/percorso.md`.
+
+### Accolte e applicate
+
+- **Pubblicità e acquisti via dalle pagine che promuovono** (entrambi): tolta la sezione prezzo della home; tolta dalla privacy della home la frase sulla pubblicità; la scheda dell'app dice «Free on the App Store» (home, novità, note legali); nell'indice della guida il gruppo diventa «Help and troubleshooting», la voce «How to restore your Whatool purchases»; la cattura con «Limit reached» non compare più (indice della guida, FAQ, supporto).
+- **FAQ, gruppo acquisti** (marketing): una sola risposta sul prezzo, in positivo («free to download… optional in-app purchases»); tolto «It counts as one of your 3 free chats» dalla chat di prova.
+- **FAQ della home: quattro «No» di fila** (entrambi): ora «Is my chat private?», «Can I try it before exporting anything?», «Can I open a chat I exported years ago?», «Is Whatool made by WhatsApp?». Verificate in fatti.md (Privacy, Chat di prova, Cosa apre, Autore).
+- **Home, testi** (marketing): sottotitolo «…No account, no upload, and it works offline.»; meta description; passo 1 «Pick “Without media” for a small file with just the messages.»; chiusura con la chat di prova; privacy «It needs no account, and your chats open even with no connection, on a plane or abroad.» (la versione proposta ripeteva la negazione dell'hero, segnalata da copy-lint).
+- **Home, h1** (marketing): «Viewer for exported…» era freddo. La proposta «Find any message in your exported WhatsApp chats on iPhone» va su quattro righe nel controllo dell'hero; in pagina va «Search your exported WhatsApp chats on iPhone», verbo davanti, la stessa promessa. «Viewer» resta nel title.
+- **Home, ordine** (marketing): Keep prima di MERGE.
+- **Home su iPhone, immagine in alto** (entrambi): si vede la ricerca in tutte le chat con l'arancione, non una chat qualunque. Sul desktop resta il ventaglio scelto da Luca.
+- **QR nella chiusura sul desktop** (entrambi; lo chiede `design/struttura.md` §4-5).
+- **Testi alternativi non veri** (marketing, confermato dal design): la cattura «senza rete» mostra il Wi-Fi; gli alt non dicono più «no connection».
+- **Articolo, il punto di conversione mostrava l'app File** (entrambi): il video dell'importazione ha come copertina l'ultimo fotogramma, la chat dentro Whatool.
+- **Supporto** (marketing): accanto a «Report a problem» la pagina Help dell'app al posto dei file .zip.
+- **Titoli** (marketing): FAQ «Questions about exported WhatsApp chats on iPhone» (la proposta più lunga andava su troppe righe); 404 «This page isn’t here, but the Whatool chat guide is»; versioni «What’s new in Whatool 2.x for iPhone and iPad»; meta della FAQ senza l'elenco dei limiti.
+- **Novità, righe scritte dal sito che dicevano «prima era rotto»** (marketing): 2.1 «Share a chat from WhatsApp and Whatool opens it right away.»; 2.5 «Getting started is easier, and every file you receive sits in one list.» Le note dello store restano parola per parola.
+
+### Respinte o corrette
+
+- «copy-lint vieta i due punti nell'h1» e «l'h1 delle versioni è identico su sei pagine» (marketing): non vero, copy-lint li passava e l'h1 portava già il numero. I titoli sono cambiati lo stesso, per la ricerca.
+- Keep, «the messages on a phone you no longer have» (marketing): è la frase tolta nella prima revisione (H7), perché lascia intendere un recupero da un telefono perso. Il resto della proposta è accolto.
+- Badge ufficiale Apple al posto del pulsante verde (entrambi): già previsto, entra con l'implementazione (#4), con la riga dei marchi Apple.
+- Lingue nella chiusura come riga compatta (entrambi): sono il «momento» della pagina che il kit richiede; restano finché non si decide la regia delle sezioni.
+
+### Da decidere con Luca
+
+Le osservazioni che toccano scelte già fatte o lavoro nuovo sono in #21, nella sezione «Domande per Luca».
+
+## Nuova home e nuovo articolo, proposte sulla tavola (#21, 12-12-2026)
+
+Preparati su decisione di Luca, accanto alle pagine di oggi (`c/nuova.html` da `genera/build_nuova.py`, `c/articolo-nuovo.html` da `genera/build_articolo.py`, entrambe `noindex`). Testi invariati: nessun passaggio dal revisore di marketing.
+
+Esperto di design indipendente sulla prima versione della nuova home (oggi 5,5; nuova 6,5 su desktop, 5 su iPhone).
+
+- **Accolte:** telefoni interi invece che tagliati (il taglio a 72 px dal bordo, imposto dal kit, sembrava un errore); su iPhone la cattura che serve alla frase (i tre passi, i file su iPhone nella sezione della copia); meno doppioni di «beach» (da 8 a 4: la privacy mostra la chat Family aperta, il passo 3 i risultati evidenziati, la ricerca i filtri davanti); contorno chiaro sulle cornici; chiusura con l'alone verde dell'hero.
+- **Respinte:** testo centrato in verticale nelle colonne affiancate (il kit vuole le colonne allineate in alto); su iPhone in MERGE la scelta delle chat invece della cronologia unita (il testo parla del risultato, «reads as one conversation»); fila di catture scorrevole su iPhone (il kit vieta i caroselli: ogni passo ha la sua cattura accanto).
+- **Limite del kit:** testo sempre a sinistra nelle colonne affiancate e niente testo largo centrato, quindi l'alternanza si fa con le catture e con i tre passi a scala su due schermi.
+
+## Nuova home, seconda versione (12-12-2026, #21)
+
+Luca ha chiesto a Claude di scegliere da designer fra la home di oggi e la nuova: si va avanti con la nuova, corretta sui difetti che Luca aveva segnalato (piatta, fondo uguale, troppo da scorrere, catture illeggibili). Esperto di design indipendente sulla seconda versione: 6 su desktop, 6 su iPhone; la home di oggi 5.
+
+### Revisione di design: accolte
+1. **Hero:** davanti al ventaglio va la ricerca «beach» in tutte le chat, con i risultati arancioni; su iPhone è l'unico telefono.
+2. **Ricerca:** un solo ritaglio grande dei risultati in tutte le chat, invece di due piccoli (il ritaglio dei filtri aveva anche frammenti sui bordi). Banda di un verde che si legge come banda; grigio secondario schiarito su quella banda.
+3. **Testo della ricerca** allineato alla cattura (Mom, 2024, beach): passato dalla revisione di marketing, sotto.
+4. **Privacy:** telefono a filo destro, come le altre immagini.
+5. **Scheda dell'app nelle domande:** aggiunto il pulsante per l'App Store (`ct=en-home-faq`).
+6. **MERGE:** al posto del telefono piccolo e sfalsato, il ritaglio della scelta delle chat con le spunte, allineato in alto con la registrazione.
+7. **Schermi mezzi vuoti:** telefoni più alti (formula sull'altezza da 300 a 240 px), file fino alla quarta esportazione, domande allineate in alto, icona grande dell'app nella chiusura.
+8. **Passo 1 su iPhone:** il ritaglio mostra l'etichetta «Import to Whatool».
+9. **Lingue con il movimento ridotto:** griglia ordinata (5 colonne a desktop, 2 su iPhone), l'arabo da destra a sinistra.
+
+### Revisione di design: respinte
+- **«keys» bianco su arancione, contrasto 2,1:1:** non è così; il testo è scuro (`#1a1000` su `#ff9f0a`, verificato nello stile calcolato e nella cattura).
+- **Togliere un telefono dall'hero:** il ventaglio di tre è la scelta di Luca; si cambia solo quale cattura sta davanti.
+- **Pulsante dell'hero più alto (56 px):** le misure dei pulsanti sono del sistema, uguali in tutte le pagine.
+- **Lista «No account / No upload / Works offline» nella privacy:** ripete parola per parola il testo dell'hero.
+- **Barra fissa su iPhone nella home:** la pagina ha già lo Smart App Banner di Safari, che resta in cima; la barra fissa è prevista per gli articoli della guida (`docs/percorso.md`).
+- **Ridurre i file e affiancare la lista di Whatool nella sezione della copia:** la lista è già nel passo 2, e due ritagli affiancati dimezzerebbero la leggibilità. La sezione parla dei file che restano.
+- **Rimescolare i ritagli dei passi a desktop:** il passo 1 mostra ciò che l'esportazione produce, il file nel foglio di condivisione; il passo 2 mostra il risultato dell'importazione.
+- **Invito secondario nella banda della ricerca:** a desktop il pulsante della barra in alto resta sempre visibile.
+- **LINE nel piede della pagina:** l'app apre anche le chat di LINE; resta, ma va valutato con i testi del piede.
+
+### Revisione di marketing: testo della ricerca
+- Prima: «Filters combine, so one search can ask for every message one person sent in June 2019 that mentions “keys”.»
+- Dopo: «Combine filters to find every message Mom sent in 2024 that mentions beach.» (beach evidenziato in arancione, senza virgolette).
+- Perché: l'esempio del testo corrisponde a ciò che si vede accanto (beach, Mom, un risultato del 2024); «Mom» è più concreto di «one person»; il 2019 era fuori dagli anni della chat di prova; l'imperativo fa coppia con «Jump straight to a day»; regge anche senza l'arancione.
+
+## Tutte le pagine con la nuova regia (12-12-2026)
+
+Esperto di design indipendente, su tutte le pagine a 1440 e 390 dopo l'estensione della regia. Voti: home 7/6, guida 6/5, indice della guida 4/6, FAQ 5/5, novità 5/4, novità 2.5 4/4, supporto 5/5, privacy 6/6, note legali 5/5, 404 7/7.
+
+### Accolte
+
+1. **Indice della guida, chiusura sovrapposta al piede.** Verificato: il titolo di chiusura andava su quattro righe. Ora usa quello di due righe delle altre pagine.
+2. **«Free · In-App Purchases» nella scheda dell'app** di novità e note legali: viola la regola sulle pagine che promuovono. Ora dice «Free on the App Store».
+3. **Supporto, «Restore your purchases».** Mostrava la lista intera. Ora mostra la barra in alto di «Your Chats», ingrandita sull'ingranaggio delle impostazioni di cui parla la frase.
+4. **FAQ, le strisce di catture.** Erano barre di intestazione tagliate e attaccate fra loro. Ora sono tre ritagli leggibili, a 24 px di distanza: risultati in tutte le chat, MERGE e ricerca in una chat; poi foglio di condivisione, importazione (nuovo ritaglio `ritaglio-importa`) e file.
+5. **Indice della guida.**
+   - La scheda LINE mostrava una chat di Whatool: ora mostra i file salvati.
+   - Le tre righe di «Read and search» avevano miniature illeggibili: ora sono un elenco di solo testo con le linee di separazione.
+   - «Help» mostrava la lista delle chat: ora mostra la schermata di importazione, che riguarda «When an exported chat won't open».
+6. **Novità 2.5, pannello dell'hero.** Verificato il rettangolo interno con il bordo netto e l'alone tagliato. Ora c'è un solo alone, senza riquadro, e senza l'icona, che è già nella scheda dell'app sotto.
+7. **Articolo, «Export or backup».** Tolto il telefono con i file, quasi tutto nero, che ripeteva l'immagine d'attesa del video. Il riquadro laterale ora è alto quanto il suo contenuto.
+8. **Link dentro una frase.** Ora restano nella riga: sottolineati come testo, senza freccia. La freccia resta ai link da soli.
+9. **Privacy, «The Whatool website».** La cattura mostrava un sito vecchio. Rifatta dalla home di oggi su iPhone.
+10. **Ripetizioni della lista.** L'hero della FAQ ora mostra la chat aperta e quello di novità MERGE. La lista resta nelle note legali e nella versione gratuita.
+
+### Respinte o rinviate
+
+- **Note legali, «Fonts» nella colonna di testo.** Provato: la colonna di testo superava l'altezza della sezione. I font restano sotto la scheda dell'app, che è comunque il posto dei crediti.
+- **Supporto, «Report a problem» con un riquadro email al posto del telefono.** Rinviata. La soluzione giusta è la cattura delle impostazioni con «Bug report», che non esiste ancora: va chiesta nell'issue dell'app (domanda a Luca).
+- **Novità 2.5, il telefono con la lista nell'hero.** Respinta: le catture sono della 3.0 e mostrerebbero in una pagina della 2.5 un'interfaccia che quella versione non aveva.
+- **Novità, il riquadro dell'app compatto su iPhone.** Provato: il kit gli dà l'altezza minima che tiene la sezione in uno schermo, e ridurlo rompe l'altezza della sezione. Resta.
+- **FAQ, la cattura iPad per «Which devices».** Rinviata: il ritaglio della ricerca in una chat dice di più nella striscia. L'iPad potrà entrare quando ci sarà una sezione sui dispositivi.
+- **Articolo, sostituire il secondo telefono dell'hero e il telefono del riquadro «Open the export».** Respinte: il video dell'importazione è il momento che mostra il passaggio, e un ritaglio lo ripeterebbe.
+- **Pulsante della chiusura più grande degli altri** (circa 530×82 contro 271×44). Luca ha deciso il 14-12-2026: ora ha la misura di tutti gli altri, con il QR allineato alla quinta colonna.
+- **Freccia contro chevron nei pulsanti.** Rinviata: viene dagli stili di pulsante del kit, e si sceglie quando i pulsanti passano ad Astro (passo #4).

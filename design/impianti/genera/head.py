@@ -48,7 +48,7 @@ SCRIPTS = '''<script type="module" src="../assets/system.js"></script>
 <script type="module" src="../comune/barra.js"></script>
 '''
 HOME_META = dict(title='Exported WhatsApp chat viewer for iPhone and iPad | Whatool',
-    desc='Open the chats you export from WhatsApp on iPhone and iPad and search them by word, sender or date. Free, and your chats stay on your device.',
+    desc='Open WhatsApp chat exports on iPhone and iPad and search them by word, sender or date. Free, no account, works offline, and your chats stay on your device.',
     og_title='Exported WhatsApp chat viewer for iPhone and iPad | Whatool',
     og_desc='Open the chats you export from WhatsApp and search them by word, sender or date.')
 GUIDE_META = dict(title='How to export a WhatsApp chat on iPhone | Whatool',
