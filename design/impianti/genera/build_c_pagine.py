@@ -12,6 +12,8 @@ from ui import *; from head import *
 import build_b as B
 import build_c as C
 import regia as R
+import ui as U
+import build_articolo as A
 
 D = C.D
 def nav(page, here=None):
@@ -420,33 +422,58 @@ def build_news():
     for v, m, dt, line, intro, notes, mt in VERSIONS:
         title, desc = mt or (f'Whatool {v}: {line.rstrip(".")}', f'What’s new in Whatool {v} for iPhone and iPad. {line}')
         lis = ''.join(f'<li>{n}</li>' for n in notes)
-        card_v = f'<div class="version-card ly-piece ly-piece--main" role="img" aria-label="Whatool {v}, {m}"><img src="../comune/icona-whatool.png" alt="" width="128" height="128"><b>{v}</b><span>{m}</span></div>'
         body = f'''<body>
 <!-- a version page of direction C (#21): the What's New published on the App Store, unchanged but for its last line (the invitation
-     to review stays in the app). No capture: the site's captures come from 3.0 (#5). plan: hero 1 · notes 1 · footer 1 -->
+     to review stays in the app). It reads as an article (the model of the guide, Luca 14-12-2026): one reading column with the
+     notes under the title, the app's card held at the side. No capture: the site's captures come from 3.0 (#5). -->
 {nav('news')}
 <main id="top">
-{hero(f'What’s new in Whatool {v} for iPhone and iPad', intro, art=card_v, label=f'Whatool {v}, {m}', qr=False,
-      crumbs=f'<nav class="crumbs t-small" aria-label="Breadcrumb"><a href="novita.html">News</a> › <span>Whatool {v}</span></nav>',
-      extra=f'<p class="t-small version-date"><time datetime="{dt}">{m}</time></p>',
-      buttons=btn('Download on the App Store', 'en-news-hero') + '<a class="btn btn--secondary" href="novita.html">All versions</a>')}
-{section('notes', 'Notes', cls=('section notes-long' if long_notes(notes) else 'section'), extra=(' style="--h: 2"' if long_notes(notes) else ''), inner=f"""      <div class="grid grid--top">
-        <div class="span-6">
+  <section class="hero n-article n-version" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="grid n-article__grid">
+        <article class="n-read span-7">
+          <nav class="crumbs t-small" aria-label="Breadcrumb"><a href="novita.html">News</a> › <span>Whatool {v}</span></nav>
+          <h1 id="hero-h">What’s new in Whatool {v} for iPhone and iPad</h1>
+          <p class="t-small version-date"><time datetime="{dt}">{m}</time></p>
+          <p class="hero__lead">{intro}</p>
+          <div class="btn-row n-version__btns">{btn('Download on the App Store', 'en-news-hero')}</div>
           <h2 id="notes-h">In this version</h2>
-          <ul class="notes{' notes--many' if len(notes) > 4 and not long_notes(notes) else ''}">{lis}</ul>
-          <a class="link back" href="novita.html">All versions</a>
-        </div>
-        <div class="span-6 start-7 update-col">
-          {STORE_CARD}
-          <div class="inline-cta"><p><b>Already have Whatool?</b> <a class="link" href="{AS.format('en-news-update')}">Update it from the App Store</a>.</p></div>
-        </div>
-      </div>""")}
+          <ul class="notes">{lis}</ul>
+          <p class="n-version__update"><b>Already have Whatool?</b> <a class="link" href="{AS.format('en-news-update')}">Update it from the App Store</a>.</p>
+          <p><a class="link back" href="novita.html">All versions</a></p>
+        </article>
+        <aside class="n-aside span-4 start-9" aria-label="Get Whatool">
+          <div class="n-aside__card">
+            {U.STORE_CARD}
+            {btn('Download on the App Store', 'en-news-aside')}
+            <div class="hero__qr"><img src="../comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 </main>
 {footer('news', close_langs(NEW_TO[0], 'It opens the chats you export from WhatsApp and searches them on iPhone and iPad. Free, and your chats stay on your device.', 'en-news-close'))}
 {SCRIPTS}</body>
 </html>
 '''
-        page(vfile(v), page_type='news', body=body, meta=meta(title, desc, f'/en/news/whatool-{v.replace(".", "-")}/', 'article'))
+        page(vfile(v), page_type='news', body=body, css=A.ACSS + VCSS, meta=meta(title, desc, f'/en/news/whatool-{v.replace(".", "-")}/', 'article'))
+
+VCSS = '''<style>
+  /* the version page read as an article: the hero is the reading column, from the title down to the last note */
+  main > section.hero.n-version { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible; --h: auto; padding-block: var(--s-9) var(--s-10); }
+  main > section.hero.n-version > .wrap { height: auto; display: block; }
+  .n-version .n-read h1 { margin-top: var(--s-3); }
+  .n-version .version-date { margin-top: var(--s-4); }
+  .n-version .hero__lead { margin-top: var(--s-5); }
+  .n-version__btns { margin-top: var(--s-6); }
+  .n-version .n-read > h2 { margin-top: var(--s-9); }
+  .n-version .notes { padding-left: 0; max-width: none; }
+  .n-version__update { margin-top: var(--s-7); color: var(--muted); }
+  .n-version__update b { color: var(--ink); font-weight: 500; }
+  .n-version .back { margin-top: var(--s-5); }
+  @media (min-width: 1024px) { .n-version__btns { display: none; } }
+</style>'''
 
 # ---------------------------------------------------------------------------- support
 def build_support():
@@ -471,14 +498,14 @@ def build_support():
           <p class="section-lead">You can also write to <a class="link mail" href="mailto:whatool@lucarubin.com">whatool@lucarubin.com</a>. Tell us:</p>
           <ul class="notes"><li>the app version, in Settings → “Version”</li><li>your iPhone or iPad model and its iOS version</li><li>what you did, and what happened instead</li></ul>
         </div>
-        <div class="frame frame--lit frame--split stage-device span-6 start-7" role="img" aria-label="{C.ALT['guida-export']}">{cap('guida-export', C.ALT['guida-export'])}</div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label="Whatool’s Settings on iPhone, the end of the list: Recommend Whatool, then Official web site, Bug report and Version"><figure class="n-crop"><img src="../catture/ritaglio-bug.jpg" alt="" loading="lazy" decoding="async"></figure></div>
       </div>""")}
 {section('restore', 'Restore your purchases', f"""      <div class="grid grid--top">
         <div class="span-6">
           <h2 id="restore-h">Restore your purchases</h2>
           <p class="t-lead section-lead">On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you’re signed in with.</p>
         </div>
-        <div class="card card--open span-6 start-7 price-card restore-card"><div class="panel"><div class="stage-device">{cap('lista', 'Your Chats in Whatool on iPhone: at the top, the Settings gear beside Select and Help')}</div></div></div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label="Whatool’s Settings on iPhone with Additional features at the top, and in Additional features the Restore purchases button"><figure class="n-crop"><img src="../catture/ritaglio-impostazioni.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="n-crop"><img src="../catture/ritaglio-ripristina.jpg" alt="" loading="lazy" decoding="async"></figure></div>
       </div>""")}
 </main>
 {footer('support', close_langs('Your old chats, searchable on iPhone', 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.', 'en-support-close'))}
@@ -507,7 +534,7 @@ def build_privacy():
             <div><h3>Ads and statistics in Whatool</h3><p>The free version shows ads through Google AdMob, and the app counts how it is used with Google Firebase. The App Store privacy label lists what they collect: identifiers, approximate location and advertising data. Your chats are not part of it.</p></div>
             <div><h3>Your choices about ads</h3><p>An in-app purchase removes the ads. Where your region asks for consent to ads, you can change it in Settings → “Privacy options”.</p></div>
           </div>
-          <p class="section-lead"><a class="link" href="https://www.iubenda.com/privacy-policy/71611094">Read the app’s full privacy policy</a></p>
+          <p class="section-lead"><a class="link alone" href="https://www.iubenda.com/privacy-policy/71611094">Read the app’s full privacy policy</a></p>
         </div>
         <div class="card card--open span-6 start-7 files-card"><div class="panel stage-device">{cap('file', ALT_FILE)}</div></div>
       </div>""")}

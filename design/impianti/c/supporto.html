@@ -319,7 +319,7 @@
           <p class="section-lead">You can also write to <a class="link mail" href="mailto:whatool@lucarubin.com">whatool@lucarubin.com</a>. Tell us:</p>
           <ul class="notes"><li>the app version, in Settings → “Version”</li><li>your iPhone or iPad model and its iOS version</li><li>what you did, and what happened instead</li></ul>
         </div>
-        <div class="frame frame--lit frame--split stage-device span-6 start-7" role="img" aria-label="Whatool’s own Help page in dark mode: export a chat from WhatsApp in five steps"><figure class="device device--iphone"><img src="../catture/guida-export__iPhone18ProMax.jpg" width="780" height="1694" alt="Whatool’s own Help page in dark mode: export a chat from WhatsApp in five steps" loading="lazy" decoding="async"></figure></div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label="Whatool’s Settings on iPhone, the end of the list: Recommend Whatool, then Official web site, Bug report and Version"><figure class="n-crop"><img src="../catture/ritaglio-bug.jpg" alt="" loading="lazy" decoding="async"></figure></div>
       </div>
     </div>
   </section>
@@ -330,7 +330,7 @@
           <h2 id="restore-h">Restore your purchases</h2>
           <p class="t-lead section-lead">On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you’re signed in with.</p>
         </div>
-        <div class="card card--open span-6 start-7 price-card restore-card"><div class="panel"><div class="stage-device"><figure class="device device--iphone"><img src="../catture/lista__iPhone18ProMax.jpg" width="780" height="1694" alt="Your Chats in Whatool on iPhone: at the top, the Settings gear beside Select and Help" loading="lazy" decoding="async"></figure></div></div></div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label="Whatool’s Settings on iPhone with Additional features at the top, and in Additional features the Restore purchases button"><figure class="n-crop"><img src="../catture/ritaglio-impostazioni.jpg" alt="" loading="lazy" decoding="async"></figure><figure class="n-crop"><img src="../catture/ritaglio-ripristina.jpg" alt="" loading="lazy" decoding="async"></figure></div>
       </div>
     </div>
   </section>
@@ -411,16 +411,17 @@
   .n-strip img[src*="ritaglio-importa"] { object-position: center; }
   @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
   /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
-  p > a.link:not(:only-child) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  p:not(.section-link) > a.link:not(.back, .more, .alone) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
-  p > a.link:not(:only-child)::after { content: none; }
+  p:not(.section-link) > a.link:not(.back, .more, .alone)::after { content: none; }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
-    .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
+    .close__langs .mo-mq__track { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: var(--s-2); font-size: var(--t-lead, 20px); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
-  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
-  .restore-card .panel { height: 420px; }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { display: grid; grid-template-columns: 1fr 1fr; } }
+  .n-crops { display: grid; gap: var(--s-4); align-content: start; } .n-crops .n-crop img { width: 100%; height: auto; }
+  #restore .n-crops .n-crop:first-child img { max-height: 440px; object-fit: cover; object-position: top; }
   img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
 </style>
 <style>

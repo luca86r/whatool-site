@@ -363,16 +363,16 @@
   @media (min-width: 1024px) {
     .closing__cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); }
     .closing__cta > :not(.n-close-icon) { grid-column: 1; }
-    .closing__cta > .close__langs { grid-column: 1 / -1; }
+    .closing__cta > :is(.close__langs, .close__row) { grid-column: 1 / -1; }
     .n-close-icon { display: block; grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: start; width: 240px; height: auto; border-radius: 22.37%;
       box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 90px -20px rgb(70 200 50 / .35); }
   }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
-    .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
+    .close__langs .mo-mq__track { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: var(--s-2); font-size: var(--t-lead, 20px); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
-  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { display: grid; grid-template-columns: 1fr 1fr; } }
   /* keep: the files, large */
   .n-art--file { justify-content: flex-end; }
   .n-art--file { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
@@ -437,16 +437,17 @@
   .n-strip img[src*="ritaglio-importa"] { object-position: center; }
   @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
   /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
-  p > a.link:not(:only-child) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  p:not(.section-link) > a.link:not(.back, .more, .alone) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
-  p > a.link:not(:only-child)::after { content: none; }
+  p:not(.section-link) > a.link:not(.back, .more, .alone)::after { content: none; }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
-    .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
+    .close__langs .mo-mq__track { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: var(--s-2); font-size: var(--t-lead, 20px); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
-  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
-  .restore-card .panel { height: 420px; }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { display: grid; grid-template-columns: 1fr 1fr; } }
+  .n-crops { display: grid; gap: var(--s-4); align-content: start; } .n-crops .n-crop img { width: 100%; height: auto; }
+  #restore .n-crops .n-crop:first-child img { max-height: 440px; object-fit: cover; object-position: top; }
   img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
 </style>
 </body>

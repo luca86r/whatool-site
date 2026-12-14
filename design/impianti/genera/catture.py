@@ -34,6 +34,9 @@ RITAGLI = {  # nome del ritaglio: (cattura, da y, a y)
     'ritaglio-merge': ('merge-scelta', 0, 1120),
     'ritaglio-importa': ('importa', 900, 2160),
     'ritaglio-file': ('file', 160, 1700),
+    'ritaglio-impostazioni': ('impostazioni', 230, 1150),
+    'ritaglio-bug': ('impostazioni', 1530, 2720),
+    'ritaglio-ripristina': ('ripristina', 2290, 2550),
 }
 
 def run(*a):

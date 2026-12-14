@@ -140,16 +140,16 @@ NCSS = '''<style>
   @media (min-width: 1024px) {
     .closing__cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); }
     .closing__cta > :not(.n-close-icon) { grid-column: 1; }
-    .closing__cta > .close__langs { grid-column: 1 / -1; }
+    .closing__cta > :is(.close__langs, .close__row) { grid-column: 1 / -1; }
     .n-close-icon { display: block; grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: start; width: 240px; height: auto; border-radius: 22.37%;
       box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 90px -20px rgb(70 200 50 / .35); }
   }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
-    .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
+    .close__langs .mo-mq__track { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: var(--s-2); font-size: var(--t-lead, 20px); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
-  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { display: grid; grid-template-columns: 1fr 1fr; } }
   /* keep: the files, large */
   .n-art--file { justify-content: flex-end; }
   .n-art--file { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }

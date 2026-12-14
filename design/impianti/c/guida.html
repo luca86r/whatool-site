@@ -434,16 +434,17 @@
   .n-strip img[src*="ritaglio-importa"] { object-position: center; }
   @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
   /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
-  p > a.link:not(:only-child) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  p:not(.section-link) > a.link:not(.back, .more, .alone) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
-  p > a.link:not(:only-child)::after { content: none; }
+  p:not(.section-link) > a.link:not(.back, .more, .alone)::after { content: none; }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
-    .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
+    .close__langs .mo-mq__track { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: var(--s-2); font-size: var(--t-lead, 20px); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
-  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
-  .restore-card .panel { height: 420px; }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { display: grid; grid-template-columns: 1fr 1fr; } }
+  .n-crops { display: grid; gap: var(--s-4); align-content: start; } .n-crops .n-crop img { width: 100%; height: auto; }
+  #restore .n-crops .n-crop:first-child img { max-height: 440px; object-fit: cover; object-position: top; }
   img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
 </style>
 </body>

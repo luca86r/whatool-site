@@ -224,9 +224,56 @@
   .site-box .t-small { color: var(--muted); }
   .btn-cookie { margin-top: var(--s-5); }
 </style>
+<style>
+  /* the article model: one reading column, the app's card held at the side while you read */
+  html[data-ground] { --ground-bg: #141712; --ground-surface: #1d211b; --ground-ink: #f2f4ef; --ground-muted: #a3ab9e; --ground-accent: #46c832; }
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  .n-article { --h: auto; height: auto; min-height: 0; }
+  .n-article__grid { align-items: start; }
+  .n-read { max-width: 680px; }
+  .n-read > h2 { margin-top: var(--s-10); } .n-read > h2:first-child { margin-top: 0; }
+  .n-read > p { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.6; color: var(--muted); }
+  .n-read > p code { color: var(--ink); }
+  .n-read .steps { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.6; }
+  .n-fig { margin: var(--s-7) 0 0; height: 520px; overflow: hidden; display: flex; justify-content: center; border-radius: var(--radius-lg, 24px); background: var(--p-surface); padding-top: var(--s-7); }
+  .n-fig .device { --dev-w: 300px; }
+  .n-open { margin-top: var(--s-9); display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s-7); align-items: start; padding: var(--s-7); border-radius: var(--radius-lg, 24px); background: var(--p-surface); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); }
+  .n-open h3 { font-size: var(--t-card); }
+  .n-open p { margin-top: var(--s-4); color: var(--muted); }
+  .n-open .card-proof { color: var(--ink); }
+  .n-open .btn-row { margin-top: var(--s-5); }
+  .n-open__dev .device { --dev-w: 240px; }
+  .n-txt { margin-top: var(--s-6); }
+  .n-who { margin-top: var(--s-6); }
+  .n-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); align-self: start; }
+  .n-aside__card { display: grid; align-content: start; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); }
+  .n-aside__card .btn { width: 100%; justify-content: center; }
+  .n-aside .hero__qr { margin-top: 0; display: flex; gap: var(--s-4); align-items: center; }
+  @media (max-width: 1023px) {
+    .n-aside { display: none; }
+    .n-read { max-width: none; }
+    .n-open { grid-template-columns: 1fr; } .n-open__dev { display: flex; justify-content: center; }
+  }
+  @media (max-width: 639px) { .n-fig { height: 400px; } .n-fig .device { --dev-w: 240px; } .n-open { padding: var(--s-5); } }
+</style><style>
+  /* the version page read as an article: the hero is the reading column, from the title down to the last note */
+  main > section.hero.n-version { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible; --h: auto; padding-block: var(--s-9) var(--s-10); }
+  main > section.hero.n-version > .wrap { height: auto; display: block; }
+  .n-version .n-read h1 { margin-top: var(--s-3); }
+  .n-version .version-date { margin-top: var(--s-4); }
+  .n-version .hero__lead { margin-top: var(--s-5); }
+  .n-version__btns { margin-top: var(--s-6); }
+  .n-version .n-read > h2 { margin-top: var(--s-9); }
+  .n-version .notes { padding-left: 0; max-width: none; }
+  .n-version__update { margin-top: var(--s-7); color: var(--muted); }
+  .n-version__update b { color: var(--ink); font-weight: 500; }
+  .n-version .back { margin-top: var(--s-5); }
+  @media (min-width: 1024px) { .n-version__btns { display: none; } }
+</style>
 <body>
 <!-- a version page of direction C (#21): the What's New published on the App Store, unchanged but for its last line (the invitation
-     to review stays in the app). No capture: the site's captures come from 3.0 (#5). plan: hero 1 · notes 1 · footer 1 -->
+     to review stays in the app). It reads as an article (the model of the guide, Luca 14-12-2026): one reading column with the
+     notes under the title, the app's card held at the side. No capture: the site's captures come from 3.0 (#5). -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -266,31 +313,30 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <nav class="crumbs t-small" aria-label="Breadcrumb"><a href="novita.html">News</a> › <span>Whatool 2.1</span></nav><h1 id="hero-h">What’s new in Whatool 2.1 for iPhone and iPad</h1>
-        <p class="hero__lead">Share a chat from WhatsApp and Whatool opens it right away.</p><p class="t-small version-date"><time datetime="2026-09">September 2026</time></p>
-        <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-news-hero&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="novita.html">All versions</a></div>
-      </div>
-      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool 2.1, September 2026">
-        <div class="version-card ly-piece ly-piece--main" role="img" aria-label="Whatool 2.1, September 2026"><img src="../comune/icona-whatool.png" alt="" width="128" height="128"><b>2.1</b><span>September 2026</span></div>
-      </div>
-    </div></div>
-  </section>
-  <section class="section" id="notes" aria-labelledby="notes-h">
+  <section class="hero n-article n-version" data-enter aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6">
+      <div class="grid n-article__grid">
+        <article class="n-read span-7">
+          <nav class="crumbs t-small" aria-label="Breadcrumb"><a href="novita.html">News</a> › <span>Whatool 2.1</span></nav>
+          <h1 id="hero-h">What’s new in Whatool 2.1 for iPhone and iPad</h1>
+          <p class="t-small version-date"><time datetime="2026-09">September 2026</time></p>
+          <p class="hero__lead">Share a chat from WhatsApp and Whatool opens it right away.</p>
+          <div class="btn-row n-version__btns"><a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-news-hero&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
           <h2 id="notes-h">In this version</h2>
-          <ul class="notes notes--many"><li>Choose Whatool when you share a chat from WhatsApp and the conversation opens right away, on the latest versions of iOS too.</li><li>See the full file name before you load it, so you always know which chat you’re opening.</li><li>If a file can’t be read, Whatool tells you straight away instead of leaving you with half a conversation.</li><li>Want to recommend Whatool to a friend? From Settings you can share it with any app you like.</li><li>More stable on today’s iPhones and iPads.</li></ul>
-          <a class="link back" href="novita.html">All versions</a>
-        </div>
-        <div class="span-6 start-7 update-col">
-          <div class="store-card store-card--big" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store"><img src="../comune/icona-whatool.png" alt="" width="128" height="128"><div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div></div>
-          <div class="inline-cta"><p><b>Already have Whatool?</b> <a class="link" href="https://apps.apple.com/app/id818579485?ct=en-news-update&amp;mt=8">Update it from the App Store</a>.</p></div>
-        </div>
+          <ul class="notes"><li>Choose Whatool when you share a chat from WhatsApp and the conversation opens right away, on the latest versions of iOS too.</li><li>See the full file name before you load it, so you always know which chat you’re opening.</li><li>If a file can’t be read, Whatool tells you straight away instead of leaving you with half a conversation.</li><li>Want to recommend Whatool to a friend? From Settings you can share it with any app you like.</li><li>More stable on today’s iPhones and iPads.</li></ul>
+          <p class="n-version__update"><b>Already have Whatool?</b> <a class="link" href="https://apps.apple.com/app/id818579485?ct=en-news-update&amp;mt=8">Update it from the App Store</a>.</p>
+          <p><a class="link back" href="novita.html">All versions</a></p>
+        </article>
+        <aside class="n-aside span-4 start-9" aria-label="Get Whatool">
+          <div class="n-aside__card">
+            <div class="store-card" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store">
+            <img src="../comune/icona-whatool.png" alt="" width="96" height="96">
+            <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div>
+          </div>
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id818579485?ct=en-news-aside&amp;mt=8">Download on the App Store<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <div class="hero__qr"><img src="../comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -371,16 +417,17 @@
   .n-strip img[src*="ritaglio-importa"] { object-position: center; }
   @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
   /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
-  p > a.link:not(:only-child) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  p:not(.section-link) > a.link:not(.back, .more, .alone) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
-  p > a.link:not(:only-child)::after { content: none; }
+  p:not(.section-link) > a.link:not(.back, .more, .alone)::after { content: none; }
   /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
   @media (prefers-reduced-motion: reduce) {
-    .close__langs .mo-mq__track { display: grid; grid-template-columns: repeat(5, max-content); column-gap: var(--s-7); row-gap: var(--s-2); }
+    .close__langs .mo-mq__track { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: var(--s-2); font-size: var(--t-lead, 20px); }
     .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
   }
-  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { grid-template-columns: 1fr 1fr; } }
-  .restore-card .panel { height: 420px; }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { display: grid; grid-template-columns: 1fr 1fr; } }
+  .n-crops { display: grid; gap: var(--s-4); align-content: start; } .n-crops .n-crop img { width: 100%; height: auto; }
+  #restore .n-crops .n-crop:first-child img { max-height: 440px; object-fit: cover; object-position: top; }
   img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
 </style>
 <style>
