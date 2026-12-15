@@ -1,0 +1,80 @@
+/* Barra di navigazione, chiusura, piè di pagina, dispositivi: comune a tutte le pagine. Ricavato da design/impianti/genera. */
+  .nav__logo img { width: 28px; height: 28px; border-radius: 7px; }
+  :is(a, button, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .section-lead, .section-link { margin-top: var(--s-5); } .section-lead + p { margin-top: var(--s-4); }
+  .menu-ui { padding: 16px 16px 0; display: grid; gap: 8px; } .menu-ui .wt-search { background: transparent; padding: 0; }
+  /* hero: the collage on a dark stage, the iPhone searching, the share sheet laid over its corner */
+  .hero__proof { margin-top: var(--s-5); color: var(--ink); font-size: var(--t-small); }
+  .hero__qr { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-6); }
+  .hero__qr img { width: 80px; height: 80px; border-radius: 10px; background: #fff; padding: 4px; } .hero__qr p { max-width: 16ch; }
+  .hero__art { background: radial-gradient(70% 60% at 30% 20%, color-mix(in oklab, var(--accent) 30%, var(--bg)), transparent 70%), radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--accent) 12%, var(--surface)), transparent 70%), var(--surface); }
+  .hero__art > .ly-piece--main.phone-piece { width: auto; left: 8%; bottom: var(--s-7); background: none; overflow: visible; border-radius: 0; }
+  .hero__art .phone-piece .device { height: 100%; width: auto; }
+  .hero__art > .ly-piece--note { right: var(--s-5); bottom: var(--s-7); width: 180px; z-index: 2; background: none; overflow: visible; }
+  .hero__art .ly-piece--note .device { width: 100%; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .hero__qr { display: none; } .hero__art > .ly-piece--note { display: none; } }
+  @media (max-width: 1023px) { .hero__qr { display: none !important; } .hero__art > .ly-piece--note { display: none; } .hero__art > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); } .footer__legal { justify-content: flex-start; } }
+  @media (max-width: 639px) { .hero .btn--secondary { display: none; }
+    .hero__art { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+    .hero__art > .ly-piece--main.phone-piece { top: var(--s-5); bottom: auto; width: 66%; }
+    .hero__art .phone-piece .device { width: 100%; height: auto; } }
+  /* home hero: three iPhones fanned out, the open chat in front (Luca chose C, #21) */
+  #hero-h { font-size: calc(var(--ly-h1-col) * .94); text-wrap: balance; }
+  .hero__art--fan > .ly-piece { background: none; overflow: visible; border-radius: 0; height: auto; }
+  .hero__art--fan .device { width: 100%; height: auto; }
+  .hero__art--fan > .fan__main { left: 50%; top: 5%; width: 40%; margin-left: -20%; z-index: 2; }
+  .hero__art--fan > .fan__side { top: 16%; width: 32%; }
+  .hero__art--fan > .fan__side--l { left: 4%; } .hero__art--fan > .fan__side--r { right: 4%; left: auto; }
+  @media (max-width: 1023px) { .hero__art--fan > .fan__side--l, .hero__art--fan > .fan__main { display: none; } .hero__art--fan > .ly-piece.fan__side--r { display: block; left: 50%; right: auto; top: var(--s-5); width: 66%; transform: translateX(-50%); } }
+  /* how: one stage holding the three screens of the flow, the three steps under it */
+  .flow { margin-top: var(--s-7); height: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+  .flow::before { display: none; }
+  .flow { padding: 0; column-gap: 0; }
+  .flow__cell { grid-row: 1; width: 100%; height: 100%; display: flex; justify-content: center; padding-top: 40px; overflow: hidden; }
+  .flow .device { --dev-w: 250px; }
+  .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } .flow > :nth-child(3) { grid-column: 3; }
+  @media (max-width: 1023px) { .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } }
+  @media (max-width: 639px) { .flow > :nth-child(1) { grid-column: 1; } }
+  .flow-steps { list-style: none; margin: var(--s-6) 0 0; padding: 0; counter-reset: f; }
+  .flow-steps li { counter-increment: f; display: grid; gap: var(--s-2); }
+  .flow-steps li::before { content: "0" counter(f); font: 500 var(--t-small)/1 var(--font-mono); color: var(--accent); }
+  .flow-steps h3 { font-size: var(--t-lead); font-weight: 600; }
+  @media (max-width: 1023px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 420px; } .flow > :nth-child(3) { display: none; } }
+  @media (max-width: 639px) { .flow { grid-template-columns: 1fr; height: 300px; } .flow__cell { padding-top: 28px; } .flow > :nth-child(2) { display: none; } .flow-steps { row-gap: var(--s-5); } }
+  /* phone frames */
+  .frame.stage-device { display: flex; justify-content: center; padding-top: 56px; -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
+  .frame.stage-device { height: 600px; overflow: hidden; } .frame.stage-device .device { --dev-w: min(320px, 72%); }
+  @media (max-width: 1023px) { .frame.stage-device { height: 560px; padding-top: 48px; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .frame.stage-device { height: 380px; padding-top: 32px; } .frame.stage-device .device { --dev-w: 220px; } }
+  /* keep and price: the files and the free version on open cards */
+  .card.card--open.files-card > .panel, .card.card--open.price-card > .panel { margin-top: 0; }
+  .files-card > .panel, .price-card > .panel { height: var(--p-h); overflow: hidden; }
+  .files-card > .panel { --p-h: 560px; padding: 48px 0 0; } .files-card .device { --dev-w: 280px; }
+  /* the free version: the list at the free limit, three chats ready and the rest waiting, cut by the stage's lower edge like the files card */
+  .price-card .panel { --p-h: 600px; padding: 48px 0 0; } .price-dev .device { --dev-w: 400px; }
+  @media (max-width: 1023px) { .files-card, .price-card { margin-top: var(--s-7); } .price-card .panel { --p-h: 520px; } .price-dev .device { --dev-w: 340px; } }
+  @media (max-width: 639px) { .files-card > .panel { --p-h: 320px; padding-top: 32px; } .files-card .device { --dev-w: 200px; } .price-card .panel { --p-h: 340px; padding-top: 32px; } .price-dev .device { --dev-w: 230px; } }
+  /* the menu cards: the top of a capture */
+  .menu-card .panel.stage-device, .menu-card .panel:has(> .stage-device) { overflow: hidden; }
+  .menu-card .panel:has(> .menu-dev) { position: relative; }
+  .menu-dev { --stage-top: 14px; position: absolute; inset: 0; } .menu-dev .device { --dev-w: 150px; }
+  @media (max-width: 1279px) { #keep, #search { --g-screen: 100svh; align-content: start; } }
+  /* questions */
+  .store-card { display: flex; gap: var(--s-5); align-items: center; margin-top: var(--s-7); padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+  .store-card img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
+  .store-card b { display: block; font-weight: 600; font-size: var(--t-card); }
+  .store-card span { display: block; font-size: var(--t-small); color: var(--muted); }
+  #faq .faq__item p { font-size: var(--t-lead); line-height: 1.5; }
+  /* the close: on the lit slab, the app's green button, the ten languages running under it */
+  .footer--statement.closing { padding-top: var(--s-8); }
+  @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: none; } @media (max-width: 639px) { .close__row > .btn { flex: 1 1 auto; min-width: 0; } } @media (min-width: 1024px) { .close__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); } .close__row > .btn { grid-column: 1 / span 4; justify-self: start; } .close__row > .close__qr { grid-column: 5 / span 4; } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  @media (max-width: 1023px) { .close__qr { display: none !important; } }
+  .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
+  footer.closing > .wrap > *, .closing__cta { min-width: 0; }
+  .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
+  .footer__cookie { all: unset; cursor: pointer; color: inherit; font: inherit; }
+  .footer__cookie:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__cookie:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }

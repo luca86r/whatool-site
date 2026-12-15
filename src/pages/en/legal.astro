@@ -1,0 +1,53 @@
+---
+// legal notes in direction C (#21). plan: hero 1 · notes 1 · footer 1
+// Portata da design/impianti/c/legale.html (#4).
+import Base from '../../layouts/Base.astro';
+import Device from '../../components/Device.astro';
+import Btn from '../../components/Btn.astro';
+import { PAGES } from '../../lib/site';
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #notes { --hm: 2; }
+    #notes .wrap :is(div, article):has(.store-card--big) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #notes .wrap .grid:has(.store-card--big) { gap: var(--card-gap); }
+    #notes .store-card--big { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
+    #notes .store-card--big .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title="Legal notes | Whatool" desc="Trademarks, license and credits for the Whatool website." ogTitle="Legal notes" ct="legal" css={['pagine']} alternate pageCss={PAGE_CSS} close={{ title: "Your old chats, searchable on iPhone", line: "Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014." }}>
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Legal notes for the Whatool chat app</h1>
+        <p class="hero__lead">Trademarks, license and credits for the Whatool website.</p>
+        <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
+        <div class="btn-row"><Btn ct="en-legal-hero" /></div>
+      </div>
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="The chat list of Whatool on iPhone, in dark mode">
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="lista" eager /></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="notes" aria-labelledby="notes-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="notes-h">Trademarks, license and credits</h2>
+          <div class="faq-list page-cards legal-list">
+            <div><h3>WhatsApp, LINE and Apple trademarks</h3><p>WhatsApp and LINE are trademarks of their respective owners. Whatool is an independent app: it is not affiliated with, endorsed or sponsored by WhatsApp or LINE.</p>
+          <p>Apple, the Apple logo, App Store, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+          <p>Own a trademark named on this website and see a problem? Write to <a class="link" href="mailto:whatool@lucarubin.com">whatool@lucarubin.com</a> and we’ll look at it.</p></div>
+            <div><h3>Whatool website license</h3><p>The code of this website is released under the MIT License. The texts, pictures and the Whatool brand are not: all rights reserved. <a class="link" href="https://github.com/luca86r/whatool-site">The source is on GitHub.</a></p></div>
+            <div><h3>Who makes Whatool</h3><p>Whatool and this website are made by Luca Rubin, an independent developer. Contact: <a class="link" href="mailto:whatool@lucarubin.com">whatool@lucarubin.com</a>.</p></div>
+          </div>
+        </div>
+        <div class="span-6 start-7 store-col"><div class="store-card store-card--big" role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store"><img src="/comune/icona-whatool.png" alt="" width="128" height="128"><div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div></div>
+          <div class="faq-list page-cards legal-list">
+            <div><h3>Fonts on the Whatool website</h3><p>Type: Manrope and JetBrains Mono, under the SIL Open Font License.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

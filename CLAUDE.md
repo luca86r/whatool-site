@@ -9,6 +9,10 @@ Sito web di Whatool (app iOS, repo `luca86r/whatool-swift`).
 
 Il lavoro si traccia nelle issue di questo repository. Le decisioni aperte hanno l'etichetta `attende-luca`, con le domande nella sezione «Domande per Luca». Quando una decisione cambia l'approccio, si aggiorna anche `docs/percorso.md`.
 
+## Il sito
+
+Il sito è in Astro (#4): vedi il README per i comandi e dove stanno le cose. Ogni modifica a una pagina si verifica con `npm run build && npm run controlla`, e con le foto della pagina a più larghezze, non solo con il gate.
+
 ## Convenzioni
 
 - **Messaggi di commit in italiano.**

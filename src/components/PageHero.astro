@@ -1,0 +1,20 @@
+---
+// L'hero delle pagine diverse dalla home (#21): titolo e invito a sinistra, una cattura intera a destra,
+// e una seconda cattura più piccola davanti (note) dove serve.
+import Device from './Device.astro';
+interface Props { h1: string; lead: string; main?: string; note?: string; label: string; qr?: boolean; proof?: boolean }
+const { h1, lead, main, note, label, qr = true, proof = true } = Astro.props;
+---
+<section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <slot name="crumbs" /><h1 id="hero-h">{h1}</h1>
+        <p class="hero__lead" set:html={lead} /><slot name="extra" />{proof && <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>}
+        <div class="btn-row"><slot name="buttons" /></div>{qr && <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>}
+      </div>
+      <div class:list={['hero__art span-6 start-7', { 'art-solo': !note }]} role="img" aria-label={label}>
+        {Astro.slots.has('art') ? <slot name="art" /> : <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name={main!} eager /></div>}
+        {note && <div class="ly-piece ly-piece--note" aria-hidden="true"><Device name={note} /></div>}
+      </div>
+    </div></div>
+  </section>

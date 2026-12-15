@@ -1,0 +1,38 @@
+# La pubblicazione del sito su GitHub Pages (#4).
+# Per ora si lancia a mano (Actions → Pubblica → Run workflow): i link del sito partono dalla radice (/en/…), quindi
+# servono il dominio whatool.lucarubin.com (#18) e Pages attivato con la sorgente «GitHub Actions» nelle impostazioni.
+# Quando il dominio è pronto, si aggiunge `push: branches: [master]` e il sito si pubblica a ogni unione.
+name: Pubblica
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/controlla.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  pubblica:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

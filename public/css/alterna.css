@@ -1,0 +1,4 @@
+/* I fondi che si alternano fra le sezioni delle pagine diverse dalla home. Ricavato da design/impianti/genera. */
+  main > section.section:nth-of-type(odd):not(.n-g-green) { background: #1c2119; }
+  main > section.section:nth-of-type(odd) { --surface: #262c23; }
+  main > section.section:nth-of-type(odd) .panel { background: #080907; }

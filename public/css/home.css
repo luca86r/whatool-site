@@ -1,0 +1,83 @@
+/* La home approvata da Luca il 12-12-2026. Ricavato da design/impianti/genera. */
+  /* dark grounds only, alternating so each section reads as its own: base, surface, and a green band for search */
+  html[data-ground] { --ground-bg: #121510; --ground-surface: #1c2119; --ground-ink: #f2f4ef; --ground-muted: #adb5a8; --ground-accent: #46c832; }
+  body { background: #121510; }
+  :root { --p-muted: #b0b8ab; }
+  .n-g-surface { background: #1c2119; }
+  .n-g-green { background: radial-gradient(70% 90% at 85% 20%, rgb(70 200 50 / .22), transparent 70%), linear-gradient(160deg, #1a4314, #0f2c0d); --p-muted: #c4ccc2; }
+  #faq { background: #1c2119; }
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); padding-top: 40px;
+    background: radial-gradient(60% 80% at 85% 20%, rgb(70 200 50 / .16), transparent 70%), #121510; }
+  .device { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 0 0 1px rgb(255 255 255 / .10), 0 40px 80px -20px rgb(0 0 0 / .6); }
+  /* the second colour: the word searched is highlighted as the app highlights a match */
+  mark.n-hit { background: #ff9f0a; color: #1a1000; padding: 0 .18em; border-radius: 4px; }
+  /* a detail of a real capture, cut and enlarged so the app's own text reads; never drawn over */
+  .n-crop { margin: 0; border-radius: 22px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 30px 60px -24px rgb(0 0 0 / .7); }
+  .n-crop img { display: block; width: 100%; height: auto; }
+
+  .n-flush > .wrap { height: 100%; display: flex; flex-direction: column; }
+  .n-split { flex: 1; min-height: 0; align-items: stretch; }
+  .n-art { position: relative; min-height: 0; display: flex; justify-content: center; align-items: flex-start; }
+  .n-art--pair { justify-content: flex-end; }
+  .n-art--pair .n-at--back { margin-left: var(--s-6); }
+  /* a whole device as tall as the screen leaves it (100svh less the nav, the words above and the bottom padding) */
+  .n-at { position: relative; flex: none; margin-top: var(--y); margin-left: var(--ml, 0); margin-right: var(--mr, 0);
+    width: min(var(--max, 420px), calc((100svh - var(--top, 240px) - var(--y)) * var(--k, 1) / var(--r, 2.116))); }
+  .n-at .device { width: 100%; }
+  .n-at--front { z-index: 1; }
+  .n-more { margin-top: var(--s-4); color: var(--muted); }
+  /* search: the filters beside the results across all chats, the filters set lower */
+  /* search: the results across all chats, large enough that the app's own text reads */
+  .n-art--crops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .n-art--crops .n-crop { grid-column: 3 / span 4; }
+  /* merge: the two chats ticked, beside the recording, tops aligned, on the column lines */
+  .n-art--merge { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .n-m--pick { grid-column: 1 / span 3; } .n-m--video { grid-column: 4 / span 3; }
+  .n-m--video .device { width: min(100%, calc((100svh - 240px) / 2.116)); margin-left: auto; }
+  /* privacy: the phone on the right edge, like the other pictures */
+  #privacy .n-art { justify-content: flex-end; }
+  .n-card-cta { margin-top: var(--s-5); }
+  /* on a phone the hero shows one iPhone: the search across all chats, now the main piece of the fan */
+  @media (max-width: 1023px) { .hero__art--fan > .ly-piece.fan__side--r { display: none; }
+    .hero__art--fan > .ly-piece.fan__main { display: block; left: 50%; right: auto; top: var(--s-5); width: 66%; margin-left: 0; transform: translateX(-50%); } }
+  .n-close-icon { display: none; }
+  @media (min-width: 1024px) {
+    .closing__cta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); }
+    .closing__cta > :not(.n-close-icon) { grid-column: 1; }
+    .closing__cta > :is(.close__langs, .close__row) { grid-column: 1 / -1; }
+    .n-close-icon { display: block; grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: start; width: 240px; height: auto; border-radius: 22.37%;
+      box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 90px -20px rgb(70 200 50 / .35); }
+  }
+  /* the languages, when motion is reduced and the row does not run: a tidy grid, Arabic right to left in its cell */
+  @media (prefers-reduced-motion: reduce) {
+    .close__langs .mo-mq__track { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: var(--s-2); font-size: var(--t-lead, 20px); }
+    .close__langs .mo-mq__track [lang="ar"] { direction: rtl; }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 639px) { .close__langs .mo-mq__track { display: grid; grid-template-columns: 1fr 1fr; } }
+  /* keep: the files, large */
+  .n-art--file { justify-content: flex-end; }
+  .n-art--file { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .n-art--file .n-crop { grid-column: 2 / span 5; }
+  @media (min-width: 1280px) { #faq { padding-bottom: 72px; } #faq .faq__item { padding-block: var(--s-6); } }
+  /* how: three steps in one screen, each over the part of the screen it happens on */
+  .n-steps { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); counter-reset: f; }
+  .n-step { counter-increment: f; display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+  .n-step .n-crop { width: min(100%, calc((100svh - 470px) * 1100 / 1200)); margin-bottom: var(--s-5); }
+  .n-step h3 { font-size: var(--t-lead); font-weight: 600; }
+  .n-step h3::before { content: "0" counter(f); display: block; margin-bottom: var(--s-2); font: 500 var(--t-small)/1 var(--font-mono); color: var(--accent); }
+  .n-step p { color: var(--muted); max-width: 36ch; }
+  @media (max-width: 1023px) {
+    .n-flush > .wrap { height: auto; }
+    .n-art { flex: none; margin-top: var(--s-7); justify-content: center; }
+    .n-at, .n-at--front, .n-at--back { width: min(260px, 66vw); margin: 0; }
+    .n-art--crops { display: flex; justify-content: center; } .n-art--crops .n-crop { width: min(380px, 100%); }
+    .n-art--merge { display: flex; justify-content: center; } .n-m--pick { display: none; } .n-m--video .device { width: min(260px, 66vw); margin: 0; }
+    .n-art--file { display: flex; justify-content: center; } .n-art--file .n-crop { width: min(420px, 100%); }
+    .n-steps { grid-template-columns: 1fr; row-gap: var(--s-7); max-width: 420px; }
+    .n-step .n-crop { width: 100%; }
+    /* on a phone each step shows the top of its detail: the share sheet with Whatool, Family under Incoming, the first match */
+    .n-step .n-crop img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+    .n-step:nth-child(1) .n-crop img { object-position: 50% 92%; }
+    .n-step:nth-child(3) .n-crop img { object-position: 50% 80%; }
+  }

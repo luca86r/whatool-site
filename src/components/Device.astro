@@ -1,0 +1,10 @@
+---
+// Una cattura intera dell'app nella sua cornice (iPhone o iPad).
+import { DEVICES, capture, type Device } from '../lib/site';
+interface Props { name: string; alt?: string; d?: Device; cls?: string; eager?: boolean }
+const { name, alt = '', d = 'iPhone18ProMax', cls, eager = false } = Astro.props;
+const { kind, w, h } = DEVICES[d];
+---
+<figure class:list={['device', `device--${kind}`, cls]}>{eager
+  ? <img src={capture(name, d)} width={w} height={h} alt={alt} fetchpriority="high" decoding="async">
+  : <img src={capture(name, d)} width={w} height={h} alt={alt} loading="lazy" decoding="async">}</figure>
