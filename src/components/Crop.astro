@@ -1,0 +1,6 @@
+---
+// Un dettaglio ritagliato e ingrandito da una cattura (docs/percorso.md, «Catture ritagliate e ingrandite»): catture.py, RITAGLI.
+interface Props { name: string; alt?: string; cls?: string; w?: number; h?: number }
+const { name, alt = '', cls, w, h } = Astro.props;
+---
+<figure class:list={['n-crop', cls]}><img src={`/catture/ritaglio-${name}.jpg`} width={w} height={h} alt={alt} loading="lazy" decoding="async"></figure>

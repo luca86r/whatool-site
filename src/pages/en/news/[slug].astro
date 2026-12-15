@@ -1,0 +1,46 @@
+---
+// La pagina di una versione (#21), letta come un articolo (docs/percorso.md, 15-12-2026): una colonna di lettura con le note
+// sotto il titolo, la scheda dell'app ferma a lato. Nessuna cattura: le catture del sito vengono dalla 3.0 (#5).
+import Base from '../../../layouts/Base.astro';
+import Btn from '../../../components/Btn.astro';
+import StoreCard from '../../../components/StoreCard.astro';
+import { versioni } from '../../../lib/versioni';
+import { PAGES, store, versionPath } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await versioni()).map((entry) => ({ params: { slug: versionPath(entry.data.version).split('/')[3] }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { version: v, month, date, line, intro } = entry.data;
+const title = entry.data.title ?? `Whatool ${v}: ${line.replace(/\.$/, '')}`;
+const desc = entry.data.description ?? `What’s new in Whatool ${v} for iPhone and iPad. ${line}`;
+// le note: la lista del file Markdown, con la classe del modello approvato
+const notes = (entry.rendered?.html ?? '').replace('<ul>', '<ul class="notes">');
+---
+<Base title={title} desc={desc} ogType="article" ct="news" css={['pagine', 'articolo', 'versione']} alternate
+      close={{ title: 'New to Whatool?', line: 'It opens the chats you export from WhatsApp and searches them on iPhone and iPad. Free, and your chats stay on your device.' }}>
+  <section class="hero n-article n-version" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="grid n-article__grid">
+        <article class="n-read span-7">
+          <nav class="crumbs t-small" aria-label="Breadcrumb"><a href={PAGES.news}>News</a> › <span>Whatool {v}</span></nav>
+          <h1 id="hero-h">What’s new in Whatool {v} for iPhone and iPad</h1>
+          <p class="t-small version-date"><time datetime={date}>{month}</time></p>
+          <p class="hero__lead">{intro}</p>
+          <div class="btn-row n-version__btns"><Btn ct="en-news-hero" /></div>
+          <h2 id="notes-h">In this version</h2>
+          <Fragment set:html={notes} />
+          <p class="n-version__update"><b>Already have Whatool?</b> <a class="link" href={store('en-news-update')}>Update it from the App Store</a>.</p>
+          <p><a class="link back" href={PAGES.news}>All versions</a></p>
+        </article>
+        <aside class="n-aside span-4 start-9" aria-label="Get Whatool">
+          <div class="n-aside__card">
+            <StoreCard />
+            <Btn ct="en-news-aside" />
+            <div class="hero__qr"><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

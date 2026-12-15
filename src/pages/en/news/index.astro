@@ -1,0 +1,48 @@
+---
+// the news index of direction C (#21): the hero with the app, then the versions since 2.0 as rows, newest first;
+// the card of the app in the close. moment: marquee-row in the close. plan: hero 1 · versions 1 · footer 1
+// Portata da design/impianti/c/novita.html (#4).
+import Base from '../../../layouts/Base.astro';
+import Device from '../../../components/Device.astro';
+import Btn from '../../../components/Btn.astro';
+import StoreCard from '../../../components/StoreCard.astro';
+import { ARROW, PAGES, versionPath } from '../../../lib/site';
+import { versioni } from '../../../lib/versioni';
+const list = await versioni();
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #versions { --hm: 2; }
+    #versions .wrap :is(div, article):has(.store-card--big) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #versions .wrap .grid:has(.store-card--big) { gap: var(--card-gap); }
+    #versions .store-card--big { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
+    #versions .store-card--big .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title="What’s new in Whatool | Release notes" desc="Every version of Whatool since its return in 2026, newest first: search rebuilt, Dark Mode, seven new languages, faster imports." ogTitle="What’s new in Whatool" ct="news" css={['pagine']} alternate pageCss={PAGE_CSS} close={{ title: "New to Whatool?", line: "It opens the chats you export from WhatsApp and searches them by word, sender or date. Free for iPhone and iPad." }}>
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">What’s new in Whatool, the chat search app</h1>
+        <p class="hero__lead">On the App Store since 2014 and rebuilt in 2026. Every version since then, newest first.</p>
+        <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
+        <div class="btn-row"><Btn ct="en-news-hero" /><a class="btn btn--secondary" href={versionPath(list[0].data.version)}>What’s new in {list[0].data.version}</a></div>
+        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
+      </div>
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool on iPhone: two chats read as one timeline with MERGE">
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="merge" eager /></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="versions" aria-labelledby="versions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="versions-h">Versions since 2.0</h2>
+          <ol class="versions" reversed>{list.map(({ data: d }) => <li><a href={versionPath(d.version)}><b>{d.version}</b><time datetime={d.date}>{d.month}</time><span>{d.line}</span><Fragment set:html={ARROW} /></a></li>)}</ol>
+        </div>
+        <div class="span-6 start-7 store-col"><StoreCard big /></div>
+      </div>
+    </div>
+  </section>
+</Base>

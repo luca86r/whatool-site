@@ -1,0 +1,78 @@
+---
+// support in direction C (#21): «we» is allowed here (fatti.md, «Voce»). No response time is promised.
+// The email beside «Report a problem» is the one the app writes. plan: hero 1 · try 1 · report 1 · restore 1 · footer 1
+// Portata da design/impianti/c/supporto.html (#4).
+import Base from '../../layouts/Base.astro';
+import Device from '../../components/Device.astro';
+import Crop from '../../components/Crop.astro';
+import { PAGES } from '../../lib/site';
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #try { --hm: 2; }
+    #try .wrap :is(div, article):has(.panel) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #try .wrap .grid:has(.panel) { gap: var(--card-gap); }
+    #try .panel { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
+    #try .panel .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title="Whatool support | Help with exported WhatsApp chats" desc="Get help with Whatool on iPhone and iPad: guides to try first, how to report a problem, and how to restore your purchases." ogTitle="Whatool support" ct="support" here="support" css={['pagine']} alternate pageCss={PAGE_CSS} close={{ title: "Your old chats, searchable on iPhone", line: "Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014." }}>
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Whatool support for exported WhatsApp chats</h1>
+        <p class="hero__lead">Most questions already have an answer in the guide or the FAQ. If yours doesn’t, write to us.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#report">Report a problem</a><a class="btn btn--secondary" href="#restore">Restore purchases</a></div>
+      </div>
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool’s own Help page in dark mode on iPhone">
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="guida-export" eager /></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="try" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="try-h">Start with the guide and FAQ</h2></div>
+      <div class="grid page-cards">
+        <article class="card card--open page-card span-4">
+          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="condividi" /></div></div>
+          <h3><a href={PAGES.article}>How to export a WhatsApp chat on iPhone</a></h3>
+          <p>Tap the chat’s name, then “Export chat”.</p>
+        </article>
+        <article class="card card--open page-card span-4">
+          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="importa" /></div></div>
+          <h3><a href={`${PAGES.guide}#a-troubleshooting`}>When an exported chat won’t open</a></h3>
+          <p>From the missing “Export chat” to a file Whatool can’t read.</p>
+        </article>
+        <article class="card card--open page-card span-4">
+          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="lista" /></div></div>
+          <h3><a href={PAGES.faq}>Whatool FAQ</a></h3>
+          <p>Privacy, importing, the free version and purchases.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="report" aria-labelledby="report-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="report-h">Report a problem</h2>
+          <p class="t-lead section-lead">The quickest way is from the app: tap Settings, then “Bug report”. The email it opens already includes your iOS and app version.</p>
+          <p class="section-lead">You can also write to <a class="link mail" href="mailto:whatool@lucarubin.com">whatool@lucarubin.com</a>. Tell us:</p>
+          <ul class="notes"><li>the app version, in Settings → “Version”</li><li>your iPhone or iPad model and its iOS version</li><li>what you did, and what happened instead</li></ul>
+        </div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label="Whatool’s Settings on iPhone, the end of the list: Recommend Whatool, then Official web site, Bug report and Version"><Crop name="bug" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="restore" aria-labelledby="restore-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="restore-h">Restore your purchases</h2>
+          <p class="t-lead section-lead">On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you’re signed in with.</p>
+        </div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label="Whatool’s Settings on iPhone with Additional features at the top, and in Additional features the Restore purchases button"><Crop name="impostazioni" /><Crop name="ripristina" /></div>
+      </div>
+    </div>
+  </section>
+</Base>

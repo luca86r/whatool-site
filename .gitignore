@@ -7,3 +7,8 @@ design/impianti/*/.taste-skill/*
 
 __pycache__/
 design/impianti/.taste-skill/chrome-*/
+
+# Astro (#4)
+node_modules/
+dist/
+.astro/

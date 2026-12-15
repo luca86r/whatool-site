@@ -1,0 +1,7 @@
+---
+// Un breve video dell'app (whatool-swift#537), che parte quando entra nello schermo (comune/video.js).
+import { DEVICES, capture, type Device } from '../lib/site';
+interface Props { name: string; label: string; d?: Device; cls?: string }
+const { name, label, d = 'iPhone18ProMax', cls } = Astro.props;
+---
+<figure class:list={['device', `device--${DEVICES[d].kind}`, cls]}><video data-app-video src={capture(name, d, 'mp4')} poster={capture(name, d)} width="720" height="1564" muted loop playsinline preload="none" aria-label={label}></video></figure>

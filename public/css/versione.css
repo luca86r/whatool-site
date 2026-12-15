@@ -1,0 +1,14 @@
+/* La pagina di una versione letta come un articolo (docs/percorso.md, 15-12-2026). Ricavato da design/impianti/genera. */
+  /* the version page read as an article: the hero is the reading column, from the title down to the last note */
+  main > section.hero.n-version { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible; --h: auto; padding-block: var(--s-9) var(--s-10); }
+  main > section.hero.n-version > .wrap { height: auto; display: block; }
+  .n-version .n-read h1 { margin-top: var(--s-3); }
+  .n-version .version-date { margin-top: var(--s-4); }
+  .n-version .hero__lead { margin-top: var(--s-5); }
+  .n-version__btns { margin-top: var(--s-6); }
+  .n-version .n-read > h2 { margin-top: var(--s-9); }
+  .n-version .notes { padding-left: 0; max-width: none; }
+  .n-version__update { margin-top: var(--s-7); color: var(--muted); }
+  .n-version__update b { color: var(--ink); font-weight: 500; }
+  .n-version .back { margin-top: var(--s-5); }
+  @media (min-width: 1024px) { .n-version__btns { display: none; } }

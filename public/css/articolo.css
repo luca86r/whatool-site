@@ -1,0 +1,31 @@
+/* Il modello di articolo: una colonna di lettura, la scheda dell’app ferma a lato (docs/percorso.md, eccezione degli articoli). Ricavato da design/impianti/genera. */
+  /* the article model: one reading column, the app's card held at the side while you read */
+  html[data-ground] { --ground-bg: #141712; --ground-surface: #1d211b; --ground-ink: #f2f4ef; --ground-muted: #a3ab9e; --ground-accent: #46c832; }
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  .n-article { --h: auto; height: auto; min-height: 0; }
+  .n-article__grid { align-items: start; }
+  .n-read { max-width: 680px; }
+  .n-read > h2 { margin-top: var(--s-10); } .n-read > h2:first-child { margin-top: 0; }
+  .n-read > p { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.6; color: var(--muted); }
+  .n-read > p code { color: var(--ink); }
+  .n-read .steps { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.6; }
+  .n-fig { margin: var(--s-7) 0 0; height: 520px; overflow: hidden; display: flex; justify-content: center; border-radius: var(--radius-lg, 24px); background: var(--p-surface); padding-top: var(--s-7); }
+  .n-fig .device { --dev-w: 300px; }
+  .n-open { margin-top: var(--s-9); display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s-7); align-items: start; padding: var(--s-7); border-radius: var(--radius-lg, 24px); background: var(--p-surface); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); }
+  .n-open h3 { font-size: var(--t-card); }
+  .n-open p { margin-top: var(--s-4); color: var(--muted); }
+  .n-open .card-proof { color: var(--ink); }
+  .n-open .btn-row { margin-top: var(--s-5); }
+  .n-open__dev .device { --dev-w: 240px; }
+  .n-txt { margin-top: var(--s-6); }
+  .n-who { margin-top: var(--s-6); }
+  .n-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); align-self: start; }
+  .n-aside__card { display: grid; align-content: start; gap: var(--s-5); padding: var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); }
+  .n-aside__card .btn { width: 100%; justify-content: center; }
+  .n-aside .hero__qr { margin-top: 0; display: flex; gap: var(--s-4); align-items: center; }
+  @media (max-width: 1023px) {
+    .n-aside { display: none; }
+    .n-read { max-width: none; }
+    .n-open { grid-template-columns: 1fr; } .n-open__dev { display: flex; justify-content: center; }
+  }
+  @media (max-width: 639px) { .n-fig { height: 400px; } .n-fig .device { --dev-w: 240px; } .n-open { padding: var(--s-5); } }

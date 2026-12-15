@@ -1,0 +1,101 @@
+---
+// Il layout di ogni pagina (#4): la testa, la barra di navigazione, la chiusura con il piè di pagina, la barra fissa su iPhone.
+// I fogli seguono l'ordine delle pagine approvate in design/impianti/c: il kit della skill taste, i colori, i componenti
+// dell'app, poi i fogli del sito; la regia (docs/percorso.md) chiude il body.
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { store, type PageKey } from '../lib/site';
+
+interface Props {
+  /** <title> e descrizione per i motori di ricerca. */
+  title: string;
+  desc: string;
+  ogTitle?: string;
+  ogDesc?: string;
+  ogType?: 'website' | 'article';
+  /** Il nome della posizione nei token di campagna: «home» → en-home-header, en-home-sticky… */
+  ct: string;
+  /** La voce della barra di navigazione da segnare come pagina corrente. */
+  here?: PageKey;
+  /** I fogli del sito fra la base e la regia, in ordine: «pagine», «articolo», «home»… */
+  css?: string[];
+  /** I fogli del sito che chiudono il body, prima della regia (come nelle pagine approvate di home e guida). */
+  cssEnd?: string[];
+  /** Le sezioni alternano i fondi (le pagine diverse dalla home). */
+  alternate?: boolean;
+  /** CSS proprio della pagina (per esempio l'altezza delle sezioni su iPhone). */
+  pageCss?: string;
+  /** La chiusura in fondo alla pagina. */
+  close: { title: string; line: string };
+  /** Pagina da non indicizzare (la 404). */
+  noindex?: boolean;
+}
+const { title, desc, ogTitle = title, ogDesc = desc, ogType = 'website', ct, here, css = [], cssEnd = [], alternate = false, pageCss, close, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const share = new URL('/share.jpg', Astro.site).href;
+---
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={desc}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:type" content={ogType}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDesc}>
+<meta property="og:image" content={share}>
+<meta property="og:url" content={canonical}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=818579485">
+<link rel="icon" href="/comune/icona-whatool.png" type="image/png">
+<meta name="theme-color" content="#0b0d0a">
+{!noindex && <link rel="canonical" href={canonical}>}
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<slot name="head" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<link rel="stylesheet" href="/css/colori.css">
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/comune/whatool-ui.css">
+<link rel="stylesheet" href="/comune/dispositivo.css">
+<link rel="stylesheet" href="/css/base.css">
+{css.map((name) => <link rel="stylesheet" href={`/css/${name}.css`}>)}
+{pageCss && <style is:inline set:html={pageCss}></style>}
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/marquee-row/moment.js">
+</head>
+<body>
+<Nav ct={ct} here={here} />
+<main id="top">
+<slot />
+</main>
+<Footer ct={ct} title={close.title} line={close.line}><slot name="close" /></Footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href={store(`en-${ct}-sticky`)}>Get Whatool free</a>
+</nav>
+<script is:inline type="module" src="/assets/system.js"></script>
+<script is:inline type="module" src="/assets/motion/motion.js"></script>
+<script is:inline type="module" src="/assets/layout/layout.js"></script>
+<script is:inline type="module" src="/comune/barra.js"></script>
+<script is:inline type="module" src="/comune/video.js"></script>
+<!-- la regia e i fondi alternati in fondo, come nelle pagine approvate: vengono dopo i fogli che i momenti del kit
+     aggiungono alla testa quando partono (marquee-row/moment.css), e li correggono -->
+{cssEnd.map((name) => <link rel="stylesheet" href={`/css/${name}.css`}>)}
+<link rel="stylesheet" href="/css/regia.css">
+{alternate && <link rel="stylesheet" href="/css/alterna.css">}
+</body>
+</html>

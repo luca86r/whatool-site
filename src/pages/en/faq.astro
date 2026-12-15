@@ -1,0 +1,82 @@
+---
+// the FAQ of direction C (#21): the four groups of struttura.md §4, each a section beside the capture it talks about.
+// FAQPage structured data in the head. moment: marquee-row in the close. plan: hero 1 · app 1-2 · privacy 1 · import 1-2 · purchases 1 · footer 1
+// Portata da design/impianti/c/faq.html (#4).
+import Base from '../../layouts/Base.astro';
+import Device from '../../components/Device.astro';
+import Crop from '../../components/Crop.astro';
+import Btn from '../../components/Btn.astro';
+import { PAGES } from '../../lib/site';
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #app { --hm: 2; }
+    #app .wrap :is(div, article):has(.n-strip) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #app .wrap .grid:has(.n-strip) { gap: var(--card-gap); }
+    #app .n-strip { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 200px; }
+    #app .n-strip .device { --dev-w: min(80%, 290px); }
+    #import { --hm: 2; }
+    #import .wrap :is(div, article):has(.n-strip) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #import .wrap .grid:has(.n-strip) { gap: var(--card-gap); }
+    #import .n-strip { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 140px; }
+    #import .n-strip .device { --dev-w: min(80%, 290px); }
+    #purchases { --hm: 2; }
+    #purchases .wrap :is(div, article):has(.price-dev) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #purchases .wrap .grid:has(.price-dev) { gap: var(--card-gap); }
+    #purchases .price-dev { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 340px; }
+    #purchases .price-dev .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title="Whatool FAQ: exported WhatsApp chats on iPhone and iPad" desc="Short answers about Whatool on iPhone and iPad: where your chats are kept, how to import a WhatsApp export, how search works, and how to restore purchases." ct="faq" here="faq" css={['pagine']} alternate pageCss={PAGE_CSS} close={{ title: "Your old chats, searchable on iPhone", line: "Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014." }}>
+<script type="application/ld+json" slot="head" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Whatool do?", "acceptedAnswer": {"@type": "Answer", "text": "It opens the chats you export from WhatsApp or LINE and lets you read and search them on your iPhone or iPad."}}, {"@type": "Question", "name": "Can I search all my chats at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Search one chat or all of them, by word, sender or range of dates, and combine the filters. Jump straight to a day instead of scrolling."}}, {"@type": "Question", "name": "What does MERGE do?", "acceptedAnswer": {"@type": "Answer", "text": "It puts several chats on one timeline, in order. Every message keeps the sender and the time written in the export."}}, {"@type": "Question", "name": "Is Whatool made by WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "No. Whatool is an independent app by Luca Rubin. It opens WhatsApp and LINE exports, and is not affiliated with either."}}, {"@type": "Question", "name": "Which devices does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone and iPad with iOS 16 or later."}}, {"@type": "Question", "name": "Which languages does it speak?", "acceptedAnswer": {"@type": "Answer", "text": "English, Italian, Spanish, German, French, Portuguese, Turkish, Indonesian, Vietnamese and Arabic."}}, {"@type": "Question", "name": "Do my chats leave my phone?", "acceptedAnswer": {"@type": "Answer", "text": "No. Whatool imports, reads and stores them on your iPhone or iPad, and sends none of them to a server."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Whatool asks for no account and no sign-in, and opens your chats with no connection."}}, {"@type": "Question", "name": "Does the free version show ads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through Google AdMob. They never see your chats, which stay on your device. An in-app purchase removes them, and where your region asks for consent to ads, you can change it in Settings → “Privacy options”."}}, {"@type": "Question", "name": "How do I get a chat into Whatool?", "acceptedAnswer": {"@type": "Answer", "text": "Install Whatool first. In WhatsApp, tap the chat’s name, then “Export chat”, and “Without media” if asked. In the share sheet, tap “Import to Whatool”; if it isn’t listed, tap “Edit Actions…” and add it. Whatool imports the chat by itself."}}, {"@type": "Question", "name": "Can I open an export I saved earlier?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A file already in Files or iCloud Drive opens the same way as one you share straight from WhatsApp."}}, {"@type": "Question", "name": "Can I keep a chat after I delete it in WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The export is a separate copy: deleting the chat in WhatsApp leaves it as it is. Keep it in Files or iCloud Drive, and Whatool opens it on any iPhone or iPad."}}, {"@type": "Question", "name": "Why is “Export chat” missing?", "acceptedAnswer": {"@type": "Answer", "text": "Most likely the chat has Restricted chat turned on, or Advanced chat privacy, the setting it replaced. While it is on, nobody in the chat can export it. In a group, an admin can turn it off from their main phone; in a chat between two people, either of you can."}}, {"@type": "Question", "name": "Can I see photos and voice notes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Whatool reads the text of your messages, which is why “Without media” is the export to choose."}}, {"@type": "Question", "name": "Can Whatool open my WhatsApp backup on iCloud?", "acceptedAnswer": {"@type": "Answer", "text": "No. It opens chats you export from WhatsApp, one chat at a time. Your iCloud backup stays as it is."}}, {"@type": "Question", "name": "Is Whatool free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Whatool is free to download and keeps up to 3 chats for free. Optional in-app purchases remove the ads, make room for more chats and lift the MERGE limit."}}, {"@type": "Question", "name": "Can I try it before I export anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap “Try the sample chat” in the app and search it right away. You can delete it whenever you like."}}, {"@type": "Question", "name": "How do I restore my purchases on a new iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Open Whatool, tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Purchases come back on the Apple Account you bought them with; if Whatool says there are no purchases to restore, check which Apple Account you’re signed in with."}}]})} />
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Questions about exported WhatsApp chats on iPhone</h1>
+        <p class="hero__lead">Whatool opens the chats you export from WhatsApp and lets you search them on iPhone and iPad. Short answers below, with a link to the guide where there’s more to say.</p>
+        <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
+        <div class="btn-row"><Btn ct="en-faq-hero" /></div>
+        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
+      </div>
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool on iPhone in dark mode: the Family chat open, read on the phone">
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="chat" eager /></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="app-h">The app</h2></div>
+      <div class="n-strip" aria-hidden="true"><Crop name="tutte" /><Crop name="merge" /><Crop name="cerca" /></div>
+      <div class="grid grid--top faq-wide"><div class="faq span-4"><details open><summary>What does Whatool do?</summary><p>It opens the chats you export from WhatsApp or LINE and lets you read and search them on your iPhone or iPad.</p><a class="link more" href={`${PAGES.guide}#a-open`}>How to open an exported WhatsApp chat</a></details><details open><summary>Can I search all my chats at once?</summary><p>Yes. Search one chat or all of them, by word, sender or range of dates, and combine the filters. Jump straight to a day instead of scrolling.</p><a class="link more" href={`${PAGES.guide}#a-search`}>How to search a WhatsApp chat</a></details></div><div class="faq span-4"><details open><summary>What does MERGE do?</summary><p>It puts several chats on one timeline, in order. Every message keeps the sender and the time written in the export.</p><a class="link more" href={`${PAGES.guide}#a-merge`}>How to merge WhatsApp chats</a></details><details open><summary>Is Whatool made by WhatsApp?</summary><p>No. Whatool is an independent app by Luca Rubin. It opens WhatsApp and LINE exports, and is not affiliated with either.</p></details></div><div class="faq span-4"><details open><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 16 or later.</p></details><details open><summary>Which languages does it speak?</summary><p>English, Italian, Spanish, German, French, Portuguese, Turkish, Indonesian, Vietnamese and Arabic.</p></details></div></div>
+    </div>
+  </section>
+  <section class="section" id="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="privacy-h">Privacy</h2>
+          <div class="faq faq-short"><details open><summary>Do my chats leave my phone?</summary><p>No. Whatool imports, reads and stores them on your iPhone or iPad, and sends none of them to a server.</p><a class="link more" href={PAGES.privacy}>Privacy</a></details><details open><summary>Do I need an account?</summary><p>No. Whatool asks for no account and no sign-in, and opens your chats with no connection.</p></details><details open><summary>Does the free version show ads?</summary><p>Yes, through Google AdMob. They never see your chats, which stay on your device. An in-app purchase removes them, and where your region asks for consent to ads, you can change it in Settings → “Privacy options”.</p></details></div>
+        </div>
+        <div class="frame frame--lit frame--split stage-device span-6 start-7"><Device name="senza-rete" alt="Whatool on iPhone, a chat open and searched for “beach”" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="import" aria-labelledby="import-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="import-h">Importing a WhatsApp chat</h2></div>
+      <div class="n-strip" aria-hidden="true"><Crop name="condividi" /><Crop name="importa" /><Crop name="file" /></div>
+      <div class="grid grid--top faq-wide"><div class="faq span-4"><details open><summary>How do I get a chat into Whatool?</summary><p>Install Whatool first. In WhatsApp, tap the chat’s name, then “Export chat”, and “Without media” if asked. In the share sheet, tap “Import to Whatool”; if it isn’t listed, tap “Edit Actions…” and add it. Whatool imports the chat by itself.</p><a class="link more" href={PAGES.article}>How to export a WhatsApp chat on iPhone</a></details><details open><summary>Can I open an export I saved earlier?</summary><p>Yes. A file already in Files or iCloud Drive opens the same way as one you share straight from WhatsApp.</p><a class="link more" href={`${PAGES.guide}#a-open`}>How to open an exported WhatsApp chat</a></details></div><div class="faq span-4"><details open><summary>Can I keep a chat after I delete it in WhatsApp?</summary><p>Yes. The export is a separate copy: deleting the chat in WhatsApp leaves it as it is. Keep it in Files or iCloud Drive, and Whatool opens it on any iPhone or iPad.</p></details><details open><summary>Why is “Export chat” missing?</summary><p>Most likely the chat has Restricted chat turned on, or Advanced chat privacy, the setting it replaced. While it is on, nobody in the chat can export it. In a group, an admin can turn it off from their main phone; in a chat between two people, either of you can.</p><a class="link more" href={`${PAGES.article}#missing-h`}>How to export a WhatsApp chat on iPhone</a></details></div><div class="faq span-4"><details open><summary>Can I see photos and voice notes?</summary><p>No. Whatool reads the text of your messages, which is why “Without media” is the export to choose.</p></details><details open><summary>Can Whatool open my WhatsApp backup on iCloud?</summary><p>No. It opens chats you export from WhatsApp, one chat at a time. Your iCloud backup stays as it is.</p></details></div></div>
+    </div>
+  </section>
+  <section class="section" id="purchases" aria-labelledby="purchases-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="purchases-h">The free version and purchases</h2>
+          <div class="faq faq-short"><details open><summary>Is Whatool free?</summary><p>Yes. Whatool is free to download and keeps up to 3 chats for free. Optional in-app purchases remove the ads, make room for more chats and lift the MERGE limit.</p><a class="link more" href={`${PAGES.guide}#a-purchases`}>How to restore your purchases</a></details><details open><summary>Can I try it before I export anything?</summary><p>Yes. Tap “Try the sample chat” in the app and search it right away. You can delete it whenever you like.</p></details><details open><summary>How do I restore my purchases on a new iPhone?</summary><p>Open Whatool, tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Purchases come back on the Apple Account you bought them with; if Whatool says there are no purchases to restore, check which Apple Account you’re signed in with.</p><a class="link more" href={`${PAGES.guide}#a-purchases`}>How to remove ads and restore purchases</a></details></div>
+        </div>
+        <div class="card card--open span-6 start-7 price-card"><div class="panel stage-device price-dev"><Device name="lista" alt="Your Chats in Whatool: the Family chat just imported at the top, ready to open" /></div></div>
+      </div>
+    </div>
+  </section>
+</Base>
