@@ -22,7 +22,7 @@ OUT = os.path.join(SITE, 'public', 'catture')
 WIDTH = {'iPhone18ProMax': 780, 'iPadPro13M5': 1200}
 TAGLIO = {'video-cerca': 0.5}
 FINE = {'video-cerca', 'video-merge', 'video-importa'}
-RITAGLI = {  # nome del ritaglio: (cattura, da y, a y)
+RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo]); un ritaglio dell'iPad si riduce a 1320 px
     'ritaglio-condividi': ('condividi', 790, 1975),   # il foglio di condivisione intero
     'ritaglio-lista': ('lista', 0, 1440),
     'ritaglio-chat': ('chat', 0, 1200),
@@ -34,6 +34,10 @@ RITAGLI = {  # nome del ritaglio: (cattura, da y, a y)
     'ritaglio-impostazioni': ('impostazioni', 230, 1150),
     'ritaglio-bug': ('impostazioni', 1530, 2720),
     'ritaglio-ripristina': ('ripristina', 2290, 2550),
+    # la FAQ, «The app»: tre schermate riconoscibili dalla loro intestazione, alla stessa proporzione
+    'ritaglio-app-cerca': ('cerca-tutte', 0, 1140),
+    'ritaglio-app-merge': ('merge-scelta', 0, 1140),
+    'ritaglio-app-ipad': ('cerca-chat', 0, 1782, 'iPadPro13M5'),
 }
 
 
@@ -60,9 +64,9 @@ def main():
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(OUT, name + '.mp4'))
             at = ['-sseof', '-0.2'] if base in FINE else cut
             run('ffmpeg', '-v', 'error', '-y', *at, '-i', src, '-vf', 'scale=720:-2:flags=lanczos', '-frames:v', '1', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
-    for out, (base, y0, y1) in RITAGLI.items():
-        src = os.path.join(src_dir, base + '__iPhone18ProMax.png')
-        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'crop=1320:{y1 - y0}:0:{y0}', '-q:v', '3', os.path.join(OUT, out + '.jpg'))
+    for out, (base, y0, y1, *dev) in RITAGLI.items():
+        src = os.path.join(src_dir, f"{base}__{dev[0] if dev else 'iPhone18ProMax'}.png")
+        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f"crop=iw:{y1 - y0}:0:{y0},scale='min(iw,1320)':-2:flags=lanczos", '-q:v', '3', os.path.join(OUT, out + '.jpg'))
     json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2, ensure_ascii=False)
     print(f"{len(man['files'])} catture e {len(RITAGLI)} ritagli da {src_dir} (app {man.get('app_version')}, {man.get('generated')})")
 
