@@ -28,7 +28,6 @@ RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo]); un ritagl
     # che altrimenti sembra un telefono schiacciato (#38). Resta la barra del titolo, che dice quale schermata è.
     'ritaglio-lista': ('lista', 160, 1478),     # fino a «Lisbon 2026»
     'ritaglio-cerca': ('cerca-chat', 160, 1330),   # fino al primo risultato e al segno che separa i messaggi
-    'ritaglio-tutte': ('cerca-tutte', 160, 1970),  # fino all'ultimo messaggio di Family, prima della fascia che separa le chat
     'ritaglio-importa': ('importa', 900, 2160),
     'ritaglio-file': ('file', 160, 1700),
     'ritaglio-impostazioni': ('impostazioni', 230, 1150),
