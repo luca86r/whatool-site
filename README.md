@@ -12,7 +12,6 @@ npm run dev        # il sito in locale, su http://localhost:4321/en/
 npm run build      # costruisce dist/
 npm run controlla  # controlla dist/: link, ancore, token di campagna, testi alternativi
 npm run check      # controlla tipi e componenti
-npm run rendering  # apre dist/ in Chromium, Firefox e WebKit: sovrapposizioni, scorrimento di lato, immagini, titolo fermo
 ```
 
 Dove stanno le cose:
@@ -34,4 +33,4 @@ Il **codice** del sito è sotto licenza MIT. I **contenuti** (testi, traduzioni,
 
 ## Il rendering nei browser
 
-`tests/rendering.spec.ts` (Playwright) apre ogni pagina costruita in Chromium, Firefox e WebKit, il motore di Safari, a sei finestre da 1440×900 a 320×568. Controlla che nessun contenuto finisca sopra un altro o fuori dalla sua sezione, che niente scorra di lato, che ogni immagine arrivi e che il titolo dello hero resti fermo dopo l'entrata. Gira a ogni pull request, un motore per lavoro. In locale serve una volta `npx playwright install chromium firefox webkit`, poi `npm run build && npm run rendering`. WebKit è vicino a Safari ma non identico: una cosa vista solo in Safari va guardata anche lì.
+`tests/rendering.spec.ts` (Playwright) apre ogni pagina costruita in Chromium, Firefox e WebKit, il motore di Safari, a sei finestre da 1440×900 a 320×568. Controlla che nessun contenuto finisca sopra un altro o fuori dalla sua sezione, che niente scorra di lato, che ogni immagine arrivi e che il titolo dello hero resti fermo dopo l'entrata. Gira nella pipeline, a ogni pull request e a ogni push su master, un motore per lavoro (`controlli.yml`): i browser li scarica la CI, sul proprio computer non serve installare niente. Se un controllo fallisce, il rapporto con le tracce si scarica dalla pagina del lavoro (Artifacts). WebKit è vicino a Safari ma non identico: una cosa vista solo in Safari va guardata anche lì.
