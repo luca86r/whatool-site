@@ -1,6 +1,6 @@
 // I controlli del rendering nei tre motori più diffusi: Chromium (Chrome, Edge), Firefox e WebKit (il motore di Safari).
 // Aprono il sito costruito (dist/, con astro preview) e misurano ciò che una foto non dice: sovrapposizioni, righe che
-// si spostano, immagini che non arrivano. npm run build prima; poi npm run rendering.
+// si spostano, immagini che non arrivano. Girano nella pipeline (.github/workflows/controlli.yml), dopo npm run build.
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
