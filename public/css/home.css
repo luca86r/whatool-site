@@ -27,18 +27,15 @@
   .n-at .device { width: 100%; }
   .n-at--front { z-index: 1; }
   .n-more { margin-top: var(--s-4); color: var(--muted); }
-  /* search: the filters beside the results across all chats, the filters set lower */
-  /* search: the results across all chats, large enough that the app's own text reads */
-  .n-art--crops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  .n-art--crops .n-crop { grid-column: 3 / span 4; }
   /* merge: the two chats ticked, beside the recording, tops aligned, on the column lines */
   .n-art--merge { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
   .n-m--pick { grid-column: 1 / span 3; } .n-m--video { grid-column: 4 / span 3; }
   .n-m--video .device { width: min(100%, calc((100svh - 240px) / 2.116)); margin-left: auto; }
   /* the two chats ticked on a whole phone, as tall as the recording beside it: pick, then read */
   .n-m--pick .device { width: min(100%, calc((100svh - 240px) / 2.116)); }
-  /* privacy: the phone on the right edge, like the other pictures */
-  #privacy .n-art { justify-content: flex-end; }
+  /* privacy and search: the phone on the right edge, like the other pictures; search shows the whole screen, the word
+     searched on top and the Filters sheet below (#38: a vertical frame, the screen as the picture) */
+  :is(#privacy, #search) .n-art { justify-content: flex-end; }
   .n-card-cta { margin-top: var(--s-5); }
   /* on a phone the hero shows one iPhone: the search across all chats, now the main piece of the fan */
   @media (max-width: 1023px) { .hero__art--fan > .ly-piece.fan__side--r { display: none; }
@@ -77,7 +74,6 @@
     .n-flush > .wrap { height: auto; }
     .n-art { flex: none; margin-top: var(--s-7); justify-content: center; }
     .n-at, .n-at--front, .n-at--back { width: min(260px, 66vw); margin: 0; }
-    .n-art--crops { display: flex; justify-content: center; } .n-art--crops .n-crop { width: min(380px, 100%); }
     .n-art--merge { display: flex; justify-content: center; } .n-m--pick { display: none; } .n-m--video .device { width: min(260px, 66vw); margin: 0; }
     .n-art--file { display: flex; justify-content: center; } .n-art--file .n-crop { width: min(420px, 100%); }
     .n-steps { grid-template-columns: 1fr; row-gap: var(--s-7); max-width: 420px; }
