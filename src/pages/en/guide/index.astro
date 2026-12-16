@@ -13,7 +13,7 @@ const PAGE_CSS = `
   @media (max-width: 639px) {
     #out { --hm: 2; }
     #out .wrap :is(div, article):has(.panel) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-    #out .wrap .grid:has(.panel) { gap: var(--card-gap); }
+    #out .wrap .grid:has(.panel) { gap: var(--s-7); }   /* two cards, each with its title and line: the gap of the page's other stacked cards */
     #out .panel { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
     #out .panel .device { --dev-w: min(80%, 290px); }
     #read { --hm: 2; }
@@ -52,7 +52,7 @@ const PAGE_CSS = `
           <p>Tap the chat’s name, then “Export chat”, and choose where the file goes.</p>
         </article>
         <article class="card card--open page-card span-6" id="a-line">
-          <div class="panel panel--crop" aria-hidden="true"><Crop name="chat" /></div>
+          <div class="panel panel--black" aria-hidden="true"><div class="stage-device stage-device--frame"><Device name="chat" /></div></div>
           <h3>How to export a LINE chat</h3>
           <p>Save a LINE chat as a file that Whatool opens.</p>
         </article>

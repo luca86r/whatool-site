@@ -18,11 +18,12 @@
   .panel { background: #0a0b09; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .10); }
   .stage-device { -webkit-mask-image: none; mask-image: none; }
   /* in a card's panel and in the FAQ strips the capture is a detail: no frame, the panel's width, enlarged, framed on the
-     part the words describe (--zy: how far down the capture the window sits) */
+     part the words describe (--zy: how far down the capture the window sits). Without --zy the window starts under the
+     status bar, 160 of the capture's 1320 px down whatever the panel's proportions: never the clock and the island in a detail (#38) */
   :is(.card .panel .stage-device, .faq-flow .flow__cell) { height: 100%; padding: 0; }
   :is(.card .panel .stage-device, .faq-flow .flow__cell) .device { --dev-w: 100%; width: 100%; height: 100%; max-width: none; aspect-ratio: auto;
-    padding: 0; background: none; box-shadow: none; border-radius: 0; }
-  :is(.card .panel .stage-device, .faq-flow .flow__cell) .device > :is(img, video) { object-fit: cover; object-position: 50% var(--zy, 0%); border-radius: 0; }
+    padding: 0; background: none; box-shadow: none; border-radius: 0; container-type: inline-size; }
+  :is(.card .panel .stage-device, .faq-flow .flow__cell) .device > :is(img, video) { object-fit: cover; object-position: 50% var(--zy, calc(-160 / 1320 * 100cqw)); border-radius: 0; }
   .faq-flow { column-gap: 2px; background: #0a0b09; overflow: hidden; }
   /* a hero that holds one piece (a version): one glow, no inner box; the icon stays in the app card below */
   .hero__art.art-solo { background: radial-gradient(70% 60% at 50% 40%, rgb(70 200 50 / .20), transparent 70%), var(--surface); }
@@ -71,6 +72,14 @@
   .panel.panel--crop { background: #000; }
   .panel--crop > .n-crop { position: absolute; inset: 0; border-radius: 0; box-shadow: none; background: #000; }
   .panel--crop > .n-crop img { width: 100%; height: 100%; object-fit: contain; }
+  /* the LINE card: the chat on a whole phone in its frame, cut by the panel's lower edge (#38), on the black of the card beside it.
+     The rule above takes the frame off a card's capture; here the frame stays */
+  #out .panel.panel--black { background: #000; }
+  .card .panel .stage-device--frame { padding-top: 32px; }
+  .card .panel .stage-device--frame .device { --dev-w: min(62%, 300px); width: var(--dev-w); height: auto; max-width: 100%; aspect-ratio: 1 / 2.116;
+    padding: var(--bezel); background: #161816; border-radius: 14.3% / 6.76%;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 0 0 1px rgb(255 255 255 / .10), 0 40px 80px -20px rgb(0 0 0 / .6); }
+  .card .panel .stage-device--frame .device > img { object-fit: cover; object-position: top; border-radius: 12.5% / 5.75%; }
   /* the search recording on a phone: the panel takes the video's own proportions, so its sides are never cut */
   @media (max-width: 639px) { #read .card.card--open.big-card > .panel { flex: none; height: auto; max-height: none; aspect-ratio: 720 / 1564; } }
   /* the search recording in its card: framed under the status bar, on the search and its first matches */

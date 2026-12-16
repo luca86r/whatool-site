@@ -24,20 +24,20 @@ TAGLIO = {'video-cerca': 0.5}
 FINE = {'video-cerca', 'video-merge', 'video-importa'}
 RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo]); un ritaglio dell'iPad si riduce a 1320 px
     'ritaglio-condividi': ('condividi', 790, 1975),   # il foglio di condivisione intero
-    'ritaglio-lista': ('lista', 0, 1440),
-    'ritaglio-chat': ('chat', 0, 1310),
-    'ritaglio-cerca': ('cerca-chat', 0, 1440),
-    'ritaglio-tutte': ('cerca-tutte', 0, 2020),
-    'ritaglio-merge': ('merge-scelta', 0, 1190),   # sotto «Lisbon 2026»
+    # i dettagli di una schermata partono sotto la barra di stato (160 px): niente ora, isola e batteria in un ritaglio,
+    # che altrimenti sembra un telefono schiacciato (#38). Resta la barra del titolo, che dice quale schermata è.
+    'ritaglio-lista': ('lista', 160, 1478),     # fino a «Lisbon 2026»
+    'ritaglio-cerca': ('cerca-chat', 160, 1330),   # fino al primo risultato e al segno che separa i messaggi
+    'ritaglio-tutte': ('cerca-tutte', 160, 1970),  # fino all'ultimo messaggio di Family, prima della fascia che separa le chat
     'ritaglio-importa': ('importa', 900, 2160),
     'ritaglio-file': ('file', 160, 1700),
     'ritaglio-impostazioni': ('impostazioni', 230, 1150),
     'ritaglio-bug': ('impostazioni', 1530, 2720),
     'ritaglio-ripristina': ('ripristina', 2290, 2550),
-    # la FAQ, «The app»: tre schermate riconoscibili dalla loro intestazione, alla stessa proporzione
-    'ritaglio-app-cerca': ('cerca-tutte', 0, 1190),
-    'ritaglio-app-merge': ('merge-scelta', 0, 1190),
-    'ritaglio-app-ipad': ('cerca-chat', 0, 1861, 'iPadPro13M5'),
+    # la FAQ, «The app»: tre schermate riconoscibili dalla barra del titolo, alla stessa proporzione (sull'iPad la barra di stato finisce a 52 px)
+    'ritaglio-app-cerca': ('cerca-tutte', 160, 1190),
+    'ritaglio-app-merge': ('merge-scelta', 160, 1190),
+    'ritaglio-app-ipad': ('cerca-chat', 52, 1663, 'iPadPro13M5'),
 }
 
 
