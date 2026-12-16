@@ -1,8 +1,8 @@
 {
   "app_version": "3.0 (in sviluppo)",
   "commit": "bd563305",
-  "note": "Catture di develop, build Debug: la struttura nuova della 3.0, non ancora pubblicata. Sullo Store c'è la 2.5, con l'interfaccia di prima. Si rifanno quando uno schermo fotografato cambia. impostazioni e ripristina (14-12-2026) vengono da release/3.0 (f6238f1d), la 3.0 in collaudo: per questo «Version» dice 3.0. ripristina mostra i prezzi della configurazione StoreKit locale: le righe dei prodotti stanno tutte sullo schermo, quindi «Restore purchases» non può salire in cima.",
-  "generated": "2026-12-06",
+  "note": "Catture di develop, build Debug: la struttura nuova della 3.0, non ancora pubblicata. Sullo Store c'è la 2.5, con l'interfaccia di prima. Si rifanno quando uno schermo fotografato cambia. impostazioni e ripristina (14-12-2026) vengono da release/3.0 (f6238f1d), la 3.0 in collaudo: per questo «Version» dice 3.0. ripristina mostra i prezzi della configurazione StoreKit locale: le righe dei prodotti stanno tutte sullo schermo, quindi «Restore purchases» non può salire in cima. Il 16-12-2026: chat e i tre video rifatti su release/3.0 (la chat parte da un messaggio intero), e la Dynamic Island disegnata sulle catture ferme dell'iPhone, come nei video (scripts/cattura-sito.sh isola).",
+  "generated": "2026-12-16",
   "appearance": "dark",
   "language": "en-US",
   "files": [

@@ -25,7 +25,7 @@ FINE = {'video-cerca', 'video-merge', 'video-importa'}
 RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo]); un ritaglio dell'iPad si riduce a 1320 px
     'ritaglio-condividi': ('condividi', 790, 1975),   # il foglio di condivisione intero
     'ritaglio-lista': ('lista', 0, 1440),
-    'ritaglio-chat': ('chat', 0, 1200),
+    'ritaglio-chat': ('chat', 0, 1310),
     'ritaglio-cerca': ('cerca-chat', 0, 1440),
     'ritaglio-tutte': ('cerca-tutte', 0, 2020),
     'ritaglio-merge': ('merge-scelta', 0, 1120),

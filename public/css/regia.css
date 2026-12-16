@@ -74,7 +74,8 @@
   /* the search recording on a phone: the panel takes the video's own proportions, so its sides are never cut */
   @media (max-width: 639px) { #read .card.card--open.big-card > .panel { flex: none; height: auto; max-height: none; aspect-ratio: 720 / 1564; } }
   /* the search recording in its card: framed under the status bar, on the search and its first matches */
-  #a-search { --zy: 14%; }
+  /* the search video starts at the search bar, under the header: 12.2% of the video's height (720×1564) down, whatever the panel's proportions */
+  @media (min-width: 640px) { #a-search .device { container-type: inline-size; } #a-search .device > video { object-position: 50% calc(-0.122 * 100cqw * 1564 / 720); } }
   /* on a phone the FAQ strip shows its first detail whole, as tall as it is (the page's own rule shares out the column) */
   @media (max-width: 639px) { #app .n-strip, #import .n-strip { flex: none; } }
   /* the FAQ, «The app»: three whole screens, each known by its own header (search in all chats, MERGE, the iPad),
