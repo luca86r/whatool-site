@@ -28,4 +28,4 @@
     .n-read { max-width: none; }
     .n-open { grid-template-columns: 1fr; } .n-open__dev { display: flex; justify-content: center; }
   }
-  @media (max-width: 639px) { .n-fig { height: 400px; } .n-fig .device { --dev-w: 240px; } .n-open { padding: var(--s-5); } }
+  @media (max-width: 639px) { .n-fig { height: 400px; } .n-fig .device { --dev-w: 240px; } .n-open { padding: var(--s-5); grid-template-columns: minmax(0, 1fr); } .n-open .btn { white-space: normal; max-width: 100%; } .n-open__dev .device { --dev-w: min(240px, calc(100vw - 96px)); } }   /* a 320 px il pulsante su una riga e il video a 240 px uscivano dalla scheda */
