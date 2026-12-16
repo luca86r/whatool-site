@@ -35,6 +35,8 @@
   .n-art--merge { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
   .n-m--pick { grid-column: 1 / span 3; } .n-m--video { grid-column: 4 / span 3; }
   .n-m--video .device { width: min(100%, calc((100svh - 240px) / 2.116)); margin-left: auto; }
+  /* the two chats ticked on a whole phone, as tall as the recording beside it: pick, then read */
+  .n-m--pick .device { width: min(100%, calc((100svh - 240px) / 2.116)); }
   /* privacy: the phone on the right edge, like the other pictures */
   #privacy .n-art { justify-content: flex-end; }
   .n-card-cta { margin-top: var(--s-5); }
@@ -63,9 +65,11 @@
   /* how: three steps in one screen, each over the part of the screen it happens on */
   .n-steps { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); counter-reset: f; }
   .n-step { counter-increment: f; display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
-  .n-step .n-crop { width: min(100%, calc((100svh - 470px) * 1100 / 1200)); margin-bottom: var(--s-5); }
-  /* the share sheet floats on the screen: whole, on the app's black, at the proportions of the other two steps */
-  .n-step:nth-child(1) .n-crop img { aspect-ratio: 1100 / 1200; object-fit: contain; }
+  /* the three details at one height, the list's (1320 x 1318): the share sheet floats on the app's black, the search
+     ends on its first match and the chat's black goes on below it */
+  .n-step .n-crop { width: min(100%, calc((100svh - 470px) * 1320 / 1318)); margin-bottom: var(--s-5); }
+  .n-step .n-crop img { aspect-ratio: 1320 / 1318; object-fit: contain; object-position: top; }
+  .n-step:nth-child(1) .n-crop img { object-position: center; }
   .n-step h3 { font-size: var(--t-lead); font-weight: 600; }
   .n-step h3::before { content: "0" counter(f); display: block; margin-bottom: var(--s-2); font: 500 var(--t-small)/1 var(--font-mono); color: var(--accent); }
   .n-step p { color: var(--muted); max-width: 36ch; }
@@ -78,8 +82,7 @@
     .n-art--file { display: flex; justify-content: center; } .n-art--file .n-crop { width: min(420px, 100%); }
     .n-steps { grid-template-columns: 1fr; row-gap: var(--s-7); max-width: 420px; }
     .n-step .n-crop { width: 100%; }
-    /* on a phone each step shows the top of its detail: the share sheet with Whatool, Family under Incoming, the first match */
-    .n-step .n-crop img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
-    .n-step:nth-child(1) .n-crop img { object-fit: contain; object-position: center; }   /* the share sheet whole, on black */
-    .n-step:nth-child(3) .n-crop img { object-position: 50% 80%; }
+    /* on a phone the list and the search show whole, as tall as they are; the share sheet whole, on black */
+    .n-step .n-crop img { aspect-ratio: auto; }
+    .n-step:nth-child(1) .n-crop img { aspect-ratio: 4 / 3; }
   }

@@ -86,6 +86,7 @@
     .files-card > .panel, .price-card .panel { --p-h: max(520px, calc(100svh - 600px)); } }
   .legal-art { inset: var(--s-7); position: absolute; display: flex; } .legal-art .store-card--big { flex: 1; }
   .page-card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-card h3:not(:has(a)) { display: flex; align-items: center; min-height: 44px; }   /* a card without a link: its title on the line of the linked one beside it */
   .site-box { margin-top: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); border: 1px dashed var(--line-strong); }
   .site-box .t-small { color: var(--muted); }
   .btn-cookie { margin-top: var(--s-5); }
