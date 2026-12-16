@@ -70,5 +70,5 @@ jobs:
         if: always()
         with:
           name: lighthouse
-          path: .lighthouseci
+          path: lighthouse-report
           retention-days: 7
