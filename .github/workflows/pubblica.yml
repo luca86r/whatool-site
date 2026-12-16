@@ -1,9 +1,10 @@
-# La pubblicazione del sito su GitHub Pages (#4).
-# Per ora si lancia a mano (Actions → Pubblica → Run workflow): i link del sito partono dalla radice (/en/…), quindi
-# servono il dominio whatool.lucarubin.com (#18) e Pages attivato con la sorgente «GitHub Actions» nelle impostazioni.
-# Quando il dominio è pronto, si aggiunge `push: branches: [master]` e il sito si pubblica a ogni unione.
+# La pubblicazione del sito su GitHub Pages, all'indirizzo https://whatool.lucarubin.com (#4, #18).
+# Parte a ogni unione in master, e si può lanciare a mano (Actions → Pubblica → Run workflow).
+# Il dominio personalizzato e la sorgente «GitHub Actions» stanno nelle impostazioni di Pages del repository.
 name: Pubblica
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read

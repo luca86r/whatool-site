@@ -79,4 +79,4 @@ L'app ha una roadmap con un rinnovo pesante dell'interfaccia: la 3.0, prima dell
 | Testi approvati | `design/testi/` |
 | Impianti grafici | `design/impianti/` |
 | Tavola di confronto | artifact privato di Luca (indirizzo nella #5) |
-| Il sito | da #4 in poi |
+| Il sito | Astro, in `src/` (#4); comandi nel README; pubblicato su `https://whatool.lucarubin.com` (#18) |
