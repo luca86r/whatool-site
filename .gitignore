@@ -15,3 +15,5 @@ dist/
 .taste-skill/
 test-results/
 playwright-report/
+.lighthouseci/
+lighthouse-report/

@@ -34,3 +34,11 @@ Il **codice** del sito è sotto licenza MIT. I **contenuti** (testi, traduzioni,
 ## Il rendering nei browser
 
 `tests/rendering.spec.ts` (Playwright) apre ogni pagina costruita in Chromium, Firefox e WebKit, il motore di Safari, a sei finestre da 1440×900 a 320×568. Controlla che nessun contenuto finisca sopra un altro o fuori dalla sua sezione, che niente scorra di lato, che ogni immagine arrivi e che il titolo dello hero resti fermo dopo l'entrata. Gira nella pipeline, a ogni pull request e a ogni push su master, un motore per lavoro (`controlli.yml`): i browser li scarica la CI, sul proprio computer non serve installare niente. Se un controllo fallisce, il rapporto con le tracce si scarica dalla pagina del lavoro (Artifacts). WebKit è vicino a Safari ma non identico: una cosa vista solo in Safari va guardata anche lì.
+
+## Motori di ricerca e condivisione
+
+- `public/robots.txt` dichiara la sitemap (`sitemap-index.xml`, generata da `@astrojs/sitemap`); `public/manifest.webmanifest` e le icone stanno accanto.
+- Dati strutturati: `MobileApplication` nella home, `FAQPage` nella FAQ, `BreadcrumbList` dove ci sono le briciole (prop `crumbs` di `Base.astro`: l'articolo della guida, le pagine delle versioni).
+- Il feed delle novità è `/en/news/rss.xml` (`src/pages/en/news/rss.xml.ts`), costruito dalle note in `src/content/versioni/`.
+- **Anteprime di condivisione**: ogni pagina dichiara in `og:image` la foto del proprio primo schermo, 1200×630, in `/anteprime/`. Le fa `scripts/anteprime.mjs` nella pipeline, alla pubblicazione, così restano sempre uguali alla pagina; nel repository non ci sono.
+- **Lighthouse** (`lighthouserc.json`) gira nella pipeline sulle pagine principali, su telefono: accessibilità, buone pratiche e SEO devono stare sopra 0,9, le prestazioni avvisano.

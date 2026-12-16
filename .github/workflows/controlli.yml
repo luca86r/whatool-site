@@ -42,9 +42,33 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.motore }}
       - name: Rendering in ${{ matrix.motore }}
         run: npx playwright test --project=${{ matrix.motore }}
+      # le anteprime di condivisione si fanno alla pubblicazione: qui si prova che lo script giri (#6)
+      - name: Anteprime di condivisione
+        if: matrix.motore == 'chromium'
+        run: node scripts/anteprime.mjs
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: rendering-${{ matrix.motore }}
           path: playwright-report
+          retention-days: 7
+  # Lighthouse (#6): prestazioni, accessibilità, buone pratiche e SEO delle pagine principali, sopra 0,9 su telefono.
+  # Le prestazioni avvisano senza fermare (dipendono dalla macchina della pipeline); il rapporto si scarica da Artifacts.
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.17.0 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: lighthouse-report
           retention-days: 7

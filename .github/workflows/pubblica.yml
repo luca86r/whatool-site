@@ -25,6 +25,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/controlla.mjs
+      # le anteprime di condivisione (og:image), la foto del primo schermo di ogni pagina: scripts/anteprime.mjs (#6)
+      - name: Anteprime di condivisione
+        run: npx playwright install --with-deps chromium && node scripts/anteprime.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
