@@ -8,7 +8,7 @@ const { h1, lead, main, note, label, qr = true, proof = true } = Astro.props;
 <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <slot name="crumbs" /><h1 id="hero-h">{h1}</h1>
+        <slot name="crumbs" /><h1 id="hero-h" data-enter-whole>{h1}</h1>
         <p class="hero__lead" set:html={lead} /><slot name="extra" />{proof && <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>}
         <div class="btn-row"><slot name="buttons" /></div>{qr && <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>}
       </div>

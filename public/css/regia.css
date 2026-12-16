@@ -29,11 +29,14 @@
   .art-solo > .version-card { background: none; box-shadow: none; border: 0; }
   .art-solo > .version-card img { display: none; }
   /* the FAQ strips: three details of the app, side by side, 24px apart */
-  .n-strip { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); height: 200px; }
-  #import .n-strip { height: 160px; }
-  .n-strip .n-crop { height: 100%; } .n-strip .n-crop img { height: 100%; object-fit: cover; object-position: top; }
-  .n-strip img[src*="ritaglio-importa"] { object-position: center; }
-  @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop img { height: auto; } }
+  .n-strip { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); height: 240px; }
+  .n-strip .n-crop { height: 100%; } .n-strip .n-crop img { height: 100%; object-fit: cover; object-position: 50% var(--zy, 0%); }
+  /* each strip framed on what its answer is about: the matches, the chats picked, the match in the chat, the share
+     sheet's two rows, the zip files; the Import screen whole */
+  .n-strip img[src*="ritaglio-tutte"] { --zy: 75%; } .n-strip img[src*="ritaglio-merge"] { --zy: 100%; } .n-strip img[src*="ritaglio-cerca"] { --zy: 100%; }
+  .n-strip img[src*="ritaglio-condividi"] { --zy: 78%; } .n-strip img[src*="ritaglio-file"] { --zy: 25%; }
+  .n-strip img[src*="ritaglio-importa"] { object-fit: contain; }
+  @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop, .n-strip .n-crop img { height: auto; } }
   /* a link inside a sentence stays in the line: underlined like text, no arrow; the arrow is for a link on its own */
   p:not(.section-link) > a.link:not(.back, .more, .alone) { display: inline; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
     text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); padding: 0; border: 0; }
@@ -47,3 +50,31 @@
   .n-crops { display: grid; gap: var(--s-4); align-content: start; } .n-crops .n-crop img { width: 100%; height: auto; }
   #restore .n-crops .n-crop:first-child img { max-height: 440px; object-fit: cover; object-position: top; }
   img[src*="/condividi__"] { --zy: 40%; } img[src*="/importa__"] { --zy: 38%; } img[src*="/filtri__"] { --zy: 70%; }
+  /* A window shorter than its content (a laptop with the browser's bars, a window not maximised): from 1280 px
+     up the kit gives every section exactly one screen, and what does not fit lies over the next section (the
+     languages over the footer's links). Here, as the kit does from 640 to 1279 px, a section is at least its
+     screens and grows past them rather than overlap. At 1440x900 nothing changes: everything fits. */
+  @media (min-width: 1280px) {
+    main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+      height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    }
+    :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+    main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  }
+  /* the hero too, from 640 px (the kit lets it grow only on a phone): the guide article's hero at 1024x700 */
+  @media (min-width: 640px) {
+    main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; }
+    main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+    main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
+  }
+  /* a card's panel that holds a detail whole (the share sheet, the Import screen, a chat): the detail fits the panel,
+     on the app's own black, never cut at its edges */
+  .panel.panel--crop { background: #000; }
+  .panel--crop > .n-crop { position: absolute; inset: 0; border-radius: 0; box-shadow: none; background: #000; }
+  .panel--crop > .n-crop img { width: 100%; height: 100%; object-fit: contain; }
+  /* the search recording on a phone: the panel takes the video's own proportions, so its sides are never cut */
+  @media (max-width: 639px) { #read .card.card--open.big-card > .panel { flex: none; height: auto; max-height: none; aspect-ratio: 720 / 1564; } }
+  /* the search recording in its card: framed under the status bar, on the search and its first matches */
+  #a-search { --zy: 14%; }
+  /* on a phone the FAQ strip shows its first detail whole, as tall as it is (the page's own rule shares out the column) */
+  @media (max-width: 639px) { #app .n-strip, #import .n-strip { flex: none; } }

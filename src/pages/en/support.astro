@@ -20,7 +20,7 @@ const PAGE_CSS = `
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Whatool support for exported WhatsApp chats</h1>
+        <h1 id="hero-h" data-enter-whole>Whatool support for exported WhatsApp chats</h1>
         <p class="hero__lead">Most questions already have an answer in the guide or the FAQ. If yours doesn’t, write to us.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#report">Report a problem</a><a class="btn btn--secondary" href="#restore">Restore purchases</a></div>
       </div>
@@ -34,12 +34,12 @@ const PAGE_CSS = `
       <div class="section-head"><h2 id="try-h">Start with the guide and FAQ</h2></div>
       <div class="grid page-cards">
         <article class="card card--open page-card span-4">
-          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="condividi" /></div></div>
+          <div class="panel panel--crop" aria-hidden="true"><Crop name="condividi" /></div>
           <h3><a href={PAGES.article}>How to export a WhatsApp chat on iPhone</a></h3>
           <p>Tap the chat’s name, then “Export chat”.</p>
         </article>
         <article class="card card--open page-card span-4">
-          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="importa" /></div></div>
+          <div class="panel panel--crop" aria-hidden="true"><Crop name="importa" /></div>
           <h3><a href={`${PAGES.guide}#a-troubleshooting`}>When an exported chat won’t open</a></h3>
           <p>From the missing “Export chat” to a file Whatool can’t read.</p>
         </article>

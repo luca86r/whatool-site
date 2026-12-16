@@ -52,6 +52,8 @@ for (const p of pages) {
     if (hash && file.endsWith('.html') && hash !== 'top' && !ids.get(file)?.includes(hash)) errors.push(`${where}: ancora assente in ${path}: #${hash}`);
   }
   for (const [img] of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt(=|\s|>)/.test(img)) errors.push(`${where}: immagine senza alt: ${img.slice(0, 120)}`);
+  // il titolo dello hero entra intero: con le parole in maschere, a fine entrata Safari sposta la prima riga di qualche pixel
+  for (const [h1] of html.matchAll(/<h1\b[^>]*>/g)) if (/data-enter(\s|>|=)/.test(html) && !/data-enter-whole/.test(h1)) errors.push(`${where}: titolo senza data-enter-whole: ${h1}`);
 }
 
 if (errors.length) {

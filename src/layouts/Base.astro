@@ -49,7 +49,11 @@ const share = new URL('/share.jpg', Astro.site).href;
 <meta property="og:url" content={canonical}>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=818579485">
-<link rel="icon" href="/comune/icona-whatool.png" type="image/png">
+<!-- La favicon è il segno dell'app senza il suo quadrato scuro: su una barra delle schede scura Safari mette un fondo bianco dietro le icone con poco contrasto. -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0d0a">
 {!noindex && <link rel="canonical" href={canonical}>}
 <meta name="site-kind" content="software">

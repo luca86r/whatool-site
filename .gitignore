@@ -12,3 +12,4 @@ design/impianti/.taste-skill/chrome-*/
 node_modules/
 dist/
 .astro/
+.taste-skill/
