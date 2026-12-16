@@ -33,7 +33,6 @@
   .n-strip .n-crop { height: 100%; } .n-strip .n-crop img { height: 100%; object-fit: cover; object-position: 50% var(--zy, 0%); }
   /* each strip framed on what its answer is about: the matches, the chats picked, the match in the chat, the share
      sheet's two rows, the zip files; the Import screen whole */
-  .n-strip img[src*="ritaglio-tutte"] { --zy: 75%; } .n-strip img[src*="ritaglio-merge"] { --zy: 100%; } .n-strip img[src*="ritaglio-cerca"] { --zy: 100%; }
   .n-strip img[src*="ritaglio-condividi"] { --zy: 78%; } .n-strip img[src*="ritaglio-file"] { --zy: 25%; }
   .n-strip img[src*="ritaglio-importa"] { object-fit: contain; }
   @media (max-width: 639px) { .n-strip { grid-template-columns: 1fr; height: auto; row-gap: var(--s-4); } .n-strip .n-crop:not(:first-child) { display: none; } .n-strip .n-crop, .n-strip .n-crop img { height: auto; } }
@@ -78,3 +77,7 @@
   #a-search { --zy: 14%; }
   /* on a phone the FAQ strip shows its first detail whole, as tall as it is (the page's own rule shares out the column) */
   @media (max-width: 639px) { #app .n-strip, #import .n-strip { flex: none; } }
+  /* the FAQ, «The app»: three whole screens, each known by its own header (search in all chats, MERGE, the iPad),
+     over the question they answer; never cut, so the strip is as tall as they are */
+  #app .n-strip--app { flex: none; height: auto !important; min-height: 0; align-items: start; }
+  .n-strip--app .n-crop, .n-strip--app .n-crop img { height: auto; }

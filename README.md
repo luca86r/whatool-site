@@ -12,6 +12,7 @@ npm run dev        # il sito in locale, su http://localhost:4321/en/
 npm run build      # costruisce dist/
 npm run controlla  # controlla dist/: link, ancore, token di campagna, testi alternativi
 npm run check      # controlla tipi e componenti
+npm run rendering  # apre dist/ in Chromium, Firefox e WebKit: sovrapposizioni, scorrimento di lato, immagini, titolo fermo
 ```
 
 Dove stanno le cose:
@@ -30,3 +31,7 @@ I controlli girano a ogni pull request (`.github/workflows/controlli.yml`). Il s
 ## Licenza
 
 Il **codice** del sito è sotto licenza MIT. I **contenuti** (testi, traduzioni, screenshot, immagini, video) e il **marchio** Whatool sono di Luca Rubin, tutti i diritti riservati. Dettagli in [LICENSE](LICENSE).
+
+## Il rendering nei browser
+
+`tests/rendering.spec.ts` (Playwright) apre ogni pagina costruita in Chromium, Firefox e WebKit, il motore di Safari, a sei finestre da 1440×900 a 320×568. Controlla che nessun contenuto finisca sopra un altro o fuori dalla sua sezione, che niente scorra di lato, che ogni immagine arrivi e che il titolo dello hero resti fermo dopo l'entrata. Gira a ogni pull request, un motore per lavoro. In locale serve una volta `npx playwright install chromium firefox webkit`, poi `npm run build && npm run rendering`. WebKit è vicino a Safari ma non identico: una cosa vista solo in Safari va guardata anche lì.
