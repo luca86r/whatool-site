@@ -29,10 +29,17 @@ interface Props {
   close: { title: string; line: string };
   /** Pagina da non indicizzare (la 404). */
   noindex?: boolean;
+  /** Le briciole visibili sopra il titolo, la pagina stessa per ultima: [nome, percorso]. Diventano anche BreadcrumbList (#6). */
+  crumbs?: [string, string][];
 }
-const { title, desc, ogTitle = title, ogDesc = desc, ogType = 'website', ct, here, css = [], cssEnd = [], alternate = false, pageCss, close, noindex = false } = Astro.props;
+const { title, desc, ogTitle = title, ogDesc = desc, ogType = 'website', ct, here, css = [], cssEnd = [], alternate = false, pageCss, close, noindex = false, crumbs } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const share = new URL('/share.jpg', Astro.site).href;
+// l'anteprima di ogni pagina è la foto del suo primo schermo, 1200 x 630: la fa scripts/anteprime.mjs alla pubblicazione (#6)
+const share = new URL(`/anteprime/${Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'home'}.jpg`, Astro.site).href;
+const breadcrumbs = crumbs && {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href })),
+};
 ---
 <!doctype html>
 <html lang="en" data-type="software" data-radius="round" data-ground="sage" data-buttons="pill" data-motion>
@@ -46,7 +53,10 @@ const share = new URL('/share.jpg', Astro.site).href;
 <meta property="og:title" content={ogTitle}>
 <meta property="og:description" content={ogDesc}>
 <meta property="og:image" content={share}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content={canonical}>
+<meta property="og:site_name" content="Whatool">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=818579485">
 <!-- La favicon è il segno dell'app senza il suo quadrato scuro: su una barra delle schede scura Safari mette un fondo bianco dietro le icone con poco contrasto. -->
@@ -54,10 +64,13 @@ const share = new URL('/share.jpg', Astro.site).href;
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Whatool news" href="/en/news/rss.xml">
 <meta name="theme-color" content="#0b0d0a">
 {!noindex && <link rel="canonical" href={canonical}>}
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
+{breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}
 <slot name="head" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
