@@ -1,4 +1,5 @@
 // I dati comuni del sito (#4): indirizzi delle pagine, link all'App Store, catture dell'app.
+import { readFileSync } from 'node:fs';
 
 /** L'App Store, con il token di campagna della posizione (#9): «en-home-hero», «en-404-close»… */
 export const store = (ct: string) => `https://apps.apple.com/app/id818579485?ct=${ct}&mt=8`;
@@ -36,3 +37,14 @@ export const DEVICES = {
 export type Device = keyof typeof DEVICES;
 export const capture = (name: string, d: Device = 'iPhone18ProMax', ext = 'jpg') => `/catture/${name}__${d}.${ext}`;
 
+
+// Larghezza e altezza di un JPEG, lette dal suo segmento SOF (al momento della costruzione).
+export function jpegSize(path: string): { w: number; h: number } {
+  const b = readFileSync(path);
+  for (let i = 2; i < b.length; ) {
+    const m = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    i += 2 + len;
+  }
+  throw new Error(`${path}: dimensioni non trovate`);
+}

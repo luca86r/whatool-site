@@ -24,7 +24,7 @@ const notes = (entry.rendered?.html ?? '').replace('<ul>', '<ul class="notes">')
       <div class="grid n-article__grid">
         <article class="n-read span-7">
           <nav class="crumbs t-small" aria-label="Breadcrumb"><a href={PAGES.news}>News</a> › <span>Whatool {v}</span></nav>
-          <h1 id="hero-h">What’s new in Whatool {v} for iPhone and iPad</h1>
+          <h1 id="hero-h" data-enter-whole>What’s new in Whatool {v} for iPhone and iPad</h1>
           <p class="t-small version-date"><time datetime={date}>{month}</time></p>
           <p class="hero__lead">{intro}</p>
           <div class="btn-row n-version__btns"><Btn ct="en-news-hero" /></div>

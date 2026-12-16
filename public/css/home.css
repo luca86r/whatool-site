@@ -64,6 +64,8 @@
   .n-steps { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); counter-reset: f; }
   .n-step { counter-increment: f; display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
   .n-step .n-crop { width: min(100%, calc((100svh - 470px) * 1100 / 1200)); margin-bottom: var(--s-5); }
+  /* the share sheet floats on the screen: whole, on the app's black, at the proportions of the other two steps */
+  .n-step:nth-child(1) .n-crop img { aspect-ratio: 1100 / 1200; object-fit: contain; }
   .n-step h3 { font-size: var(--t-lead); font-weight: 600; }
   .n-step h3::before { content: "0" counter(f); display: block; margin-bottom: var(--s-2); font: 500 var(--t-small)/1 var(--font-mono); color: var(--accent); }
   .n-step p { color: var(--muted); max-width: 36ch; }
@@ -78,6 +80,6 @@
     .n-step .n-crop { width: 100%; }
     /* on a phone each step shows the top of its detail: the share sheet with Whatool, Family under Incoming, the first match */
     .n-step .n-crop img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
-    .n-step:nth-child(1) .n-crop img { object-position: 50% 92%; }
+    .n-step:nth-child(1) .n-crop img { object-fit: contain; object-position: center; }   /* the share sheet whole, on black */
     .n-step:nth-child(3) .n-crop img { object-position: 50% 80%; }
   }

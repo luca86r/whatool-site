@@ -6,6 +6,7 @@
 import Base from '../../../layouts/Base.astro';
 import Device from '../../../components/Device.astro';
 import Rec from '../../../components/Rec.astro';
+import Crop from '../../../components/Crop.astro';
 import Btn from '../../../components/Btn.astro';
 import { PAGES } from '../../../lib/site';
 const PAGE_CSS = `
@@ -27,7 +28,7 @@ const PAGE_CSS = `
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Guide to exported WhatsApp chats on iPhone</h1>
+        <h1 id="hero-h" data-enter-whole>Guide to exported WhatsApp chats on iPhone</h1>
         <p class="hero__lead">How to get a chat out of WhatsApp, open it on your iPhone or iPad and find the message you need.</p>
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="btn-row"><Btn ct="en-guide-hero" /><a class="btn btn--secondary" href={PAGES.article}>Start with the export</a></div>
@@ -46,12 +47,12 @@ const PAGE_CSS = `
       <div class="section-head"><h2 id="out-h">Get your chats out of WhatsApp</h2></div>
       <div class="grid page-cards out-cards">
         <article class="card card--open page-card span-6" id="a-export">
-          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="condividi" /></div></div>
+          <div class="panel panel--crop" aria-hidden="true"><Crop name="condividi" /></div>
           <h3><a href={PAGES.article}>How to export a WhatsApp chat on iPhone</a></h3>
           <p>Tap the chat’s name, then “Export chat”, and choose where the file goes.</p>
         </article>
         <article class="card card--open page-card span-6" id="a-line">
-          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="file" /></div></div>
+          <div class="panel panel--crop" aria-hidden="true"><Crop name="chat" /></div>
           <h3>How to export a LINE chat</h3>
           <p>Save a LINE chat as a file that Whatool opens.</p>
         </article>
