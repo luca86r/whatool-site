@@ -35,16 +35,17 @@ export const DEVICES = {
   iPadPro13M5: { kind: 'ipad', w: 1200, h: 1600 },
 } as const;
 export type Device = keyof typeof DEVICES;
-export const capture = (name: string, d: Device = 'iPhone18ProMax', ext = 'jpg') => `/catture/${name}__${d}.${ext}`;
+export const capture = (name: string, d: Device = 'iPhone18ProMax', ext = 'webp') => `/catture/${name}__${d}.${ext}`;
 
 
-// Larghezza e altezza di un JPEG, lette dal suo segmento SOF (al momento della costruzione).
-export function jpegSize(path: string): { w: number; h: number } {
+// Larghezza e altezza di un WebP, lette dalla sua intestazione (al momento della costruzione): VP8 (con perdita, quello
+// che scrive catture.py), VP8L (senza perdita) o VP8X (esteso).
+export function webpSize(path: string): { w: number; h: number } {
   const b = readFileSync(path);
-  for (let i = 2; i < b.length; ) {
-    const m = b[i + 1], len = b.readUInt16BE(i + 2);
-    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
-    i += 2 + len;
-  }
+  if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') throw new Error(`${path}: non è un WebP`);
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+  if (chunk === 'VP8L') { const v = b.readUInt32LE(21); return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 }; }
+  if (chunk === 'VP8X') return { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
   throw new Error(`${path}: dimensioni non trovate`);
 }

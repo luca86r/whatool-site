@@ -20,7 +20,7 @@ Dove stanno le cose:
 - `src/content/versioni/`: una nota di versione per file. **Una versione nuova dell'app è un file nuovo**, con il testo «Novità» pubblicato sull'App Store; la pagina e la riga nell'elenco delle novità si costruiscono da sole;
 - `src/layouts/Base.astro` e `src/components/`: la struttura comune (barra, chiusura, piè di pagina) e i pezzi ripetuti (cattura, video, ritaglio, pulsante verso l'App Store);
 - `src/lib/site.ts`: gli indirizzi delle pagine, il link all'App Store con il token di campagna, i testi alternativi delle catture;
-- `public/catture/`: le catture e i video dell'app, presi dal suo piano di cattura (whatool-swift#537). Una cattura nuova con lo stesso nome entra nel sito senza toccare le pagine. Si rifanno con `python3 scripts/catture.py <cartella delle catture dell'app>`, che ricava anche i ritagli (`RITAGLI`, alla risoluzione delle catture);
+- `public/catture/`: le catture e i video dell'app, presi dal suo piano di cattura (whatool-swift#537). Una cattura nuova con lo stesso nome entra nel sito senza toccare le pagine. Si rifanno con `python3 scripts/catture.py <cartella delle catture dell'app>`, che ricava anche i ritagli (`RITAGLI`, alla risoluzione delle catture). Le immagini sono WebP: serve `cwebp` (`brew install webp`);
 - `public/css/`: i fogli del sito, ricavati dalle pagine approvate in `design/impianti/c/`;
 - `public/assets/`: il kit di design (taste-skill), caricato così com'è;
 - `design/`: i lavori di design approvati, da cui il sito è stato portato.
@@ -41,4 +41,5 @@ Il **codice** del sito è sotto licenza MIT. I **contenuti** (testi, traduzioni,
 - Dati strutturati: `MobileApplication` nella home, `FAQPage` nella FAQ, `BreadcrumbList` dove ci sono le briciole (prop `crumbs` di `Base.astro`: l'articolo della guida, le pagine delle versioni).
 - Il feed delle novità è `/en/news/rss.xml` (`src/pages/en/news/rss.xml.ts`), costruito dalle note in `src/content/versioni/`.
 - **Anteprime di condivisione**: ogni pagina dichiara in `og:image` la foto del proprio primo schermo, 1200×630, in `/anteprime/`. Le fa `scripts/anteprime.mjs` nella pipeline, alla pubblicazione, così restano sempre uguali alla pagina; nel repository non ci sono.
+- **Velocità**: i font sono del sito (`public/fonts/`, `css/font.css`), non di Google Fonts; alla costruzione i fogli della testa diventano un file comune a tutte le pagine più uno della pagina (`scripts/fogli.mjs`, minificati); le catture sono WebP.
 - **Lighthouse** (`lighthouserc.json`) gira nella pipeline sulle pagine principali, su telefono: accessibilità, buone pratiche e SEO devono stare sopra 0,9, le prestazioni avvisano.
