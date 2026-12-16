@@ -28,16 +28,16 @@ RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo]); un ritagl
     'ritaglio-chat': ('chat', 0, 1310),
     'ritaglio-cerca': ('cerca-chat', 0, 1440),
     'ritaglio-tutte': ('cerca-tutte', 0, 2020),
-    'ritaglio-merge': ('merge-scelta', 0, 1120),
+    'ritaglio-merge': ('merge-scelta', 0, 1190),   # sotto «Lisbon 2026»
     'ritaglio-importa': ('importa', 900, 2160),
     'ritaglio-file': ('file', 160, 1700),
     'ritaglio-impostazioni': ('impostazioni', 230, 1150),
     'ritaglio-bug': ('impostazioni', 1530, 2720),
     'ritaglio-ripristina': ('ripristina', 2290, 2550),
     # la FAQ, «The app»: tre schermate riconoscibili dalla loro intestazione, alla stessa proporzione
-    'ritaglio-app-cerca': ('cerca-tutte', 0, 1140),
-    'ritaglio-app-merge': ('merge-scelta', 0, 1140),
-    'ritaglio-app-ipad': ('cerca-chat', 0, 1782, 'iPadPro13M5'),
+    'ritaglio-app-cerca': ('cerca-tutte', 0, 1190),
+    'ritaglio-app-merge': ('merge-scelta', 0, 1190),
+    'ritaglio-app-ipad': ('cerca-chat', 0, 1861, 'iPadPro13M5'),
 }
 
 
