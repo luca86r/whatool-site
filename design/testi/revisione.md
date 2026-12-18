@@ -238,3 +238,41 @@ Esperto di design indipendente, su tutte le pagine a 1440 e 390 dopo l'estension
 - **Articolo, sostituire il secondo telefono dell'hero e il telefono del riquadro «Open the export».** Respinte: il video dell'importazione è il momento che mostra il passaggio, e un ritaglio lo ripeterebbe.
 - **Pulsante della chiusura più grande degli altri** (circa 530×82 contro 271×44). Luca ha deciso il 14-12-2026: ora ha la misura di tutti gli altri, con il QR allineato alla quinta colonna.
 - **Freccia contro chevron nei pulsanti.** Rinviata: viene dagli stili di pulsante del kit, e si sceglie quando i pulsanti passano ad Astro (passo #4).
+
+---
+
+## Sette articoli della guida (#11), 18-12-2026
+
+Testi in `design/testi/guida.md`. Due revisori indipendenti, nessuno dei due con la conversazione in cui i testi sono nati: uno di marketing (25 osservazioni), uno di esattezza, che ha confrontato circa 68 affermazioni su Whatool con il codice della 2.5 e della 3.0 (14 da correggere, 9 omissioni). Le correzioni più pesanti sono state ricontrollate nel codice prima di accoglierle.
+
+### Accolte, marketing
+1. **«Install Whatool first» negli articoli 2, 3 e 4**, come nell'articolo approvato: “Import to Whatool” compare solo con l'app installata.
+2. **Articolo 7, prima sezione nuova «The file opens as plain text»**, con la card: chi ha toccato lo `.zip` e trovato solo testo è il lettore più vicino al download.
+3. **Chiusure** in tutti gli articoli, tranne il 6: chi lo legge ha già l'app.
+4. **Articolo 6 rovesciato**: prima «Remove the ads», con la strada diretta in Settings, poi gli acquisti detti come vantaggi, poi “Limit reached”, infine il ripristino.
+5. **Articoli 2 e 3 separati per intenzione**: il 2 spiega come si cerca, il 3 parte dal ricordo lontano e aggiunge «Read the first messages of a chat».
+6. **LINE**: tolta «Do this on the phone where you use LINE as your main device», sbagliata. Riletta la fonte: gli stessi passi valgono su iPad.
+7. **MERGE**: la risposta breve dice che in WhatsApp non cambia nulla; aggiunto chi ha cambiato numero; i passi parlano di due chat, quante ne unisce la versione gratuita, senza nominare il limite.
+8. **Risposte brevi 1 e 7, titolo del 2, messaggi cancellati, copia in iCloud Drive, frasi poco naturali**: come proposto o quasi.
+
+### Accolte, esattezza
+1. **«There are no purchases to restore» compare anche quando gli acquisti sono già attivi** (`IAPHelper.m`): l'articolo diceva che l'account era sbagliato.
+2. **Gli acquisti tornano da soli** con lo stesso Apple Account: il ripristino serve solo se manca qualcosa.
+3. **La chat importata non si apre da sola**: compare come “Ready”, e la prima volta l'app chiede chi sei. Aggiunto il passo.
+4. **L'unione non si salva**: tornando alla lista le chat sono di nuovo separate. Prima di unire, ogni chat va aperta una volta per dire chi si è.
+5. **Filtri**: il pulsante è un'icona, quindi si descrive; più persone allargano la ricerca, quindi via «each filter narrows»; “All the people” apre l'elenco completo.
+6. **Articolo 7**: un file alla volta; “Partly imported” anche per un import fermato, e la chat nuova si aggiunge alla prima; l'indirizzo email per chi non usa Mail.
+
+### Accolte in parte
+- **Risposta breve del 2 che parte dalla ricerca di WhatsApp**: non c'è una fonte ufficiale leggibile. La risposta breve parla solo di Whatool; la sezione su WhatsApp resta segnata «da confermare» ed esce se Luca non conferma.
+- **«Primi messaggi» con l'anno più vecchio**: l'elenco si apre sull'ultimo messaggio del periodo, quindi l'anno non basta. Si usa il primo giorno del calendario.
+- **“Limit reached” nell'articolo 7**: una riga con il link al 6, senza numeri né acquisti.
+
+### Respinte
+- **Dire che uno `.zip` senza testo non lascia traccia, e che uno `.zip` rinominato prende il nome del file interno**: veri ma rari, allungano la pagina senza aiutare.
+- **Spiegare che con un filtro attivo le frecce non ci sono**: chi filtra vede già solo i risultati.
+- **“Restore purchases” accanto a “Restore”**: la 3.0 non è pubblicata; l'etichetta si ricontrolla con le catture, come da percorso.
+
+### Per Luca
+- La ricerca con il calendario dentro WhatsApp su iPhone (articolo 2).
+- Il gruppo «Get your chats out of WhatsApp» contiene anche LINE: proposta «Export your WhatsApp and LINE chats».
