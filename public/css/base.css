@@ -6,7 +6,8 @@
   /* hero: the collage on a dark stage, the iPhone searching, the share sheet laid over its corner */
   .hero__proof { margin-top: var(--s-5); color: var(--ink); font-size: var(--t-small); }
   .hero__qr { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-6); }
-  .hero__qr img { width: 80px; height: 80px; border-radius: 10px; background: #fff; padding: 4px; } .hero__qr p { max-width: 16ch; }
+  .hero__qr img { width: 90px; height: 90px; border-radius: 10px; background: #fff; }   /* 45 modules, margin included: 2px each, so a camera reads it on any screen */
+  .hero__qr p { max-width: 16ch; }
   .hero__art { background: radial-gradient(70% 60% at 30% 20%, color-mix(in oklab, var(--accent) 30%, var(--bg)), transparent 70%), radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--accent) 12%, var(--surface)), transparent 70%), var(--surface); }
   .hero__art > .ly-piece--main.phone-piece { width: auto; left: 8%; bottom: var(--s-7); background: none; overflow: visible; border-radius: 0; }
   .hero__art .phone-piece .device { height: 100%; width: auto; }
