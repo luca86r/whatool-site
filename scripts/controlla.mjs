@@ -1,6 +1,6 @@
 // Controlli del sito costruito (#4), senza dipendenze: si lancia dopo `npm run build`.
 // - ogni link interno porta a una pagina o a un file che esiste in dist/, e ogni #ancora a un id della pagina;
-// - ogni link all'App Store porta il token di campagna della sua posizione (ct=en-…, #9);
+// - ogni link all'App Store porta il provider token e il token di campagna della sua posizione, di 30 caratteri al massimo (pt=…&ct=en-…, #9);
 // - ogni immagine ha un testo alternativo (anche vuoto, per le immagini decorative);
 // - nessuna pagina ha due volte lo stesso id.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -38,7 +38,7 @@ for (const p of pages) {
   for (const [, attr, url] of html.matchAll(/\s(href|src|poster)="([^"]*)"/g)) {
     if (/^(mailto:|tel:|data:)/.test(url)) continue;
     if (/^https?:\/\//.test(url)) {
-      if (url.includes('apps.apple.com') && !/[?&](amp;)?ct=en-[a-z0-9-]+/.test(url)) errors.push(`${where}: link all'App Store senza token: ${url}`);
+      if (url.includes('apps.apple.com') && !/\?pt=408708&(amp;|#38;)?ct=en-[a-z0-9-]{1,27}&/.test(url)) errors.push(`${where}: link all'App Store senza i suoi token: ${url}`);
       continue;
     }
     const [path, hash] = url.split('#');

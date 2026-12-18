@@ -1,6 +1,6 @@
 ---
 // privacy in direction C (#21): the app, then the site, then the invitation as the close (struttura.md §4 and §6).
-// «This site» is PROVISIONAL: it depends on #7 and #8. Beside it, this site's own first screen on iPhone. plan: hero 1 · app 1 · site 1 · footer 1
+// «This site»: no statistics and no cookies (#7, 18-12-2026); the full notice is #8. Beside it, this site's own first screen on iPhone. plan: hero 1 · app 1 · site 1 · footer 1
 // Portata da design/impianti/c/privacy.html (#4).
 import Base from '../../layouts/Base.astro';
 import Device from '../../components/Device.astro';
@@ -16,7 +16,7 @@ const PAGE_CSS = `
   }
 `;
 ---
-<Base title="Whatool privacy: your chats stay on your device" desc="Whatool reads and stores your WhatsApp chats on your iPhone or iPad and sends none of them to a server. What the app and this site collect, and your choices." ct="privacy" css={['pagine']} alternate pageCss={PAGE_CSS} close={{ title: "Read and search your exported chats on iPhone and iPad", line: "Your chats are never sent to a server." }}>
+<Base title="Whatool | Privacy: your chats stay on your device" desc="Whatool reads and stores your WhatsApp chats on your iPhone or iPad and sends none of them to a server. What the app collects, and your choices." ct="privacy" css={['pagine']} alternate pageCss={PAGE_CSS} close={{ title: "Read and search your exported chats on iPhone and iPad", line: "Your chats are never sent to a server." }}>
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
@@ -51,9 +51,8 @@ const PAGE_CSS = `
       <div class="grid grid--top">
         <div class="span-6">
           <h2 id="site-h">The Whatool website</h2>
-          <!-- PROVISIONAL: depends on #7 (Analytics) and #8 (the site's notice) -->
-          <p class="t-lead section-lead">This site counts visits and clicks on the App Store button with Google Analytics, only if you agree in the cookie banner. You can change your choice at any time.</p>
-          <button type="button" class="btn btn--secondary btn-cookie" data-cookie-settings>Cookie settings</button>
+          <p class="t-lead section-lead">This website sets no cookies and runs no analytics, so there is no cookie banner.</p>
+          <p class="section-lead">GitHub hosts it, and logs and stores visitors’ IP addresses for security. App Store buttons carry the name of their page and position, so Apple can show the developer how many downloads each one brings. The link carries nothing about you.</p>
         </div>
         <div class="frame frame--lit frame--split stage-device span-6 start-7" role="img" aria-label="This website on iPhone, its first screen"><figure class="device device--iphone"><img src="/comune/sito-iphone.jpg" width="390" height="825" alt="" loading="lazy" decoding="async"></figure></div>
       </div>

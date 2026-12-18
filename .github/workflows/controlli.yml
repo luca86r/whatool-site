@@ -46,6 +46,16 @@ jobs:
       - name: Anteprime di condivisione
         if: matrix.motore == 'chromium'
         run: node scripts/anteprime.mjs
+      # le foto intere delle pagine, da guardare prima di unire: si scaricano da Artifacts
+      - name: Foto delle pagine
+        if: matrix.motore == 'chromium'
+        run: node scripts/foto.mjs
+      - uses: actions/upload-artifact@v4
+        if: matrix.motore == 'chromium'
+        with:
+          name: foto
+          path: foto
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
