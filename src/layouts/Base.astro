@@ -72,9 +72,10 @@ const breadcrumbs = crumbs && {
 <meta name="page-type" content="software">
 {breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}
 <slot name="head" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<!-- i font sono del sito (css/font.css); il latino di Manrope parte subito, insieme ai fogli. I fogli della testa
+     diventano uno o due file alla costruzione (scripts/fogli.mjs, #6) -->
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/font.css">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">

@@ -6,8 +6,10 @@ con gli stessi nomi: una cattura nuova con lo stesso nome entra nelle pagine sen
 
     python3 scripts/catture.py <cartella delle catture>
 
-- PNG -> JPEG alla larghezza che serve (iPhone 780 px, il doppio della cornice più larga; iPad 1200 px).
-- MP4 -> MP4 H.264 senza audio a 720 px, più l'immagine di attesa in JPEG: il primo fotogramma, o l'ultimo
+- PNG -> WebP alla larghezza che serve (iPhone 780 px, il doppio della cornice più larga; iPad 1200 px). WebP e non
+  JPEG (#6): a parità di aspetto pesa meno della metà, e lo leggono tutti i browser da Safari 14. Serve cwebp
+  (brew install webp); ffmpeg prepara l'immagine senza perdite, cwebp la comprime una volta sola.
+- MP4 -> MP4 H.264 senza audio a 720 px, più l'immagine di attesa in WebP: il primo fotogramma, o l'ultimo
   dove la registrazione finisce sul risultato (FINE). TAGLIO toglie i primi secondi di una registrazione
   che comincia a metà di una transizione.
 - RITAGLI: dettagli della cattura intera, a tutta larghezza e alla risoluzione della cattura (1320 px),
@@ -15,7 +17,7 @@ con gli stessi nomi: una cattura nuova con lo stesso nome entra nelle pagine sen
   Si ritaglia e si ingrandisce, non si disegna sopra. Quando una cattura cambia, le altezze vanno ricontrollate.
 Copia anche il manifesto, che dice da quale versione dell'app vengono.
 """
-import json, os, subprocess, sys
+import json, os, subprocess, sys, tempfile
 
 SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = os.path.join(SITE, 'public', 'catture')
@@ -44,6 +46,14 @@ def run(*a):
     subprocess.run(a, check=True)
 
 
+def webp(ffmpeg_in, vf, out):
+    """Un'immagine per il web: ffmpeg la prepara (taglio, scala) senza perdite, cwebp la comprime."""
+    with tempfile.TemporaryDirectory() as tmp:
+        png = os.path.join(tmp, 'i.png')
+        run('ffmpeg', '-v', 'error', '-y', *ffmpeg_in, '-vf', vf, '-frames:v', '1', png)
+        run('cwebp', '-quiet', '-q', '82', '-m', '6', '-sharp_yuv', '-metadata', 'none', png, '-o', os.path.join(OUT, out + '.webp'))
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -55,17 +65,17 @@ def main():
         w = WIDTH.get(name.split('__')[1], 780)
         src = os.path.join(src_dir, f)
         if ext == '.png':
-            run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f'scale={w}:-2:flags=lanczos', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
+            webp(['-i', src], f'scale={w}:-2:flags=lanczos', name)
         elif ext == '.mp4':
             base = name.split('__')[0]
             cut = ['-ss', str(TAGLIO[base])] if base in TAGLIO else []
             run('ffmpeg', '-v', 'error', '-y', *cut, '-i', src, '-an', '-vf', 'scale=720:-2:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(OUT, name + '.mp4'))
             at = ['-sseof', '-0.2'] if base in FINE else cut
-            run('ffmpeg', '-v', 'error', '-y', *at, '-i', src, '-vf', 'scale=720:-2:flags=lanczos', '-frames:v', '1', '-q:v', '3', os.path.join(OUT, name + '.jpg'))
+            webp([*at, '-i', src], 'scale=720:-2:flags=lanczos', name)
     for out, (base, y0, y1, *dev) in RITAGLI.items():
         src = os.path.join(src_dir, f"{base}__{dev[0] if dev else 'iPhone18ProMax'}.png")
-        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f"crop=iw:{y1 - y0}:0:{y0},scale='min(iw,1320)':-2:flags=lanczos", '-q:v', '3', os.path.join(OUT, out + '.jpg'))
+        webp(['-i', src], f"crop=iw:{y1 - y0}:0:{y0},scale='min(iw,1320)':-2:flags=lanczos", out)
     json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2, ensure_ascii=False)
     print(f"{len(man['files'])} catture e {len(RITAGLI)} ritagli da {src_dir} (app {man.get('app_version')}, {man.get('generated')})")
 
