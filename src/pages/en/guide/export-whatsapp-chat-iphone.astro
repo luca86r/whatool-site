@@ -9,6 +9,7 @@ import Base from '../../../layouts/Base.astro';
 import Device from '../../../components/Device.astro';
 import Rec from '../../../components/Rec.astro';
 import Btn from '../../../components/Btn.astro';
+import Qr from '../../../components/Qr.astro';
 import { PAGES, store } from '../../../lib/site';
 ---
 <Base crumbs={[['Guide', PAGES.guide], ['Get your chats out of WhatsApp', PAGES.article]]} title="Whatool | How to export a WhatsApp chat on iPhone" desc="Tap the chat’s name, then “Export chat”. The steps on iPhone, with or without media, what the .zip holds, and what to do when the option is missing." ogTitle="How to export a WhatsApp chat on iPhone" ogType="article" ct="guide" here="guide" css={['guida']} cssEnd={['articolo']} close={{ title: "Read and search your exported chat on iPhone and iPad", line: "Free, and the chat stays on your device." }}>
@@ -21,7 +22,7 @@ import { PAGES, store } from '../../../lib/site';
         <p class="hero__install">Want to read and search the chat on your iPhone? <a class="link" href={store('en-guide-inline')}>Install Whatool first</a>, and “Import to Whatool” appears in the share sheet at step 5.</p>
         <!-- the primary stands in for Apple's official "Download on the App Store" badge, which goes in at #4 -->
         <div class="btn-row"><Btn ct="en-guide-hero" /><a class="btn btn--secondary" href="#steps">See the five steps</a></div>
-        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
+        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><Qr /></div>
       </div>
       <div class="hero__art span-6 start-7" role="img" aria-label="Whatool’s own Help page in dark mode on iPhone, the export in five steps; beside it, Import to Whatool with the file WhatsApp makes, WhatsApp Chat - Family.zip">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
@@ -77,7 +78,7 @@ import { PAGES, store } from '../../../lib/site';
             <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div>
           </div>
             <Btn ct="en-guide-aside" />
-            <div class="hero__qr"><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div>
+            <div class="hero__qr"><Qr size={96} /><p class="t-small">Scan with your iPhone or iPad camera</p></div>
           </div>
         </aside>
       </div>

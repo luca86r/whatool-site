@@ -1,0 +1,7 @@
+---
+// Il codice QR verso l'App Store, con il token di campagna della pagina in cui sta (#9).
+import { qrToken } from '../lib/site';
+interface Props { size?: number }
+const { size = 80 } = Astro.props;
+---
+<img src={`/qr/${qrToken(Astro.url.pathname)}.svg`} alt="QR code for Whatool on the App Store" width={size} height={size}>

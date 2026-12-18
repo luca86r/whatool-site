@@ -2,6 +2,7 @@
 // La chiusura (titolo, pulsante, QR, la riga delle lingue che scorre) e il piè di pagina con i link del sito.
 // Lo slot sta fra la riga del pulsante e le lingue: la home vi mette la sua icona grande.
 import Btn from './Btn.astro';
+import Qr from './Qr.astro';
 import { LANGS, PAGES } from '../lib/site';
 interface Props { ct: string; title: string; line: string }
 const { ct, title, line } = Astro.props;
@@ -14,7 +15,7 @@ const { ct, title, line } = Astro.props;
         <p>{line}</p>
       </div>
       <div class="close__row"><Btn ct={`en-${ct}-close`} />
-        <div class="hero__qr close__qr"><img src="/comune/qr-app-store.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
+        <div class="hero__qr close__qr"><Qr size={96} /><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <slot />
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{"speed": 30}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track">{LANGS.map((l) => <li set:html={l} />)}</ul>

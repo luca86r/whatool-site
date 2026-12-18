@@ -40,6 +40,7 @@ Il **codice** del sito è sotto licenza MIT. I **contenuti** (testi, traduzioni,
 - `public/robots.txt` dichiara la sitemap (`sitemap-index.xml`, generata da `@astrojs/sitemap`); `public/manifest.webmanifest` e le icone stanno accanto.
 - Dati strutturati: `MobileApplication` nella home, `FAQPage` nella FAQ, `BreadcrumbList` dove ci sono le briciole (prop `crumbs` di `Base.astro`: l'articolo della guida, le pagine delle versioni).
 - Il feed delle novità è `/en/news/rss.xml` (`src/pages/en/news/rss.xml.ts`), costruito dalle note in `src/content/versioni/`.
+- **Codici QR**: nascono alla costruzione (`src/pages/qr/`), uno per tipo di pagina, con il token di campagna `en-<pagina>-qr`; `npm run controlla` li rilegge uno per uno.
 - **Foto delle pagine**: a ogni pull request `scripts/foto.mjs` fotografa per intero ogni pagina a 1440, 768 e 390 px; si scaricano dalla pagina del lavoro «Controlli» (Artifacts, «foto»).
 - **Anteprime di condivisione**: ogni pagina dichiara in `og:image` la foto del proprio primo schermo, 1200×630, in `/anteprime/`. Le fa `scripts/anteprime.mjs` nella pipeline, alla pubblicazione, così restano sempre uguali alla pagina; nel repository non ci sono.
 - **Velocità**: i font sono del sito (`public/fonts/`, `css/font.css`), non di Google Fonts; alla costruzione i fogli della testa diventano un file comune a tutte le pagine più uno della pagina (`scripts/fogli.mjs`, minificati); le catture sono WebP.

@@ -8,6 +8,7 @@ import Device from '../../../components/Device.astro';
 import Rec from '../../../components/Rec.astro';
 import Crop from '../../../components/Crop.astro';
 import Btn from '../../../components/Btn.astro';
+import Qr from '../../../components/Qr.astro';
 import { PAGES } from '../../../lib/site';
 const PAGE_CSS = `
   @media (max-width: 639px) {
@@ -32,7 +33,7 @@ const PAGE_CSS = `
         <p class="hero__lead">How to get a chat out of WhatsApp, open it on your iPhone or iPad and find the message you need.</p>
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="btn-row"><Btn ct="en-guide-hero" /><a class="btn btn--secondary" href={PAGES.article}>Start with the export</a></div>
-        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
+        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><Qr /></div>
       </div>
       <div class="hero__art span-6 start-7" role="img" aria-label="Whatool’s own Help page in dark mode on iPhone, the export in five steps; beside it, the share sheet with Import to Whatool">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="guida-export" eager /></div>

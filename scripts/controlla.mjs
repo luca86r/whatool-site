@@ -1,11 +1,13 @@
-// Controlli del sito costruito (#4), senza dipendenze: si lancia dopo `npm run build`.
+// Controlli del sito costruito (#4): si lancia dopo `npm run build`.
 // - ogni link interno porta a una pagina o a un file che esiste in dist/, e ogni #ancora a un id della pagina;
 // - ogni link all'App Store porta il provider token e il token di campagna della sua posizione, di 30 caratteri al massimo (pt=…&ct=en-…, #9);
+// - ogni codice QR si legge, e porta all'App Store con il token che ha nel nome (#9);
 // - ogni immagine ha un testo alternativo (anche vuoto, per le immagini decorative);
 // - nessuna pagina ha due volte lo stesso id.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import jsQR from 'jsqr';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const pages = [];
@@ -56,9 +58,20 @@ for (const p of pages) {
   for (const [h1] of html.matchAll(/<h1\b[^>]*>/g)) if (/data-enter(\s|>|=)/.test(html) && !/data-enter-whole/.test(h1)) errors.push(`${where}: titolo senza data-enter-whole: ${h1}`);
 }
 
+// i codici QR: i quadretti dello SVG diventano punti, e si leggono come farebbe la fotocamera
+const QR = join(DIST, 'qr');
+for (const name of existsSync(QR) ? readdirSync(QR) : []) {
+  const svg = readFileSync(join(QR, name), 'utf8'), n = +svg.match(/viewBox="0 0 (\d+)/)[1], k = 8, side = n * k;
+  const px = new Uint8ClampedArray(side * side * 4).fill(255);
+  for (const [, x, y] of svg.matchAll(/M(\d+) (\d+)h1v1h-1z/g))
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) px.fill(0, ((+y * k + i) * side + +x * k + j) * 4, ((+y * k + i) * side + +x * k + j) * 4 + 3);
+  const read = jsQR(px, side, side)?.data, want = `https://apps.apple.com/app/apple-store/id818579485?pt=408708&ct=${name.replace('.svg', '')}&mt=8`;
+  if (read !== want) errors.push(`/qr/${name}: il codice porta a ${read ?? 'niente'}, non a ${want}`);
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`\n${errors.length} problemi in ${pages.length} pagine.`);
   process.exit(1);
 }
-console.log(`${pages.length} pagine controllate: link, ancore, token di campagna, testi alternativi e id a posto.`);
+console.log(`${pages.length} pagine controllate: link, ancore, token di campagna, codici QR, testi alternativi e id a posto.`);

@@ -6,6 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import Device from '../../../components/Device.astro';
 import Btn from '../../../components/Btn.astro';
 import StoreCard from '../../../components/StoreCard.astro';
+import Qr from '../../../components/Qr.astro';
 import { ARROW, PAGES, versionPath } from '../../../lib/site';
 import { versioni } from '../../../lib/versioni';
 const list = await versioni();
@@ -27,7 +28,7 @@ const PAGE_CSS = `
         <p class="hero__lead">On the App Store since 2014 and rebuilt in 2026. Every version since then, newest first.</p>
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="btn-row"><Btn ct="en-news-hero" /><a class="btn btn--secondary" href={versionPath(list[0].data.version)}>What’s new in {list[0].data.version}</a></div>
-        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
+        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><Qr /></div>
       </div>
       <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool on iPhone: two chats read as one timeline with MERGE">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="merge" eager /></div>
