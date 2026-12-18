@@ -10,7 +10,7 @@
         "http://localhost/en/support/",
         "http://localhost/en/news/whatool-2-5/"
       ],
-      "numberOfRuns": 1
+      "numberOfRuns": 3
     },
     "assert": {
       "assertions": {
