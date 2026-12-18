@@ -29,7 +29,7 @@ Le parti tecniche (DNS, Analytics, SEO) si fanno nella fase di implementazione.
   - iPhone e iPad: un tocco all'App Store (Smart App Banner, barra fissa).
   - Computer: badge + QR code.
 - **La privacy è l'argomento più forte** e sta in alto: le chat restano sul dispositivo, niente server, funziona offline.
-- **Si misura tutto.** Ogni link all'App Store porta un token di campagna `ct` per posizione (#9), ogni clic un evento GA4 (#7).
+- **Si misurano i download, non i visitatori** (Luca, 18-12-2026, #7). Ogni link all'App Store porta un token di campagna `ct` per posizione (#9), e i download si leggono in App Store Connect. Per il momento il sito non raccoglie statistiche: niente Google Analytics, niente cookie, niente banner.
 - **Solo iPhone e iPad.** L'app è per iOS e il sito parla di quel contesto: nessun riferimento ad Android (decisione del 06-12-2026).
 - **Niente di inventato.** Nessuna recensione, cifra o testimonianza falsa. La valutazione App Store si usa solo se reale, letta con lo strumento in `whatool/pm/tools`.
 
