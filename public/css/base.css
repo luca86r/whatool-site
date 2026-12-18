@@ -71,7 +71,7 @@
   .footer--statement.closing { padding-top: var(--s-8); }
   @media (min-width: 1280px) { #faq { display: flex; flex-direction: column; justify-content: center; } }
   .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: none; } @media (max-width: 639px) { .close__row > .btn { flex: 1 1 auto; min-width: 0; } } @media (min-width: 1024px) { .close__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); } .close__row > .btn { grid-column: 1 / span 4; justify-self: start; } .close__row > .close__qr { grid-column: 5 / span 4; } } .close__qr { margin-top: 0; flex: none; } .close__qr img { width: 96px; height: 96px; }
+  .close__row { display: flex; align-items: center; gap: var(--s-7); } .close__row > .btn { flex: none; } @media (max-width: 639px) { .close__row > .btn { flex: 1 1 auto; min-width: 0; } } @media (min-width: 1024px) { .close__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); } .close__row > .btn { grid-column: 1 / span 4; justify-self: start; } .close__row > .close__qr { grid-column: 5 / span 4; } } .close__qr { margin-top: 0; flex: none; }
   @media (max-width: 1023px) { .close__qr { display: none !important; } }
   .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }

@@ -15,7 +15,7 @@ const { ct, title, line } = Astro.props;
         <p>{line}</p>
       </div>
       <div class="close__row"><Btn ct={`en-${ct}-close`} />
-        <div class="hero__qr close__qr"><Qr size={96} /><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
+        <div class="hero__qr close__qr"><Qr /><p class="t-small">Scan with your iPhone or iPad camera</p></div></div>
       <slot />
       <div class="close__langs" data-moment="marquee-row" data-moment-opts='{"speed": 30}' aria-label="The ten languages of Whatool">
         <ul class="mo-mq__track">{LANGS.map((l) => <li set:html={l} />)}</ul>
