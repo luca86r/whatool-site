@@ -45,6 +45,14 @@ Senza revisione i testi escono di qualità bassa. Perciò **ogni testo destinato
 - **A Luca arriva il testo rivisto**, con l'elenco delle osservazioni del revisore: accolte, respinte e perché.
 - Si aggiunge il controllo automatico `copy-lint` della skill taste, che non sostituisce la revisione.
 
+## Lingue e traduzioni (deciso il 18-12-2026, #3)
+
+- **Nove lingue, in quest'ordine**: inglese (l'originale); poi spagnolo, italiano e portoghese brasiliano; poi tedesco, francese e indonesiano; infine arabo e turco. Sono le lingue dell'app tranne il vietnamita, per ora fuori. Una lingua che l'app non parla non entra nel sito.
+- **`/` porta sempre a `/en/`**: nessun reindirizzamento in base al browser. La lingua si cambia con un selettore, e ogni pagina dichiara le sue traduzioni (`hreflang`).
+- **Si traduce solo un testo inglese già approvato da Luca.** Prima si finisce la guida in inglese (#11).
+- **Ogni traduzione passa da un revisore indipendente**, uno per lingua, che non ha tradotto. Verifica che sia corretta e coerente con il contesto dell'app. Riceve l'originale inglese, la posizione di ogni testo nella pagina, i testi dell'app in quella lingua e il glossario; restituisce per ogni testo un esito, la retrotraduzione e la correzione. Le decisioni si scrivono in `design/testi/`.
+- **Il glossario viene da fonti**: i termini di iOS da iOS, le etichette di WhatsApp dalla sua guida ufficiale in quella lingua, i nomi delle funzioni dall'app e dalla scheda dello store. Un'etichetta senza fonte non si cita: si descrive l'azione. È il metodo di `whatool-swift/docs/repo.md`.
+
 ## Regole del design
 
 - **Skill taste** (`taste-skill:design-taste-frontend`), tipo di pagina *software*, con il suo gate superato a ogni larghezza.
@@ -61,7 +69,7 @@ Senza revisione i testi escono di qualità bassa. Perciò **ogni testo destinato
 - **Interfaccia vera dell'app, in catture vere** (decisa il 06-12-2026, al posto delle schermate rifatte in HTML, che rendevano poco). Le catture e i brevi video dell'app in scuro li produce lo sviluppo con un piano di cattura nel repository dell'app (whatool-swift#537), e li deposita nel suo perimetro, dove già stanno le catture dell'app. Il sito li va a prendere lì: niente cartelle intermedie, niente repository mescolati. Le animazioni che mostrano l'app sono quei video, non disegni. Mai un'interfaccia generica.
 - **Niente logo né colori di WhatsApp**: si nomina, non si imita.
 - **Le scelte visive si mostrano affiancate sulla tavola**, desktop e mobile, e sceglie Luca. Non si chiedono a parole.
-- I mockup sono **in inglese**; le lingue di lancio le decide #3.
+- I mockup sono **in inglese**; le lingue del sito stanno in «Lingue e traduzioni».
 
 ## Il sito segue l'app (deciso il 06-12-2026)
 

@@ -113,7 +113,7 @@ Yes. The free version keeps up to 3 chats and shows ads. In-app purchases remove
 Yes. Tap “Try the sample chat” in the app to see how it works. It counts as one of your 3 free chats, and you can delete it.
 
 **How do I restore my purchases on a new iPhone?**
-Open Whatool, tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Purchases come back on the Apple Account you bought them with; if Whatool says there are no purchases to restore, check which Apple Account you're signed in with. → How to remove ads and restore purchases
+In Whatool, open Settings, then “Additional features”, then “Restore”. Purchases come back on the Apple Account you bought them with; if Whatool says there are no purchases to restore, check which Apple Account you're signed in with. → How to remove ads and restore purchases
 
 <!-- chiusura ★: quella della home -->
 
@@ -202,7 +202,7 @@ You can also write to **whatool@lucarubin.com**. Tell us:
 
 ## Restore your purchases
 
-On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Settings (the gear in “Your Chats”), then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you're signed in with.
+On a new iPhone or iPad, or after reinstalling Whatool, go to Settings in the app, then “Additional features”, then “Restore”. Your purchases come back on the Apple Account you bought them with. If Whatool says there are no purchases to restore, check which Apple Account you're signed in with.
 
 <!-- La frase sui marchi è passata nelle note legali (revisione #21, 07-12-2026). -->
 

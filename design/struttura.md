@@ -24,7 +24,7 @@ Le stesse forme compaiono in italiano (*esportare chat whatsapp iphone*, *cercar
 Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli inglesi; le altre lingue (#3) traducono anche lo slug (decisione 1 in fondo).
 
 ```
-/                                  → rimanda a /en/ o alla lingua del browser (x-default: /en/)
+/                                  → rimanda sempre a /en/ (x-default: /en/; decisione del 18-12-2026, #3)
 /en/                               Home
 /en/guide/                         Indice della guida
   Uscire da WhatsApp
