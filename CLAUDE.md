@@ -13,6 +13,10 @@ Il lavoro si traccia nelle issue di questo repository. Le decisioni aperte hanno
 
 Il sito è in Astro (#4): vedi il README per i comandi e dove stanno le cose. Ogni modifica a una pagina si verifica con `npm run build && npm run controlla`, e con le foto della pagina a più larghezze, non solo con il gate.
 
+## Lingue
+
+Inglese, spagnolo, italiano, portoghese (Brasile), tedesco, francese, indonesiano, arabo, turco (#3). Si traduce solo un testo inglese approvato, e **ogni traduzione passa da un revisore indipendente** che ne verifica la correttezza e la coerenza con l'app: il metodo sta in `docs/percorso.md`, «Lingue e traduzioni».
+
 ## Convenzioni
 
 - **Messaggi di commit in italiano.**
