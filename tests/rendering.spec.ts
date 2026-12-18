@@ -59,6 +59,14 @@ function overlaps(): string[] {
         if (A === B) continue;
         const a = A.getBoundingClientRect(), b = B.getBoundingClientRect();
         if (!(b.top >= a.top + 1) || a.right <= b.left + 1 || b.right <= a.left + 1) continue;
+        // due pezzi di testo nella stessa frase (due link, per esempio): il rettangolo che racchiude un pezzo su più righe
+        // copre anche la riga dove comincia l'altro, quindi si confrontano i pezzi riga per riga
+        if (getComputedStyle(A).display === 'inline' && getComputedStyle(B).display === 'inline') {
+          const cross = (x: DOMRect, y: DOMRect) => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 ? Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) : 0;
+          const px = Math.max(...[...A.getClientRects()].flatMap(x => [...B.getClientRects()].map(y => cross(x, y))));
+          if (px > 2) out.push(`${nm(s)}: ${nm(A)} su ${nm(B)} di ${Math.round(px)} px`);
+          continue;
+        }
         const la = low(A);
         if (la > b.top + 2) out.push(`${nm(s)}: ${nm(A)} su ${nm(B)} di ${Math.round(la - b.top)} px`);
       }
