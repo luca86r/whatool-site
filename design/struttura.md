@@ -42,7 +42,7 @@ Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli ingle
 /en/news/                          Novità (indice)
   /en/news/whatool-2-5/            una pagina per versione, dalla 2.0
 /en/support/                       Supporto e contatti
-/en/privacy/                       Privacy: app + sito, preferenze cookie
+/en/privacy/                       Privacy: app + sito
 /en/legal/                         Note legali: marchi, licenza, crediti
 /en/press/                         Press kit (dopo il lancio, #17)
 /404                               Pagina non trovata, per lingua
@@ -55,7 +55,7 @@ File tecnici, generati: `sitemap-index.xml` con le alternative di lingua, `robot
 ## 3. Navigazione
 
 - **Header:** logo Whatool → home · Guide · FAQ · Support · pulsante «Get Whatool free» (sul desktop porta al badge con il QR, su iPhone all'App Store). News sta nel footer: serve a chi già conosce l'app, non a chi arriva.
-- **Footer:** colonne Guide (gli articoli principali), Help (FAQ, Support), About (News, lucarubin.com), riga legale (Privacy, Legal, preferenze cookie, ©), selettore della lingua. Il ripristino degli acquisti sta nella guida e nella FAQ, non nel footer: come voce isolata non si capisce (#5). Press entra quando c'è il press kit (#17).
+- **Footer:** colonne Guide (gli articoli principali), Help (FAQ, Support), About (News, lucarubin.com), riga legale (Privacy, Legal, ©), selettore della lingua. Il ripristino degli acquisti sta nella guida e nella FAQ, non nel footer: come voce isolata non si capisce (#5). Press entra quando c'è il press kit (#17).
 - **Nessun link verso una pagina che non esiste:** una voce entra nel menu o nel footer con la sua pagina, e la build controlla i link rotti (#5).
 - **Collegamenti trasversali:** ogni articolo rimanda a 2–3 articoli vicini nel percorso (export → open → search); le FAQ rimandano agli articoli; la home ai tre articoli di «Come funziona».
 
@@ -101,7 +101,7 @@ Domande raggruppate (L'app · Privacy · Import · Acquisti), risposte brevi con
 Prima di scrivere (guida e FAQ più consultate) · email `whatool@lucarubin.com` con cosa includere (versione dell'app e di iOS, dispositivo, cosa è successo) · ripristino acquisti · segnalare un problema sui marchi.
 
 ### Privacy
-Due blocchi chiari: **l'app** (cosa tratta, link all'informativa iubenda) e **il sito** (#8), pulsante per le preferenze cookie. Invito ★ dopo il blocco dell'app: ci arriva chi sta valutando l'app (#21). In testa la frase che conta: le chat non lasciano il dispositivo.
+Due blocchi chiari: **l'app** (cosa tratta, link all'informativa iubenda) e **il sito** (#8). Invito ★ dopo il blocco dell'app: ci arriva chi sta valutando l'app (#21). In testa la frase che conta: le chat non lasciano il dispositivo.
 
 ### Note legali
 Marchi (WhatsApp e LINE dei rispettivi titolari, nessuna affiliazione) · licenza del repository · crediti · autore e contatto.
@@ -119,7 +119,7 @@ Messaggio breve · link a home, guida, FAQ · invito ★.
 
 ## 6. Mappa degli inviti all'app
 
-Ogni link all'App Store è `https://apps.apple.com/app/id818579485?pt=<provider>&ct=<token>&mt=8`. Il **token di campagna** (`ct`, massimo 40 caratteri) dice ad App Store Connect da dove è arrivato il download; l'**evento GA4** `app_store_click` lo dice ad Analytics, con i parametri `lang`, `page_type`, `position`.
+Ogni link all'App Store è `https://apps.apple.com/app/apple-store/id818579485?pt=408708&ct=<token>&mt=8`. Il **token di campagna** (`ct`, massimo 30 caratteri, [Apple](https://developer.apple.com/help/app-store-connect/view-app-analytics/manage-campaigns/)) dice ad App Store Connect da dove è arrivato il download; l'**evento GA4** `app_store_click` lo dice ad Analytics, con i parametri `lang`, `page_type`, `position`.
 
 | Dove | `position` | `ct` (esempio in inglese) |
 |---|---|---|
@@ -132,7 +132,7 @@ Ogni link all'App Store è `https://apps.apple.com/app/id818579485?pt=<provider>
 | QR code | `qr` | `en-<page_type>-qr` |
 | Indice guida, FAQ, novità, privacy, 404 | `card` / `close` | `en-<page_type>-close` |
 
-`page_type` ∈ `home`, `guide`, `faq`, `news`, `support`, `privacy`, `404`. Il dettaglio per singolo articolo lo dà GA4 (URL della pagina); il token resta per tipo, per non superare i 40 caratteri. Lo Smart App Banner non accetta un token: i suoi download si distinguono al più come provenienza web, non per posizione.
+`page_type` ∈ `home`, `guide`, `faq`, `news`, `support`, `privacy`, `404`. Il dettaglio per singolo articolo lo dà GA4 (URL della pagina); il token resta per tipo, per non superare i 30 caratteri. Lo Smart App Banner non accetta un token: i suoi download si distinguono al più come provenienza web, non per posizione.
 
 ## 7. Regole di contenuto che la struttura impone
 

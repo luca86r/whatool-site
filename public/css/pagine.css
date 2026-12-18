@@ -89,4 +89,3 @@
   .page-card h3:not(:has(a)) { display: flex; align-items: center; min-height: 44px; }   /* a card without a link: its title on the line of the linked one beside it */
   .site-box { margin-top: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); border: 1px dashed var(--line-strong); }
   .site-box .t-small { color: var(--muted); }
-  .btn-cookie { margin-top: var(--s-5); }

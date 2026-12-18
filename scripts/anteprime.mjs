@@ -3,25 +3,12 @@
 // Messaggi, WhatsApp o un social mostra la pagina com'è oggi, e si rifà da sola a ogni pubblicazione.
 // Gira nella pipeline, dopo npm run build (.github/workflows/pubblica.yml), con il Chromium di Playwright.
 import { chromium } from '@playwright/test';
-import { createServer } from 'node:http';
 import { readFile, readdir, mkdir } from 'node:fs/promises';
-import { join, dirname, extname, relative } from 'node:path';
+import { join, dirname, relative } from 'node:path';
+import { servi } from './servi.mjs';
 
 const DIST = 'dist';
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.xml': 'application/xml' };
-
-// un server statico minimo sulla cartella costruita: /en/faq/ → dist/en/faq/index.html
-const server = createServer(async (req, res) => {
-  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (path.endsWith('/')) path += 'index.html';
-  try {
-    const body = await readFile(join(DIST, path));
-    res.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body);
-  } catch { res.writeHead(404).end(); }
-});
-await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-const base = `http://127.0.0.1:${server.address().port}`;
+const { base, server } = await servi(DIST);
 
 // le pagine: ogni index.html che dichiara un'anteprima (la radice, che rimanda a /en/, non ne ha)
 const pages = [];

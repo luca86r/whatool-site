@@ -1,8 +1,11 @@
 // I dati comuni del sito (#4): indirizzi delle pagine, link all'App Store, catture dell'app.
 import { readFileSync } from 'node:fs';
 
-/** L'App Store, con il token di campagna della posizione (#9): «en-home-hero», «en-404-close»… */
-export const store = (ct: string) => `https://apps.apple.com/app/id818579485?ct=${ct}&mt=8`;
+/**
+ * L'App Store, nella forma dei link di campagna di App Store Connect (#9): `pt` è il provider token dell'account (pubblico),
+ * `ct` il token della posizione, «en-home-hero», «en-404-close»… Apple ammette al massimo 30 caratteri.
+ */
+export const store = (ct: string) => `https://apps.apple.com/app/apple-store/id818579485?pt=408708&ct=${ct}&mt=8`;
 
 /** Gli indirizzi delle pagine, per lingua (docs/percorso.md; design/struttura.md §2). */
 export const PAGES = {

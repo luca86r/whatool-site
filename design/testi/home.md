@@ -5,7 +5,7 @@
 <!-- Le note per Luca stanno nei commenti HTML; il resto è il testo della pagina. Revisione di marketing: design/testi/revisione.md -->
 
 <!-- meta -->
-<!-- title: Exported WhatsApp chat viewer for iPhone and iPad | Whatool -->
+<!-- title: Whatool | Exported WhatsApp chat viewer for iPhone and iPad -->
 <!-- description: Open the chats you export from WhatsApp on iPhone and iPad and search them by word, sender or date. Free, and your chats stay on your device. -->
 
 <!-- 1 · hero -->
@@ -93,4 +93,4 @@ Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent de
 
 [Download on the App Store]
 
-<!-- footer: Guide · FAQ · Support · Restore purchases · News · Press · lucarubin.com · Privacy · Legal · Cookie settings · © 2026 Luca Rubin · WhatsApp and LINE are trademarks of their owners; Whatool is not affiliated with them. -->
+<!-- footer: Guide · FAQ · Support · Restore purchases · News · Press · lucarubin.com · Privacy · Legal · © 2026 Luca Rubin · WhatsApp and LINE are trademarks of their owners; Whatool is not affiliated with them. -->

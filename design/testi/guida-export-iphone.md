@@ -1,6 +1,6 @@
 <!-- Articolo campione della guida, inglese. Modello: design/struttura.md §4 «Articolo della guida». Fatti: design/testi/fatti.md. Revisione: design/testi/revisione.md -->
 <!-- URL: /en/guide/export-whatsapp-chat-iphone/ -->
-<!-- title: How to export a WhatsApp chat on iPhone | Whatool -->
+<!-- title: Whatool | How to export a WhatsApp chat on iPhone -->
 <!-- description: Tap the chat's name, then “Export chat”. The steps on iPhone, with or without media, what the .zip holds, and what to do when the option is missing. -->
 
 <!-- breadcrumb: Guide › Get your chats out of WhatsApp -->

@@ -10,7 +10,7 @@
 <!-- INDICE DELLA GUIDA · /en/guide/ -->
 <!-- ============================================================ -->
 
-<!-- title: Guide to exported WhatsApp chats on iPhone | Whatool -->
+<!-- title: Whatool | Guide to exported WhatsApp chats on iPhone -->
 <!-- description: How to export a WhatsApp or LINE chat on iPhone, open it in Whatool and search it by word, sender or date. Step by step, with the labels WhatsApp shows. -->
 
 # Guide to exported WhatsApp chats on iPhone
@@ -44,7 +44,7 @@ How to get a chat out of WhatsApp, open it on your iPhone or iPad and find the m
 <!-- FAQ · /en/faq/ -->
 <!-- ============================================================ -->
 
-<!-- title: Whatool FAQ: exported WhatsApp chats on iPhone and iPad -->
+<!-- title: Whatool | FAQ: exported WhatsApp chats on iPhone and iPad -->
 <!-- description: Answers about Whatool: privacy, importing a WhatsApp export, photos and voice notes, the iCloud backup, the free version and restoring purchases. -->
 <!-- Dati strutturati FAQPage con le stesse domande e risposte. Ogni «→» è un link all'articolo indicato. -->
 
@@ -121,7 +121,7 @@ Open Whatool, tap Settings (the gear in “Your Chats”), then “Additional fe
 <!-- NOVITÀ, INDICE · /en/news/ -->
 <!-- ============================================================ -->
 
-<!-- title: What's new in Whatool | Release notes -->
+<!-- title: Whatool | What's new: release notes -->
 <!-- description: Every version of Whatool since its return in 2026, newest first: search rebuilt, Dark Mode, seven new languages, faster imports. -->
 <!-- Si scrive il mese: il giorno esatto di uscita non è nei dati letti (fatti.md, «Versioni dalla 2.0»). Le righe vengono dalla prima frase del «What's New» di ogni versione. -->
 
@@ -176,7 +176,7 @@ Getting started is easier, and the files you receive are finally in order.
 <!-- SUPPORTO · /en/support/ -->
 <!-- ============================================================ -->
 
-<!-- title: Whatool support | Help with exported WhatsApp chats -->
+<!-- title: Whatool | Support: help with exported WhatsApp chats -->
 <!-- description: Get help with Whatool on iPhone and iPad: guides to try first, how to report a problem, and how to restore your purchases. -->
 <!-- Qui la voce usa «we» (fatti.md, «Voce»). Nessun tempo di risposta promesso: non è un fatto. -->
 
@@ -210,8 +210,8 @@ On a new iPhone or iPad, or after reinstalling Whatool, open the app and tap Set
 <!-- PRIVACY · /en/privacy/ -->
 <!-- ============================================================ -->
 
-<!-- title: Whatool privacy: your chats stay on your device -->
-<!-- description: Whatool reads and stores your WhatsApp chats on your iPhone or iPad and sends none of them to a server. What the app and this site collect, and your choices. -->
+<!-- title: Whatool | Privacy: your chats stay on your device -->
+<!-- description: Whatool reads and stores your WhatsApp chats on your iPhone or iPad and sends none of them to a server. What the app collects, and your choices. -->
 
 # Your chats stay on your device
 
@@ -236,18 +236,18 @@ Read and search your exported chats on iPhone and iPad. Your chats are never sen
 
 ## The Whatool website
 
-<!-- PROVVISORIO: dipende da #7 (Analytics) e #8 (informativa del sito). Testo da confermare quando sono decise. -->
-This site counts visits and clicks on the App Store button with Google Analytics, only if you agree in the cookie banner. You can change your choice at any time.
+<!-- Riscritto il 18-12-2026: nessuna statistica e nessun cookie (#7). L'informativa completa del sito è la #8. -->
+This website sets no cookies and runs no analytics, so there is no cookie banner.
 
-[Cookie settings]
-<!-- È il pulsante che riapre le preferenze, non un link. -->
+GitHub hosts it, and logs and stores visitors’ IP addresses for security. App Store buttons carry the name of their page and position, so Apple can show the developer how many downloads each one brings. The link carries nothing about you.
+
 <!-- Nota per #4: i caratteri (Manrope, JetBrains Mono) vanno serviti dal sito, non da Google Fonts, così la pagina non chiama Google prima del consenso. -->
 
 <!-- ============================================================ -->
 <!-- NOTE LEGALI · /en/legal/ -->
 <!-- ============================================================ -->
 
-<!-- title: Legal notes | Whatool -->
+<!-- title: Whatool | Legal notes -->
 <!-- description: Trademarks, license and credits for the Whatool website. -->
 
 # Legal notes for the Whatool chat app
@@ -282,7 +282,7 @@ Whatool and this website are made by Luca Rubin, an independent developer. Conta
 <!-- 404 -->
 <!-- ============================================================ -->
 
-<!-- title: Page not found | Whatool -->
+<!-- title: Whatool | Page not found -->
 
 # Page not found: try the Whatool chat guide
 
