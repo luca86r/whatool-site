@@ -4,6 +4,7 @@
 import Base from '../../../layouts/Base.astro';
 import Btn from '../../../components/Btn.astro';
 import StoreCard from '../../../components/StoreCard.astro';
+import Qr from '../../../components/Qr.astro';
 import { versioni } from '../../../lib/versioni';
 import { PAGES, store, versionPath } from '../../../lib/site';
 
@@ -37,7 +38,7 @@ const notes = (entry.rendered?.html ?? '').replace('<ul>', '<ul class="notes">')
           <div class="n-aside__card">
             <StoreCard />
             <Btn ct="en-news-aside" />
-            <div class="hero__qr"><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="96" height="96"><p class="t-small">Scan with your iPhone or iPad camera</p></div>
+            <div class="hero__qr"><Qr /><p class="t-small">Scan with your iPhone or iPad camera</p></div>
           </div>
         </aside>
       </div>

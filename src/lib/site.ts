@@ -20,6 +20,13 @@ export const PAGES = {
 } as const;
 export type PageKey = keyof typeof PAGES;
 
+/** Il token di campagna del codice QR di una pagina (#9): /en/guide/… → en-guide-qr, /en/ → en-home-qr, /404 → en-404-qr. */
+export const QR_PAGES = ['home', 'guide', 'faq', 'news', 'support', 'privacy', 'legal', '404'] as const;
+export const qrToken = (pathname: string) => {
+  const [lang, section = 'home'] = pathname.split('/').filter(Boolean);
+  return lang.startsWith('404') ? 'en-404-qr' : `${lang}-${section}-qr`;
+};
+
 /** L'indirizzo della pagina di una versione: 2.5 → /en/news/whatool-2-5/ */
 export const versionPath = (v: string) => `/en/news/whatool-${v.replace('.', '-')}/`;
 

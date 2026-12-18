@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Device from '../../components/Device.astro';
 import Crop from '../../components/Crop.astro';
 import Btn from '../../components/Btn.astro';
+import Qr from '../../components/Qr.astro';
 import { PAGES } from '../../lib/site';
 const PAGE_CSS = `
   @media (max-width: 639px) {
@@ -36,7 +37,7 @@ const PAGE_CSS = `
         <p class="hero__lead">Whatool opens the chats you export from WhatsApp and lets you search them on iPhone and iPad. Short answers below, with a link to the guide where there’s more to say.</p>
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="btn-row"><Btn ct="en-faq-hero" /></div>
-        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><img src="/comune/qr-app-store-guide.svg" alt="QR code for Whatool on the App Store" width="80" height="80"></div>
+        <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><Qr /></div>
       </div>
       <div class="hero__art span-6 start-7 art-solo" role="img" aria-label="Whatool on iPhone in dark mode: the Family chat open, read on the phone">
         <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="chat" eager /></div>
