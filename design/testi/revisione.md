@@ -282,3 +282,24 @@ Testi in `design/testi/guida.md`. Due revisori indipendenti, nessuno dei due con
 Un terzo revisore indipendente, di marketing ed esattezza insieme. **Esito: pronti, nessuna osservazione bloccante**, undici consigliate.
 - **Accolte dieci**: “Limit reached” compare anche unendo più di due chat; il calendario comincia dal primo messaggio dell'export, non della chat; il filtro per anno si apre sull'ultimo messaggio, e si scorre in su; “Done” dove mancava; «In Whatool» prima di “Try the sample chat”; via gli acquisti dai collegati dell'articolo 7; quattro frasi più naturali.
 - **Respinta una**: togliere «use LINE’s own backup». La fonte c'è, è la stessa pagina di LINE, ed è stata aggiunta alla scheda dei fatti.
+
+### Revisione di design degli articoli (18-12-2026, PR #49)
+Un revisore indipendente, sulle foto delle pagine vere a 1440, 768 e 390 px. **Esito: pronte con correzioni**, diciassette osservazioni, due bloccanti.
+
+**Accolte:**
+1. *(bloccante)* **LINE**: la card mostrava l'elenco con la testata «WhatsApp Messenger». Ora c'è una chat aperta, che non nomina nessuna app.
+2. *(bloccante)* **Cerca per data**: la figura era tagliata prima degli anni e di “From” e “To”. Ora è il ritaglio `filtri`, nuovo, che li mostra tutti.
+3. **Passi su iPhone** a 17 px: erano a 15, più piccoli del testo intorno, per due regole del vecchio modello.
+4. **Vecchi messaggi**: il ritaglio dei filtri subito dopo i passi; via il doppione di «beach»; nell'hero i risultati arancioni davanti ai filtri.
+5. **Risoluzione dei problemi**: in testa l'indice «Find what you see», raggiunto dal secondo pulsante anche su iPhone; sezioni più vicine.
+6. **Foglio di condivisione** ritagliato negli articoli «open» ed export: a telefono intero «Import to Whatool» non si leggeva.
+7. **Export, hero**: via «at step 5», che non tornava con la numerazione della cattura accanto.
+8. **Acquisti**: niente barra fissa né scheda del download per chi ha già l'app; a lato l'indice della pagina.
+9. **Indice della guida**, sotto i 1024 px: nel riquadro verticale il telefono intero, non il ritaglio (#38). Una freccia sulle righe senza immagine, descrizioni tutte uguali.
+10. **Articoli collegati**: su iPhone righe compatte; una cattura già vista nella pagina lascia il posto a un'altra, dove c'è.
+11. **Scheda a lato** senza il vuoto sopra l'icona; **briciole** più facili da toccare, con il gruppo che porta alla sua sezione; elenchi annunciati come tali da VoiceOver.
+
+**Rinviate:**
+- **Pulsante pausa sui video**: riguarda tutto il sito ed è una scelta visiva (#50).
+- **Etichetta sulla riga delle lingue**: con il selettore di lingua (#3).
+- **Acquisti, la cattura dell'hero con «Ads removed»**: serve una cattura delle impostazioni senza acquisti, dal progetto dell'app. Lo stesso per una chat di LINE importata.

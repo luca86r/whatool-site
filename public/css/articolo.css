@@ -36,3 +36,26 @@
   .n-read code { overflow-wrap: anywhere; }
   .n-cropfig { margin-top: var(--s-6); }
   .art-solo > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); }   /* una cattura sola nell'hero: al centro, come nelle altre pagine */
+  /* dopo la revisione di design (#11) */
+  @media (max-width: 639px) { .n-read .steps, .n-read .n-list { font-size: 17px; line-height: 1.5; } .n-read .steps { gap: var(--s-4); } }
+  .n-aside .store-card { margin-top: 0; padding: 0; background: none; gap: var(--s-4); }   /* la scheda a lato ha già il suo margine */
+  .n-aside .store-card img { width: 72px; height: 72px; border-radius: 17px; }
+  .crumbs a { display: inline-block; padding-block: 4px; } @media (max-width: 639px) { .crumbs a { padding-block: 12px; } .crumbs { margin-block: -12px 0; } }
+  /* l'indice dell'articolo: in testa alla colonna dove si cerca un messaggio, a lato dove chi legge ha già l'app */
+  .n-toc__title { font-size: var(--t-card); font-weight: 600; color: var(--ink); }
+  .n-toc ul { margin-top: var(--s-3); display: grid; }
+  .n-toc li + li { border-top: 1px solid var(--line); }
+  .n-toc li a { display: flex; align-items: center; min-height: 44px; padding-block: 8px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+  .n-toc li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .n-read .n-toc { padding: var(--s-5) var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); scroll-margin-top: calc(var(--nav-h, 72px) + var(--s-5)); }
+  .n-toc + h2 { margin-top: var(--s-9); }
+  .n-article--index .n-read > h2 { margin-top: var(--s-9); }
+  @media (max-width: 639px) { .n-article--index .n-read > h2 { margin-top: var(--s-8); } .n-read .n-toc { padding: var(--s-4) var(--s-5); } .hero.hero--jump .btn--secondary { display: inline-flex; } }
+  /* gli articoli collegati su iPhone: righe compatte, miniatura e titolo */
+  @media (max-width: 639px) {
+    #related .grid { row-gap: var(--s-4); }
+    #related .grid > .card.card--open { grid-column: 1 / -1; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--s-4); align-items: center; padding: 0; }
+    #related .grid > .card.card--open > .panel { --p-h: 96px; height: 96px; min-height: 0; max-height: 96px; margin: 0; padding: 0; border-radius: var(--r-md); }
+    #related .rel-dev { --stage-top: 12px; } #related .rel-dev .device { --dev-w: 72px; }
+    #related .grid > .card.card--open > h3 { margin: 0; }
+  }

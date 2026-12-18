@@ -9,7 +9,7 @@
 
 Open the chat in WhatsApp, tap its name at the top, scroll down and tap “Export chat”. Choose whether to include media, then pick where the file goes.
 
-Want to read and search the chat on your iPhone? [Install Whatool first], and “Import to Whatool” appears in the share sheet at step 5.
+Want to read and search the chat on your iPhone? [Install Whatool first], and “Import to Whatool” appears in the share sheet.
 
 ## Export a chat, step by step
 

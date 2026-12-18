@@ -1,0 +1,9 @@
+---
+// I titoli dell'articolo come link (#11): chi ha un messaggio davanti trova il suo senza scorrere.
+interface Props { title: string; headings: { depth: number; slug: string; text: string }[]; id?: string }
+const { title, headings, id } = Astro.props;
+---
+<nav class="n-toc" id={id} aria-label={title}>
+  <p class="n-toc__title">{title}</p>
+  <ul role="list">{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+</nav>
