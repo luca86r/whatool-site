@@ -30,8 +30,9 @@
   }
   @media (max-width: 639px) { .n-fig { height: 400px; } .n-fig .device { --dev-w: 240px; } .n-open { padding: var(--s-5); grid-template-columns: minmax(0, 1fr); } .n-open .btn { white-space: normal; max-width: 100%; } .n-open__dev .device { --dev-w: min(240px, calc(100vw - 96px)); } }   /* a 320 px il pulsante su una riga e il video a 240 px uscivano dalla scheda */
   /* gli articoli in MDX (#11): elenchi puntati, dettagli ritagliati, link nei passi */
-  .n-read .n-list { margin: var(--s-5) 0 0; padding-left: 1.25em; display: grid; gap: var(--s-3); font-size: var(--t-lead); line-height: 1.6; color: var(--muted); }
+  .n-read .n-list { margin: var(--s-5) 0 0; padding-left: 1.25em; list-style: disc; display: grid; gap: var(--s-3); font-size: var(--t-lead); line-height: 1.6; color: var(--muted); }
   .n-read .n-list li::marker { color: var(--accent); }
   .n-read .n-list strong, .n-read > p strong { color: var(--ink); font-weight: 500; }
   .n-read code { overflow-wrap: anywhere; }
   .n-cropfig { margin-top: var(--s-6); }
+  .art-solo > .ly-piece--main.phone-piece { left: 50%; transform: translateX(-50%); }   /* una cattura sola nell'hero: al centro, come nelle altre pagine */
