@@ -50,7 +50,7 @@
   .n-read .n-toc { padding: var(--s-5) var(--s-6); border-radius: var(--radius-lg, 24px); background: var(--p-surface); scroll-margin-top: calc(var(--nav-h, 72px) + var(--s-5)); }
   .n-toc + h2 { margin-top: var(--s-9); }
   .n-article--index .n-read > h2 { margin-top: var(--s-9); }
-  @media (max-width: 639px) { .n-article--index .n-read > h2 { margin-top: var(--s-8); } .n-read .n-toc { padding: var(--s-4) var(--s-5); } .hero.hero--jump .btn--secondary { display: inline-flex; } }
+  @media (max-width: 639px) { .n-article--index .n-read > h2 { margin-top: var(--s-8); } .n-read .n-toc { padding: var(--s-4) var(--s-5); } .hero.hero--jump .btn--secondary { display: inline-flex; text-decoration: none; } }
   /* gli articoli collegati su iPhone: righe compatte, miniatura e titolo */
   @media (max-width: 639px) {
     #related .grid { row-gap: var(--s-4); }

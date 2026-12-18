@@ -99,5 +99,5 @@
   .row-card h3::after, #help .faq-list h3::after { content: "\2192"; content: "\2192" / ""; color: var(--accent); flex: none; }
   #help .faq-list p { font-size: inherit; color: var(--muted); }
   /* l'export nell'indice: in un riquadro largo il dettaglio, in uno verticale il dispositivo intero (docs/percorso.md, #38) */
-  #a-export .stage-device { display: none; }
-  @media (max-width: 1023px) { #a-export .panel > .n-crop { display: none; } #a-export .stage-device { display: block; } }
+  @media (min-width: 1024px) { #a-export .stage-device { display: none; } }
+  @media (max-width: 1023px) { #a-export .panel > .n-crop { display: none; } }
