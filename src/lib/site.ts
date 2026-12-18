@@ -11,7 +11,6 @@ export const store = (ct: string) => `https://apps.apple.com/app/apple-store/id8
 export const PAGES = {
   home: '/en/',
   guide: '/en/guide/',
-  article: '/en/guide/export-whatsapp-chat-iphone/',
   faq: '/en/faq/',
   news: '/en/news/',
   support: '/en/support/',
@@ -19,6 +18,25 @@ export const PAGES = {
   legal: '/en/legal/',
 } as const;
 export type PageKey = keyof typeof PAGES;
+
+/**
+ * Gli articoli della guida (#11): il nome del file in src/content/guida/<lingua>/ e lo slug di ogni lingua, nell'ordine
+ * della guida (design/struttura.md §2). Una lingua nuova aggiunge qui i suoi slug tradotti.
+ */
+export const GUIDES = {
+  export: 'export-whatsapp-chat-iphone',
+  line: 'export-line-chat',
+  open: 'open-exported-whatsapp-chat',
+  search: 'search-whatsapp-chat',
+  old: 'find-old-whatsapp-messages',
+  merge: 'merge-whatsapp-chats',
+  purchases: 'remove-ads-and-restore-purchases',
+  help: 'troubleshooting',
+} as const;
+export type GuideKey = keyof typeof GUIDES;
+export const guidePath = (key: GuideKey) => `/en/guide/${GUIDES[key]}/`;
+/** Il token di campagna di un articolo: uno solo per tutta la pagina, così App Store Connect dice quale articolo porta download. */
+export const guideToken = (key: GuideKey) => `en-guide-${key}`;
 
 /** Il token di campagna del codice QR di una pagina (#9): /en/guide/… → en-guide-qr, /en/ → en-home-qr, /404 → en-404-qr. */
 export const QR_PAGES = ['home', 'guide', 'faq', 'news', 'support', 'privacy', 'legal', '404'] as const;

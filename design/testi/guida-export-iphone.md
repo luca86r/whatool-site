@@ -3,7 +3,7 @@
 <!-- title: Whatool | How to export a WhatsApp chat on iPhone -->
 <!-- description: Tap the chat's name, then “Export chat”. The steps on iPhone, with or without media, what the .zip holds, and what to do when the option is missing. -->
 
-<!-- breadcrumb: Guide › Get your chats out of WhatsApp -->
+<!-- breadcrumb: Guide › Export your WhatsApp and LINE chats -->
 
 # How to export a WhatsApp chat on iPhone
 

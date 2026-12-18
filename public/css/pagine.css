@@ -89,3 +89,8 @@
   .page-card h3:not(:has(a)) { display: flex; align-items: center; min-height: 44px; }   /* a card without a link: its title on the line of the linked one beside it */
   .site-box { margin-top: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); border: 1px dashed var(--line-strong); }
   .site-box .t-small { color: var(--muted); }
+  /* l'indice della guida: ogni scheda porta al suo articolo (#11), anche le righe accanto alla scheda grande e quelle di aiuto */
+  .row-card, #help .faq-list > div { position: relative; }
+  .big-card h3 a, .row-card h3 a, #help .faq-list h3 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .big-card h3 a::after, .row-card h3 a::after, #help .faq-list h3 a::after { content: ""; position: absolute; inset: 0; }
+  .row-card h3 a:hover, #help .faq-list h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }

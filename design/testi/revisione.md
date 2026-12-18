@@ -264,7 +264,7 @@ Testi in `design/testi/guida.md`. Due revisori indipendenti, nessuno dei due con
 6. **Articolo 7**: un file alla volta; “Partly imported” anche per un import fermato, e la chat nuova si aggiunge alla prima; l'indirizzo email per chi non usa Mail.
 
 ### Accolte in parte
-- **Risposta breve del 2 che parte dalla ricerca di WhatsApp**: non c'è una fonte ufficiale leggibile. La risposta breve parla solo di Whatool; la sezione su WhatsApp resta segnata «da confermare» ed esce se Luca non conferma.
+- **Risposta breve del 2 che parte dalla ricerca di WhatsApp**: non c'è una fonte ufficiale leggibile. La risposta breve parla solo di Whatool; la sezione su WhatsApp dice solo ciò che Luca ha confermato (18-12-2026): cerca una parola e porta a una data scelta, senza etichette.
 - **«Primi messaggi» con l'anno più vecchio**: l'elenco si apre sull'ultimo messaggio del periodo, quindi l'anno non basta. Si usa il primo giorno del calendario.
 - **“Limit reached” nell'articolo 7**: una riga con il link al 6, senza numeri né acquisti.
 
@@ -273,6 +273,12 @@ Testi in `design/testi/guida.md`. Due revisori indipendenti, nessuno dei due con
 - **Spiegare che con un filtro attivo le frecce non ci sono**: chi filtra vede già solo i risultati.
 - **“Restore purchases” accanto a “Restore”**: la 3.0 non è pubblicata; l'etichetta si ricontrolla con le catture, come da percorso.
 
-### Per Luca
-- La ricerca con il calendario dentro WhatsApp su iPhone (articolo 2).
-- Il gruppo «Get your chats out of WhatsApp» contiene anche LINE: proposta «Export your WhatsApp and LINE chats».
+### Decisioni di Luca (18-12-2026)
+- Il gruppo «Get your chats out of WhatsApp» diventa **«Export your WhatsApp and LINE chats»**.
+- WhatsApp non cerca con un calendario: porta soltanto la chat alla data scelta.
+- I testi riveduti dal revisore sono approvati; con un dubbio si rifà la revisione.
+
+### Secondo giro, sul testo riscritto (18-12-2026)
+Un terzo revisore indipendente, di marketing ed esattezza insieme. **Esito: pronti, nessuna osservazione bloccante**, undici consigliate.
+- **Accolte dieci**: “Limit reached” compare anche unendo più di due chat; il calendario comincia dal primo messaggio dell'export, non della chat; il filtro per anno si apre sull'ultimo messaggio, e si scorre in su; “Done” dove mancava; «In Whatool» prima di “Try the sample chat”; via gli acquisti dai collegati dell'articolo 7; quattro frasi più naturali.
+- **Respinta una**: togliere «use LINE’s own backup». La fonte c'è, è la stessa pagina di LINE, ed è stata aggiunta alla scheda dei fatti.

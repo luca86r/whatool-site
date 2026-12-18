@@ -15,6 +15,8 @@ interface Props {
   ogType?: 'website' | 'article';
   /** Il nome della posizione nei token di campagna: «home» → en-home-header, en-home-sticky… */
   ct: string;
+  /** Un token solo per tutta la pagina, al posto di quelli per posizione: gli articoli della guida (#9, #11). */
+  campaign?: string;
   /** La voce della barra di navigazione da segnare come pagina corrente. */
   here?: PageKey;
   /** I fogli del sito fra la base e la regia, in ordine: «pagine», «articolo», «home»… */
@@ -32,7 +34,7 @@ interface Props {
   /** Le briciole visibili sopra il titolo, la pagina stessa per ultima: [nome, percorso]. Diventano anche BreadcrumbList (#6). */
   crumbs?: [string, string][];
 }
-const { title, desc, ogTitle = title, ogDesc = desc, ogType = 'website', ct, here, css = [], cssEnd = [], alternate = false, pageCss, close, noindex = false, crumbs } = Astro.props;
+const { title, desc, ogTitle = title, ogDesc = desc, ogType = 'website', ct, campaign, here, css = [], cssEnd = [], alternate = false, pageCss, close, noindex = false, crumbs } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // l'anteprima di ogni pagina è la foto del suo primo schermo, 1200 x 630: la fa scripts/anteprime.mjs alla pubblicazione (#6)
 const share = new URL(`/anteprime/${Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'home'}.jpg`, Astro.site).href;
@@ -97,13 +99,13 @@ const breadcrumbs = crumbs && {
 <link rel="modulepreload" href="/assets/moments/marquee-row/moment.js">
 </head>
 <body>
-<Nav ct={ct} here={here} />
+<Nav ct={campaign ?? `en-${ct}-header`} here={here} />
 <main id="top">
 <slot />
 </main>
-<Footer ct={ct} title={close.title} line={close.line}><slot name="close" /></Footer>
+<Footer ct={campaign ?? `en-${ct}-close`} title={close.title} line={close.line}><slot name="close" /></Footer>
 <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href={store(`en-${ct}-sticky`)}>Get Whatool free</a>
+  <a class="btn btn--primary" href={store(campaign ?? `en-${ct}-sticky`)}>Get Whatool free</a>
 </nav>
 <script is:inline type="module" src="/assets/system.js"></script>
 <script is:inline type="module" src="/assets/motion/motion.js"></script>

@@ -10,7 +10,7 @@
 
 ## How to open an exported WhatsApp chat on iPhone
 
-Install Whatool, share the `.zip` file to it and tap “Import to Whatool”. You read the export as a chat again, with bubbles, senders and dates, and you can search it. There’s nothing to unzip, and the chat stays on your device.
+Install Whatool, share the `.zip` file and tap “Import to Whatool”. You read the export as a chat again, with bubbles, senders and dates, and you can search it. There’s nothing to unzip, and the chat stays on your device.
 
 ### Open an export saved in Files
 
@@ -76,7 +76,7 @@ Export the chat, open it in Whatool and type a word. Then narrow it down by send
 
 1. [Export the chat from WhatsApp] and [open it in Whatool].
 2. Tap the search field under the chat’s name, type a word and tap Search.
-3. Whatool goes to the newest match and highlights them all in orange. Use the arrows to move to older or newer ones, or tap “Only the results” to hide the rest.
+3. Whatool highlights every match in orange and takes you to the newest one. Use the arrows to move to older or newer ones, or tap “Only the results” to hide the rest.
 
 ### Search by sender
 
@@ -84,7 +84,7 @@ Tap the Filters button, the circle with three lines next to the search field. Un
 
 ### Search by date
 
-In Filters, under “Period”, tap a year, or set “From” and “To” in the calendar. A dot marks the days that have messages. For a single day, choose the same date in “From” and “To”.
+In Filters, under “Period”, tap a year, or set “From” and “To” in the calendar. A dot marks the days that have messages. For a single day, choose the same date in “From” and “To”. Then tap “Done”.
 
 ### Combine them
 
@@ -93,16 +93,15 @@ Type “beach”, choose Mom and tap 2024: you see every message Mom sent that y
 <!-- card dell'app -->
 ### Find it in your own chat
 
-Whatool searches years of messages on your iPhone or iPad, even with no connection. No export yet? Tap “Try the sample chat” and search it right away.
+Whatool searches years of messages on your iPhone or iPad, even with no connection. No export yet? In Whatool, tap “Try the sample chat” and search it right away.
 
 Free on the App Store · the chat stays on your device
 
 [Download on the App Store]
 
-<!-- DA CONFERMARE: verifica di Luca sul suo iPhone; senza conferma la sezione esce -->
-### What WhatsApp’s own search can do
+### What WhatsApp itself can do
 
-To find a word or go to one day, WhatsApp may be enough: open the chat, tap its name, then “Search”. The calendar button takes you to the day you pick. For one person’s messages, a whole year or the time between two dates, use Whatool.
+WhatsApp can search for a word and take you to a date you choose. To see only what one person wrote, a whole year, or the time between two dates, open the chat in Whatool.
 
 ### Search all your chats at once
 
@@ -145,13 +144,13 @@ You don’t have to scroll back through years. Export the chat, open it in Whato
 
 1. [Export the chat from WhatsApp] and [open it in Whatool].
 2. Tap the Filters button, the circle with three lines next to the search field.
-3. Under “Period”, tap the year, then “Done”. Whatool shows that year, starting from its last message.
+3. Under “Period”, tap the year, then “Done”. Whatool shows only that year and opens at its last message. Scroll up for the earlier ones.
 
 If you know the days, set “From” and “To” instead.
 
 ### Read the first messages of a chat
 
-The calendar in Filters begins on the day the chat began. Choose that day in both “From” and “To”, and you’re back at the first messages.
+The calendar in Filters begins on the day of the first message in your export. Choose that day in both “From” and “To”, then tap “Done”: you’re back at the first messages.
 
 ### When you only remember a word
 
@@ -191,7 +190,7 @@ Find the message you remember. Free for iPhone and iPad, and your chats stay on 
 
 <!-- URL: /en/guide/merge-whatsapp-chats/ -->
 <!-- title: Whatool | How to merge WhatsApp chats on iPhone -->
-<!-- description: Put two WhatsApp chats on one timeline and read them in the order they happened. How MERGE works in Whatool, step by step, on iPhone and iPad. -->
+<!-- description: Put two WhatsApp chats on one timeline and read every message in order. How MERGE works in Whatool, step by step, on iPhone and iPad. -->
 <!-- breadcrumb: Guide › Read and search your chats -->
 
 ## How to merge WhatsApp chats on iPhone
@@ -247,7 +246,7 @@ Read your chats on one timeline. Free for iPhone and iPad, and your chats stay o
 <!-- URL: /en/guide/export-line-chat/ -->
 <!-- title: Whatool | How to export a LINE chat on iPhone -->
 <!-- description: Save a LINE chat as a text file from your iPhone: open the chat’s menu, then Settings, then “Export chat history”. Then read it and search it in Whatool. -->
-<!-- breadcrumb: Guide › Export your WhatsApp and LINE chats (il gruppo oggi si chiama «Get your chats out of WhatsApp»: domanda per Luca) -->
+<!-- breadcrumb: Guide › Export your WhatsApp and LINE chats -->
 
 ## How to export a LINE chat on iPhone
 
@@ -323,7 +322,9 @@ Whatool is free to use. Each purchase is paid once, with no subscription. In Set
 
 ### When Whatool says “Limit reached”
 
-The free version already holds 3 chats, and the sample chat counts as one. Remove the limit, and the chat that was waiting is imported by itself. You can also delete a chat to make room.
+When you import a chat, it means you’ve reached the 3 chats the free version holds. The sample chat counts as one. Remove the limit, or delete a chat to make room, and the chat that was waiting is imported by itself.
+
+When you merge, it means you’ve chosen more than two chats: the free version merges two at a time.
 
 ### Restore your purchases
 
@@ -397,7 +398,7 @@ Whatool kept the messages it read before something went wrong, or before you sto
 
 ### “Limit reached”
 
-There’s no room for another chat yet. [How to make room for more chats]
+If you see this when you import a chat, there’s no room for another one yet. [How to make room for more chats]
 
 ### Photos and videos don’t appear
 
@@ -415,7 +416,7 @@ In Whatool, open Settings and tap “Bug report”: the email already has your i
 
 - [Open an exported WhatsApp chat]
 - [Export a WhatsApp chat on iPhone]
-- [Remove ads and restore purchases]
+- [Search a WhatsApp chat by word, sender or date]
 
 <!-- chiusura -->
 Open your exported chat on iPhone and iPad. Free, and the chat stays on your device.

@@ -21,4 +21,29 @@ const versioni = defineCollection({
   }),
 });
 
-export const collections = { versioni };
+/** Gli articoli della guida (#11): un file per articolo e per lingua. Il testo è MDX, con i componenti di src/components/guida. */
+const guida = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/guida' }),
+  schema: z.object({
+    group: z.string(),
+    title: z.string(),
+    description: z.string(),
+    h1: z.string(),
+    /** La risposta breve sotto il titolo. */
+    lead: z.string(),
+    /** L'invito a installare prima di cominciare: il testo fra parentesi quadre è il link all'App Store. */
+    install: z.string().optional(),
+    /** Il secondo pulsante: etichetta e ancora. */
+    jump: z.tuple([z.string(), z.string()]),
+    /** Falso dove chi legge ha già l'app: il pulsante dell'App Store lascia il posto al secondo. */
+    heroStore: z.boolean().default(true),
+    /** Le catture dell'hero: la principale, quella davanti, e che cosa mostrano. */
+    main: z.string(),
+    note: z.string().optional(),
+    label: z.string(),
+    related: z.array(z.tuple([z.enum(['export', 'line', 'open', 'search', 'old', 'merge', 'purchases', 'help']), z.string()])),
+    close: z.object({ title: z.string(), line: z.string() }),
+  }),
+});
+
+export const collections = { versioni, guida };
