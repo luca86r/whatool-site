@@ -121,6 +121,8 @@ Messaggio breve · link a home, guida, FAQ · invito ★.
 
 Ogni link all'App Store è `https://apps.apple.com/app/id818579485?pt=<provider>&ct=<token>&mt=8`. Il **token di campagna** (`ct`, massimo 40 caratteri) dice ad App Store Connect da dove è arrivato il download; l'**evento GA4** `app_store_click` lo dice ad Analytics, con i parametri `lang`, `page_type`, `position`.
 
+> Dal 18-12-2026 (#7) il sito non raccoglie statistiche: l'evento GA4 non è attivo. Vale solo il token di campagna.
+
 | Dove | `position` | `ct` (esempio in inglese) |
 |---|---|---|
 | Home, hero | `hero` | `en-home-hero` |
