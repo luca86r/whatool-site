@@ -37,6 +37,8 @@
      searched on top and the Filters sheet below (#38: a vertical frame, the screen as the picture) */
   :is(#privacy, #search) .n-art { justify-content: flex-end; }
   .n-card-cta { margin-top: var(--s-5); }
+  /* in colonna, le domande si staccano dal pulsante */
+  @media (max-width: 1023px) { #faq .faq { margin-top: var(--s-6); } }
   /* on a phone the hero shows one iPhone: the search across all chats, now the main piece of the fan */
   @media (max-width: 1023px) { .hero__art--fan > .ly-piece.fan__side--r { display: none; }
     .hero__art--fan > .ly-piece.fan__main { display: block; left: 50%; right: auto; top: var(--s-5); width: 66%; margin-left: 0; transform: translateX(-50%); } }

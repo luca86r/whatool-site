@@ -60,7 +60,7 @@ for (const p of pages) {
       if (url.includes('apps.apple.com') && !new RegExp(`\\?pt=408708&(amp;|#38;)?ct=${lang}-[a-z0-9-]{1,27}&`).test(url)) errors.push(`${where}: link all'App Store senza i suoi token: ${url}`);
       continue;
     }
-    const [path, hash] = url.split('#');
+    const [path, rawHash] = url.split('#'), hash = rawHash && decodeURIComponent(rawHash);   // gli id accentati («límite») arrivano codificati
     if (!path) {
       if (hash && hash !== 'top' && !own.includes(hash)) errors.push(`${where}: ancora assente: #${hash}`);
       continue;

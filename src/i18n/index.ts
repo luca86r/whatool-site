@@ -2,8 +2,11 @@
 // e lo stesso tipo, quindi un testo che manca ferma `npm run check`. Gli articoli della guida stanno in src/content/guida/.
 import { guidePath, pagePath, whichPage, type GuideKey, type Lang, type Section } from '../lib/site';
 import { en, type Strings, type To } from './en';
+import { es } from './es';
+import { it } from './it';
+import { pt } from './pt';
 
-export const STRINGS: Record<Lang, Strings> = { en };
+export const STRINGS: Record<Lang, Strings> = { en, es, it, pt };
 
 /** La lingua di una pagina e i suoi testi, dal suo indirizzo: `const { lang, t } = locale(Astro.url.pathname)`. */
 export const locale = (pathname: string) => {
