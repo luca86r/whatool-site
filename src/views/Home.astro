@@ -121,7 +121,7 @@ const [before, hit, after] = parts(h.search.p);
           <StoreCard />
           <p class="n-card-cta"><Btn ct={`${lang}-home-faq`} /></p>
         </div>
-        <div class="faq span-6 start-7"><div class="faq__item"><h3>Is my chat private?</h3><p>Yes. Whatool reads and stores it on your iPhone or iPad and sends none of it to a server.</p></div><div class="faq__item"><h3>Can I try it before exporting anything?</h3><p>Yes. Open the sample chat in the app and search it right away.</p></div><div class="faq__item"><h3>Can I open a chat I exported years ago?</h3><p>Yes. Whatool opens today’s .zip exports and older .txt files, from the share sheet, Files or iCloud Drive.</p></div><div class="faq__item"><h3>Is Whatool made by WhatsApp?</h3><p>No. Whatool is an independent app by Luca Rubin, on the App Store since 2014, and is not affiliated with WhatsApp.</p></div></div>
+        <div class="faq span-6 start-7">{h.faq.list.map(({ q, a }) => <div class="faq__item"><h3>{q}</h3><p>{a}</p></div>)}</div>
       </div>
     </div>
   </section>
