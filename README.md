@@ -17,6 +17,7 @@ npm run check      # controlla tipi e componenti
 Dove stanno le cose:
 
 - `src/pages/en/`: le pagine in inglese, una per indirizzo (`/en/`, `/en/guide/`, `/en/faq/`…);
+- `src/content/guida/<lingua>/`: un articolo della guida per file, in MDX. Lo impagina `src/pages/en/guide/[slug].astro`, con i componenti di `src/components/guida/` (la card dell'app, le figure, i passi). Gli slug stanno in `src/lib/site.ts`, `GUIDES`; i link fra articoli si scrivono `guide:<articolo>`, quello all'App Store `store:`;
 - `src/content/versioni/`: una nota di versione per file. **Una versione nuova dell'app è un file nuovo**, con il testo «Novità» pubblicato sull'App Store; la pagina e la riga nell'elenco delle novità si costruiscono da sole;
 - `src/layouts/Base.astro` e `src/components/`: la struttura comune (barra, chiusura, piè di pagina) e i pezzi ripetuti (cattura, video, ritaglio, pulsante verso l'App Store);
 - `src/lib/site.ts`: gli indirizzi delle pagine, il link all'App Store con il token di campagna, i testi alternativi delle catture;

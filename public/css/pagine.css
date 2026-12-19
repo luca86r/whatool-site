@@ -89,3 +89,15 @@
   .page-card h3:not(:has(a)) { display: flex; align-items: center; min-height: 44px; }   /* a card without a link: its title on the line of the linked one beside it */
   .site-box { margin-top: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); border: 1px dashed var(--line-strong); }
   .site-box .t-small { color: var(--muted); }
+  /* l'indice della guida: ogni scheda porta al suo articolo (#11), anche le righe accanto alla scheda grande e quelle di aiuto */
+  .row-card, #help .faq-list > div { position: relative; }
+  .big-card h3 a, .row-card h3 a, #help .faq-list h3 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .big-card h3 a::after, .row-card h3 a::after, #help .faq-list h3 a::after { content: ""; position: absolute; inset: 0; }
+  .row-card h3 a:hover, #help .faq-list h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* le righe senza immagine: una freccia dice che si toccano, e le descrizioni hanno tutte lo stesso aspetto */
+  .row-card h3, #help .faq-list h3 { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+  .row-card h3::after, #help .faq-list h3::after { content: "\2192"; content: "\2192" / ""; color: var(--accent); flex: none; }
+  #help .faq-list p { font-size: inherit; color: var(--muted); }
+  /* l'export nell'indice: in un riquadro largo il dettaglio, in uno verticale il dispositivo intero (docs/percorso.md, #38) */
+  @media (min-width: 1024px) { #a-export .stage-device { display: none; } }
+  @media (max-width: 1023px) { #a-export .panel > .n-crop { display: none; } }

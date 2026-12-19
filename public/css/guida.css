@@ -5,8 +5,6 @@
   .steps { list-style: none; padding: 0; margin: var(--s-6) 0 0; counter-reset: s; display: grid; gap: var(--s-5); }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: var(--s-4); }
   .steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; }
-  @media (min-width: 1024px) and (max-width: 1279px) { #steps .grid > .span-5 { grid-column: 1 / span 6; } #steps .steps { gap: 12px; margin-top: var(--s-5); } #steps .steps li { font-size: 15px; line-height: 1.4; } }
-  @media (max-width: 639px) { #steps .frame--split:has(> .wt-phone) { height: 280px; margin-top: var(--s-6); } #steps .steps { gap: 10px; margin-top: var(--s-5); } #steps .steps li { font-size: 15px; line-height: 1.4; } }
   #contains p + p { margin-top: var(--s-4); }
   .txt-stage { display: flex; align-items: center; justify-content: center; }
   .txt-stage .wt-txt { width: min(100%, 520px); }

@@ -3,13 +3,13 @@
 <!-- title: Whatool | How to export a WhatsApp chat on iPhone -->
 <!-- description: Tap the chat's name, then “Export chat”. The steps on iPhone, with or without media, what the .zip holds, and what to do when the option is missing. -->
 
-<!-- breadcrumb: Guide › Get your chats out of WhatsApp -->
+<!-- breadcrumb: Guide › Export your WhatsApp and LINE chats -->
 
 # How to export a WhatsApp chat on iPhone
 
 Open the chat in WhatsApp, tap its name at the top, scroll down and tap “Export chat”. Choose whether to include media, then pick where the file goes.
 
-Want to read and search the chat on your iPhone? [Install Whatool first], and “Import to Whatool” appears in the share sheet at step 5.
+Want to read and search the chat on your iPhone? [Install Whatool first], and “Import to Whatool” appears in the share sheet.
 
 ## Export a chat, step by step
 

@@ -1,0 +1,8 @@
+---
+// Una cattura dentro l'articolo: il dispositivo intero (name) o un dettaglio ritagliato (crop).
+import Device from '../Device.astro';
+import Crop from '../Crop.astro';
+interface Props { name?: string; crop?: string; alt: string }
+const { name, crop, alt } = Astro.props;
+---
+{name ? <figure class="n-fig"><Device name={name} alt={alt} /></figure> : <div class="n-cropfig"><Crop name={crop!} alt={alt} /></div>}

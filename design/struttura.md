@@ -27,7 +27,7 @@ Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli ingle
 /                                  → rimanda sempre a /en/ (x-default: /en/; decisione del 18-12-2026, #3)
 /en/                               Home
 /en/guide/                         Indice della guida
-  Uscire da WhatsApp
+  Esportare le chat di WhatsApp e LINE
   /en/guide/export-whatsapp-chat-iphone/
   /en/guide/export-line-chat/
   Leggere e cercare
@@ -134,7 +134,7 @@ Ogni link all'App Store è `https://apps.apple.com/app/apple-store/id818579485?p
 | QR code | `qr` | `en-<page_type>-qr` |
 | Indice guida, FAQ, novità, privacy, 404 | `card` / `close` | `en-<page_type>-close` |
 
-`page_type` ∈ `home`, `guide`, `faq`, `news`, `support`, `privacy`, `404`. Il dettaglio per singolo articolo lo dà GA4 (URL della pagina); il token resta per tipo, per non superare i 30 caratteri. Lo Smart App Banner non accetta un token: i suoi download si distinguono al più come provenienza web, non per posizione.
+`page_type` ∈ `home`, `guide`, `faq`, `news`, `support`, `privacy`, `404`. **Gli articoli della guida hanno un token solo per pagina**, `en-guide-<articolo>` (`en-guide-search`, 18-12-2026, #11): senza statistiche sul sito è l'unico modo di sapere quale articolo porta download, e App Store Connect mostra una campagna solo da cinque download in su. Il codice QR resta `en-guide-qr`. Lo Smart App Banner non accetta un token: i suoi download si distinguono al più come provenienza web, non per posizione.
 
 ## 7. Regole di contenuto che la struttura impone
 

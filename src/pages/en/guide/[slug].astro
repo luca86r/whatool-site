@@ -1,0 +1,101 @@
+---
+// Un articolo della guida (#11): il testo sta in src/content/guida/en/<articolo>.mdx, qui c'è il modello approvato con
+// l'articolo sull'export (design/struttura.md §4): hero con le briciole e la risposta breve, colonna di lettura,
+// scheda dell'app ferma a lato, articoli collegati, chiusura.
+import { getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Device from '../../../components/Device.astro';
+import Btn from '../../../components/Btn.astro';
+import Qr from '../../../components/Qr.astro';
+import StoreCard from '../../../components/StoreCard.astro';
+import Link from '../../../components/guida/Link.astro';
+import Passi from '../../../components/guida/Passi.astro';
+import Elenco from '../../../components/guida/Elenco.astro';
+import Voce from '../../../components/guida/Voce.astro';
+import Figura from '../../../components/guida/Figura.astro';
+import Scheda from '../../../components/guida/Scheda.astro';
+import FileDiTesto from '../../../components/guida/FileDiTesto.astro';
+import Indice from '../../../components/guida/Indice.astro';
+import ChiPuo from '../../../components/guida/ChiPuo.astro';
+import { GUIDES, PAGES, guidePath, guideToken, store, type GuideKey } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return (Object.keys(GUIDES) as GuideKey[]).map((key) => ({ params: { slug: GUIDES[key] }, props: { key } }));
+}
+const { key } = Astro.props;
+const entry = await getEntry('guida', `en/${key}`);
+if (!entry) throw new Error(`Manca src/content/guida/en/${key}.mdx`);
+const { group, title, description, h1, lead, install, jump, heroStore, index, main, note, label, related, close } = entry.data;
+const { Content, headings } = await render(entry);
+const ct = guideToken(key);
+(Astro.locals as { ct?: string }).ct = ct;
+const [before, link, after] = install?.split(/[[\]]/) ?? [];
+/** La sezione dell'indice della guida in cui sta ogni articolo: è il link del gruppo nelle briciole. */
+const SECTION: Record<GuideKey, string> = { export: 'out', line: 'out', open: 'read', search: 'read', old: 'read', merge: 'read', purchases: 'help', help: 'help' };
+/** La cattura di ogni articolo negli «articoli collegati», e quella di riserva se la prima è già nella pagina. */
+const COVER: Record<GuideKey, [string, string]> = {
+  export: ['condividi', 'guida-export'], line: ['chat', 'chat'], open: ['lista', 'file'], search: ['filtri', 'cerca-chat'],
+  old: ['cerca-tutte', 'filtri'], merge: ['merge', 'merge-scelta'], purchases: ['impostazioni', 'impostazioni'], help: ['importa', 'importa'],
+};
+const CROPS: Record<string, string> = { 'app-cerca': 'cerca-tutte', cerca: 'cerca-chat' };
+const used = new Set([main, note, ...[...(entry.body ?? '').matchAll(/(?:name|crop|video)="([^"]+)"/g)].map(([, n]) => CROPS[n] ?? n.replace(/^video-cerca$/, 'cerca-chat').replace(/^video-/, ''))]);
+const cover = {} as Record<GuideKey, string>;
+for (const [to] of related) {
+  cover[to] = COVER[to].find((c) => !used.has(c)) ?? COVER[to][0];
+  used.add(cover[to]);
+}
+---
+<Base crumbs={[['Guide', PAGES.guide], [group, guidePath(key)]]} title={title} desc={description} ogTitle={h1} ogType="article" ct="guide" campaign={ct} bar={heroStore} here="guide" css={['guida']} cssEnd={['articolo']} close={close}>
+  <section class:list={['hero hero--collage', { 'hero--jump': index }]} data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <nav class="crumbs t-small" aria-label="Breadcrumb"><a href={PAGES.guide}>Guide</a> › <a href={`${PAGES.guide}#${SECTION[key]}`}>{group}</a></nav>
+        <h1 id="hero-h" data-enter-whole>{h1}</h1>
+        <p class="hero__lead">{lead}</p>
+        {install && <p class="hero__install">{before}<a class="link" href={store(ct)}>{link}</a>{after}</p>}
+        <div class="btn-row">{heroStore && <Btn ct={ct} />}<a class={`btn btn--${heroStore ? 'secondary' : 'primary'}`} href={jump[1]}>{jump[0]}</a></div>
+        {heroStore && <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><Qr /></div>}
+      </div>
+      <div class:list={['hero__art span-6 start-7', { 'art-solo': !note }]} role="img" aria-label={label}>
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true">
+          <Device name={main} eager />
+        </div>
+        {note && <div class="ly-piece ly-piece--note" aria-hidden="true">
+          <Device name={note} />
+        </div>}
+      </div>
+    </div></div>
+  </section>
+
+  <section class:list={['section n-article', { 'n-article--index': index }]} id="steps" aria-label={h1}>
+    <div class="wrap">
+      <div class="grid n-article__grid">
+        <article class="n-read span-7">
+          {index && <Indice title={index} headings={headings} id="find" />}
+          <Content components={{ a: Link, ol: Passi, ul: Elenco, li: Voce, Figura, Scheda, FileDiTesto, ChiPuo }} />
+        </article>
+        {heroStore ? <aside class="n-aside span-4 start-9" aria-label="Get Whatool">
+          <div class="n-aside__card">
+            <StoreCard />
+            <Btn ct={ct} />
+            <div class="hero__qr"><Qr /><p class="t-small">Scan with your iPhone or iPad camera</p></div>
+          </div>
+        </aside> : <aside class="n-aside span-4 start-9" aria-label="On this page"><div class="n-aside__card"><Indice title="On this page" headings={headings} /></div></aside>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="related" style="--hm: 0" aria-labelledby="related-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="related-h">Related guides</h2></div>
+      <div class="grid">
+        {related.map(([to, name]) => (
+          <article class="card card--open span-4">
+            <div class="panel panel--top" aria-hidden="true"><div class="stage-device rel-dev"><Device name={cover[to]} /></div></div>
+            <h3><a href={guidePath(to)}>{name}</a></h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

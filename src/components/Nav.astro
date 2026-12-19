@@ -1,14 +1,15 @@
 ---
 // La barra di navigazione: guida (con il menu delle tre guide principali), FAQ, supporto, e «Get Whatool free».
 import Device from './Device.astro';
-import { PAGES, store, type PageKey } from '../lib/site';
+import { PAGES, guidePath, store, type PageKey } from '../lib/site';
+/** ct: il token di campagna intero. */
 interface Props { ct: string; here?: PageKey }
 const { ct, here } = Astro.props;
 const cur = (k: PageKey) => (here === k ? 'page' : undefined);
 const menu = [
-  { href: PAGES.article, cap: 'importa', title: 'Export a chat on iPhone', line: 'Tap the name, then “Export chat”' },
-  { href: `${PAGES.home}#how`, cap: 'condividi', title: 'Open an exported chat', line: 'From the share sheet or Files' },
-  { href: `${PAGES.home}#search`, cap: 'filtri', title: 'Search a chat', line: 'By word, sender or date' },
+  { href: guidePath('export'), cap: 'importa', title: 'Export a chat on iPhone', line: 'Tap the name, then “Export chat”' },
+  { href: guidePath('open'), cap: 'condividi', title: 'Open an exported chat', line: 'From the share sheet or Files' },
+  { href: guidePath('search'), cap: 'filtri', title: 'Search a chat', line: 'By word, sender or date' },
 ];
 ---
 <header class="nav nav--centre">
@@ -34,7 +35,7 @@ const menu = [
       <div class="nav__item"><a class="nav__link" href={PAGES.support} aria-current={cur('support')}>Support</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href={store(`en-${ct}-header`)}>Get Whatool free</a>
+      <a class="btn btn--primary" href={store(ct)}>Get Whatool free</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>

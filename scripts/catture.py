@@ -24,12 +24,13 @@ OUT = os.path.join(SITE, 'public', 'catture')
 WIDTH = {'iPhone18ProMax': 780, 'iPadPro13M5': 1200}
 TAGLIO = {'video-cerca': 0.5}
 FINE = {'video-cerca', 'video-merge', 'video-importa'}
-RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo]); un ritaglio dell'iPad si riduce a 1320 px
+RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo[, margine tolto a destra e a sinistra]]); un ritaglio dell'iPad si riduce a 1320 px
     'ritaglio-condividi': ('condividi', 790, 1975),   # il foglio di condivisione intero
     # i dettagli di una schermata partono sotto la barra di stato (160 px): niente ora, isola e batteria in un ritaglio,
     # che altrimenti sembra un telefono schiacciato (#38). Resta la barra del titolo, che dice quale schermata è.
     'ritaglio-lista': ('lista', 160, 1478),     # fino a «Lisbon 2026»
     'ritaglio-cerca': ('cerca-chat', 160, 1330),   # fino al primo risultato e al segno che separa i messaggi
+    'ritaglio-filtri': ('filtri', 1390, 2856, 'iPhone18ProMax', 40),   # il foglio Filtri da Cancel a «To»; via i bordi, dove spunta la chat sotto
     'ritaglio-importa': ('importa', 900, 2160),
     'ritaglio-file': ('file', 160, 1700),
     'ritaglio-impostazioni': ('impostazioni', 230, 1150),
@@ -75,7 +76,8 @@ def main():
             webp([*at, '-i', src], 'scale=720:-2:flags=lanczos', name)
     for out, (base, y0, y1, *dev) in RITAGLI.items():
         src = os.path.join(src_dir, f"{base}__{dev[0] if dev else 'iPhone18ProMax'}.png")
-        webp(['-i', src], f"crop=iw:{y1 - y0}:0:{y0},scale='min(iw,1320)':-2:flags=lanczos", out)
+        x = dev[1] if len(dev) > 1 else 0
+        webp(['-i', src], f"crop=iw-{2 * x}:{y1 - y0}:{x}:{y0},scale='min(iw,1320)':-2:flags=lanczos", out)
     json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2, ensure_ascii=False)
     print(f"{len(man['files'])} catture e {len(RITAGLI)} ritagli da {src_dir} (app {man.get('app_version')}, {man.get('generated')})")
 

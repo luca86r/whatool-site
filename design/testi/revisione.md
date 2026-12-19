@@ -264,7 +264,7 @@ Testi in `design/testi/guida.md`. Due revisori indipendenti, nessuno dei due con
 6. **Articolo 7**: un file alla volta; “Partly imported” anche per un import fermato, e la chat nuova si aggiunge alla prima; l'indirizzo email per chi non usa Mail.
 
 ### Accolte in parte
-- **Risposta breve del 2 che parte dalla ricerca di WhatsApp**: non c'è una fonte ufficiale leggibile. La risposta breve parla solo di Whatool; la sezione su WhatsApp resta segnata «da confermare» ed esce se Luca non conferma.
+- **Risposta breve del 2 che parte dalla ricerca di WhatsApp**: non c'è una fonte ufficiale leggibile. La risposta breve parla solo di Whatool; la sezione su WhatsApp dice solo ciò che Luca ha confermato (18-12-2026): cerca una parola e porta a una data scelta, senza etichette.
 - **«Primi messaggi» con l'anno più vecchio**: l'elenco si apre sull'ultimo messaggio del periodo, quindi l'anno non basta. Si usa il primo giorno del calendario.
 - **“Limit reached” nell'articolo 7**: una riga con il link al 6, senza numeri né acquisti.
 
@@ -273,6 +273,33 @@ Testi in `design/testi/guida.md`. Due revisori indipendenti, nessuno dei due con
 - **Spiegare che con un filtro attivo le frecce non ci sono**: chi filtra vede già solo i risultati.
 - **“Restore purchases” accanto a “Restore”**: la 3.0 non è pubblicata; l'etichetta si ricontrolla con le catture, come da percorso.
 
-### Per Luca
-- La ricerca con il calendario dentro WhatsApp su iPhone (articolo 2).
-- Il gruppo «Get your chats out of WhatsApp» contiene anche LINE: proposta «Export your WhatsApp and LINE chats».
+### Decisioni di Luca (18-12-2026)
+- Il gruppo «Get your chats out of WhatsApp» diventa **«Export your WhatsApp and LINE chats»**.
+- WhatsApp non cerca con un calendario: porta soltanto la chat alla data scelta.
+- I testi riveduti dal revisore sono approvati; con un dubbio si rifà la revisione.
+
+### Secondo giro, sul testo riscritto (18-12-2026)
+Un terzo revisore indipendente, di marketing ed esattezza insieme. **Esito: pronti, nessuna osservazione bloccante**, undici consigliate.
+- **Accolte dieci**: “Limit reached” compare anche unendo più di due chat; il calendario comincia dal primo messaggio dell'export, non della chat; il filtro per anno si apre sull'ultimo messaggio, e si scorre in su; “Done” dove mancava; «In Whatool» prima di “Try the sample chat”; via gli acquisti dai collegati dell'articolo 7; quattro frasi più naturali.
+- **Respinta una**: togliere «use LINE’s own backup». La fonte c'è, è la stessa pagina di LINE, ed è stata aggiunta alla scheda dei fatti.
+
+### Revisione di design degli articoli (18-12-2026, PR #49)
+Un revisore indipendente, sulle foto delle pagine vere a 1440, 768 e 390 px. **Esito: pronte con correzioni**, diciassette osservazioni, due bloccanti.
+
+**Accolte:**
+1. *(bloccante)* **LINE**: la card mostrava l'elenco con la testata «WhatsApp Messenger». Ora c'è una chat aperta, che non nomina nessuna app.
+2. *(bloccante)* **Cerca per data**: la figura era tagliata prima degli anni e di “From” e “To”. Ora è il ritaglio `filtri`, nuovo, che li mostra tutti.
+3. **Passi su iPhone** a 17 px: erano a 15, più piccoli del testo intorno, per due regole del vecchio modello.
+4. **Vecchi messaggi**: il ritaglio dei filtri subito dopo i passi; via il doppione di «beach»; nell'hero i risultati arancioni davanti ai filtri.
+5. **Risoluzione dei problemi**: in testa l'indice «Find what you see», raggiunto dal secondo pulsante anche su iPhone; sezioni più vicine.
+6. **Foglio di condivisione** ritagliato negli articoli «open» ed export: a telefono intero «Import to Whatool» non si leggeva.
+7. **Export, hero**: via «at step 5», che non tornava con la numerazione della cattura accanto.
+8. **Acquisti**: niente barra fissa né scheda del download per chi ha già l'app; a lato l'indice della pagina.
+9. **Indice della guida**, sotto i 1024 px: nel riquadro verticale il telefono intero, non il ritaglio (#38). Una freccia sulle righe senza immagine, descrizioni tutte uguali.
+10. **Articoli collegati**: su iPhone righe compatte; una cattura già vista nella pagina lascia il posto a un'altra, dove c'è.
+11. **Scheda a lato** senza il vuoto sopra l'icona; **briciole** più facili da toccare, con il gruppo che porta alla sua sezione; elenchi annunciati come tali da VoiceOver.
+
+**Rinviate:**
+- **Pulsante pausa sui video**: riguarda tutto il sito ed è una scelta visiva (#50).
+- **Etichetta sulla riga delle lingue**: con il selettore di lingua (#3).
+- **Acquisti, la cattura dell'hero con «Ads removed»**: serve una cattura delle impostazioni senza acquisti, dal progetto dell'app. Lo stesso per una chat di LINE importata.

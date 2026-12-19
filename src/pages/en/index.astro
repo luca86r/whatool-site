@@ -14,7 +14,7 @@ import Rec from '../../components/Rec.astro';
 import Crop from '../../components/Crop.astro';
 import Btn from '../../components/Btn.astro';
 import Qr from '../../components/Qr.astro';
-import { PAGES } from '../../lib/site';
+import { PAGES, guidePath } from '../../lib/site';
 ---
 <Base title="Whatool | Exported WhatsApp chat viewer for iPhone and iPad" desc="Open WhatsApp chat exports on iPhone and iPad and search them by word, sender or date. Free, no account, works offline, and your chats stay on your device." ogDesc="Open the chats you export from WhatsApp and search them by word, sender or date." ct="home" cssEnd={['home']} close={{ title: "Your old chats, searchable on iPhone", line: "Free on the App Store for iPhone and iPad. Try the sample chat first, then bring in your own. Made by Luca Rubin, an independent developer, on the App Store since 2014." }}>
 {/* i dati strutturati dell'app (#6): solo fatti della scheda App Store (API pubblica, 16-12-2026), la descrizione è quella di condivisione; niente valutazione (design/testi/fatti.md) */}
@@ -34,7 +34,7 @@ import { PAGES } from '../../lib/site';
         <h1 id="hero-h" data-enter-whole>Search your exported WhatsApp chats on iPhone</h1>
         <p class="hero__lead">Open the file WhatsApp makes when you export a chat, and search years of messages by word, sender or date. No account, no upload, and it works offline.</p>
         <!-- the primary stands in for Apple's official "Download on the App Store" badge, which goes in at #4 -->
-        <div class="btn-row"><Btn ct="en-home-hero" /><a class="btn btn--secondary" href={PAGES.article}>See how to export a chat</a></div>
+        <div class="btn-row"><Btn ct="en-home-hero" /><a class="btn btn--secondary" href={guidePath('export')}>See how to export a chat</a></div>
         <p class="hero__proof">Free on the App Store · iPhone and iPad · Chats stay on your device</p>
         <div class="hero__qr"><p class="t-small">Scan with your iPhone or iPad camera</p><Qr /></div>
       </div>
