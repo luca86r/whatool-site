@@ -7,7 +7,7 @@
   .n-version .hero__lead { margin-top: var(--s-5); }
   .n-version__btns { margin-top: var(--s-6); }
   .n-version .n-read > h2 { margin-top: var(--s-9); }
-  .n-version .notes { padding-left: 0; max-width: none; }
+  .n-version .notes { max-width: none; } @media (min-width: 640px) { .n-version .notes { padding-left: 0; } }
   .n-version__update { margin-top: var(--s-7); color: var(--muted); }
   .n-version__update b { color: var(--ink); font-weight: 500; }
   .n-version .back { margin-top: var(--s-5); }
