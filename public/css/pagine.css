@@ -66,7 +66,7 @@
   /* a long version: two screens on a computer; from 640 to 1279 one screen that grows (system.css) */
   @media (min-width: 640px) and (max-width: 1279px) { .notes-long { --h: 1 !important; } }
   /* a phone: the notes at body size; a long version drops the update box, the closing call carries the button */
-  @media (max-width: 639px) { .notes { font-size: var(--t-body); } .notes-long .inline-cta { display: none; } }
+  @media (max-width: 639px) { .notes { font-size: var(--t-body); padding-left: 1.1em; } .notes-long .inline-cta { display: none; } }
   .store-col, .update-col { align-self: stretch; display: flex; flex-direction: column; gap: var(--s-5); } .store-col .store-card--big, .update-col .store-card--big { flex: 1; }
   .update-col .inline-cta { margin-top: 0; }
   @media (max-width: 1023px) { .store-card--big { margin-top: var(--s-6); min-height: 420px; } }
@@ -76,6 +76,8 @@
   .inline-cta p { font-size: var(--t-lead); max-width: 52ch; }
   .back { display: inline-block; margin-top: var(--s-6); }
   .more::after, .back::after { margin-left: var(--s-2); }
+  /* su iPhone la freccia resta attaccata all'ultima parola, mai sola a capo */
+  @media (max-width: 639px) { :is(.faq, .faq-list) .more::after { display: inline; margin-left: 0; content: "\00a0\2192"; content: "\00a0\2192" / ""; } }
   .mail { font-size: var(--t-lead); font-weight: 600; }
   .links-404 { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
   .legal-list { margin-top: var(--s-5); gap: var(--s-4); } .legal-list p + p { margin-top: var(--s-2); }

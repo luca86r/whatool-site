@@ -1,7 +1,7 @@
 // I testi italiani del sito (#3), tradotti da en.ts con il glossario di design/testi/glossario.md.
 import type { Strings } from './en';
 
-const close: Strings['faq']['close'] = { title: 'Cerca nelle tue vecchie chat su iPhone', line: 'Gratis per iPhone e iPad, in 10 lingue. Whatool è di Luca Rubin, sviluppatore indipendente, ed è sull’App Store dal 2014.' };
+const close: Strings['faq']['close'] = { title: 'Cerca nelle tue vecchie chat su iPhone', line: 'Gratis per iPhone e iPad, in 10 lingue. Whatool è di Luca Rubin, sviluppatore indipendente, ed è sull’App Store dal 2014.' };
 
 export const it: Strings = {
   common: {
@@ -14,7 +14,7 @@ export const it: Strings = {
     skip: 'Vai al contenuto',
     quick: 'Azioni rapide',
     breadcrumb: 'Percorso di navigazione',
-    store: { label: 'Whatool sull’App Store: Whatool: ricerca nelle chat, di Luca Rubin, gratis sull’App Store', name: 'Whatool: ricerca nelle chat', free: 'Gratis sull’App Store', devices: 'iPhone e iPad · 10 lingue' },
+    store: { label: 'Whatool sull’App Store: Whatool: ricerca nelle chat, di Luca Rubin, gratis sull’App Store', name: 'Whatool: ricerca nelle chat', free: 'Gratis sull’App Store', devices: 'iPhone e iPad · 10 lingue' },
   },
   nav: {
     label: 'Principale', menu: 'Menu', guide: 'Guida', faq: 'FAQ', support: 'Assistenza',

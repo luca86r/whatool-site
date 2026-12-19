@@ -17,6 +17,9 @@ export const SITE_LANGS = {
   es: { html: 'es', name: 'Español', dir: 'ltr' },
   it: { html: 'it', name: 'Italiano', dir: 'ltr' },
   pt: { html: 'pt-BR', name: 'Português', dir: 'ltr' },
+  de: { html: 'de', name: 'Deutsch', dir: 'ltr' },
+  fr: { html: 'fr', name: 'Français', dir: 'ltr' },
+  id: { html: 'id', name: 'Bahasa Indonesia', dir: 'ltr' },
 } as const;
 export type Lang = keyof typeof SITE_LANGS;
 export const LANG_LIST = Object.keys(SITE_LANGS) as Lang[];
@@ -76,6 +79,45 @@ export const SLUGS: Record<Lang, Slugs> = {
       merge: 'juntar-conversas-whatsapp',
       purchases: 'remover-anuncios-e-restaurar-compras',
       help: 'solucao-de-problemas',
+    },
+  },
+  de: {
+    guide: 'anleitung', faq: 'haeufige-fragen', support: 'support', privacy: 'datenschutz', legal: 'rechtliches',
+    articles: {
+      export: 'whatsapp-chat-exportieren-iphone',
+      line: 'line-chat-exportieren',
+      open: 'exportierten-whatsapp-chat-oeffnen',
+      search: 'whatsapp-chat-durchsuchen',
+      old: 'alte-whatsapp-nachrichten-finden',
+      merge: 'whatsapp-chats-zusammenfuehren',
+      purchases: 'werbung-entfernen-und-kaeufe-wiederherstellen',
+      help: 'probleme-loesen',
+    },
+  },
+  fr: {
+    guide: 'guide', faq: 'questions-frequentes', support: 'assistance', privacy: 'confidentialite', legal: 'informations-legales',
+    articles: {
+      export: 'exporter-discussion-whatsapp-iphone',
+      line: 'exporter-discussion-line',
+      open: 'ouvrir-discussion-whatsapp-exportee',
+      search: 'rechercher-dans-discussion-whatsapp',
+      old: 'retrouver-anciens-messages-whatsapp',
+      merge: 'fusionner-discussions-whatsapp',
+      purchases: 'supprimer-publicites-et-restaurer-achats',
+      help: 'resolution-de-problemes',
+    },
+  },
+  id: {
+    guide: 'panduan', faq: 'pertanyaan-umum', support: 'dukungan', privacy: 'privasi', legal: 'informasi-hukum',
+    articles: {
+      export: 'ekspor-chat-whatsapp-iphone',
+      line: 'ekspor-chat-line',
+      open: 'buka-chat-whatsapp-yang-diekspor',
+      search: 'cari-pesan-di-chat-whatsapp',
+      old: 'cari-pesan-lama-whatsapp',
+      merge: 'gabungkan-chat-whatsapp',
+      purchases: 'hapus-iklan-dan-pulihkan-pembelian',
+      help: 'pemecahan-masalah',
     },
   },
 };

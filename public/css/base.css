@@ -84,11 +84,24 @@
   .footer__langs + .footer__legal { margin-top: var(--s-5) !important; }
   @media (max-width: 1023px) { .footer__langs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } .footer .footer__langs ul { row-gap: 0; } }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
-  /* le parole delle lingue romanze stanno intere anche su un iPhone piccolo: il trattino nel titolo («expor-tados») resta
+  /* le parole delle lingue romanze e dell'indonesiano stanno intere anche su un iPhone piccolo: il trattino nel titolo («expor-tados») resta
      alle lingue che compongono parole lunghe, come il tedesco (#3) */
-  :is(h1, h2, h3, h4):lang(es), :is(h1, h2, h3, h4):lang(it), :is(h1, h2, h3, h4):lang(pt) { hyphens: manual; -webkit-hyphens: manual; }
-  /* in italiano e in portoghese il titolo è più lungo: un corpo appena più piccolo evita una riga in più (#3) */
-  #hero-h:lang(it) { font-size: calc(var(--ly-h1-col) * .9); } #hero-h:lang(pt) { font-size: calc(var(--ly-h1-col) * .88); }
+  :is(h1, h2, h3, h4):lang(es), :is(h1, h2, h3, h4):lang(it), :is(h1, h2, h3, h4):lang(pt), :is(h1, h2, h3, h4):lang(fr), :is(h1, h2, h3, h4):lang(id) { hyphens: manual; -webkit-hyphens: manual; }
+  /* in tedesco una parola si spezza solo dove non sta in una riga («wiederherstellen» su un iPhone piccolo): «exportierte» va a capo intera (#3) */
+  @media (min-width: 375px) { :is(h1, h2, h3, h4):lang(de) { hyphens: manual; -webkit-hyphens: manual; } }
+  /* dove il titolo è più lungo dell'inglese, un corpo appena più piccolo evita una riga in più (#3) */
+  #hero-h:lang(it), #hero-h:lang(de) { font-size: calc(var(--ly-h1-col) * .9); } #hero-h:is(:lang(pt), :lang(fr)) { font-size: calc(var(--ly-h1-col) * .88); }
+  #hero-h:lang(id) { font-size: calc(var(--ly-h1-col) * .86); }
+  @media (min-width: 1024px) { #hero-h:lang(fr) { font-size: calc(var(--ly-h1-col) * .84); } }
+  /* il francese: i due pulsanti in cima stanno sulla stessa riga, e il titolo della chiusura su due */
+  @media (min-width: 1024px) { .hero .btn-row > .btn:lang(fr) { padding-inline: calc(var(--s-5) - 8px); } }
+  @media (min-width: 640px) { #close-h:lang(fr) { max-width: 26ch; } }
+  /* la testata su iPhone, dove la pagina non ha la barra in basso: il pulsante si toglie quando non ci sta accanto al logo e al menu */
+  @media (max-width: 374px) { .nav:not(.is-open) .nav__actions { display: none !important; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto !important; } }
+  @media (max-width: 479px) { .nav:not(.is-open) .nav__actions:lang(fr) { display: none !important; } .nav:not(.is-open) .nav__actions + .nav__toggle:lang(fr) { margin-left: auto !important; } }
+  /* su iPhone l'area da toccare di un link è alta 44px: la linea sta sotto le parole, non in fondo all'area */
+  @media (max-width: 639px) { html .link:is(.more, .section-link > *) { background-image: none !important; text-decoration: underline 1px var(--line-strong) !important; text-underline-offset: 5px; } }
+  .nw { white-space: nowrap; }   /* le parole corte con il trattino: src/middleware.ts */
   /* niente parola sola sull'ultima riga nelle domande, negli elenchi e nella frase del piè di pagina */
   .faq :is(h3, summary), .faq-list h3, .footer__lede { text-wrap: balance; }
   .n-read li, .who-can small { text-wrap: pretty; }
