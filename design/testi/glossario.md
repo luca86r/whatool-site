@@ -38,14 +38,14 @@ Il file esportato si chiama «WhatsApp Chat - <nome>.zip» in ogni lingua (misur
 
 | Inglese | Spagnolo | Italiano | Portoghese |
 |---|---|---|---|
-| share sheet | hoja de compartir | foglio di condivisione | menu de compartilhamento |
+| share sheet | hoja de compartir (iOS in spagnolo latinoamericano; in Spagna «panel de compartir») | pannello di condivisione | tela de compartilhamento |
 | Share | Compartir | Condividi | Compartilhar |
 | Edit Actions… | Editar acciones… | Modifica azioni… | Editar Ações… |
 | Files (l'app) | Archivos | File | Arquivos |
 | Save to Files | Guardar en Archivos | Salva su File | Salvar em Arquivos |
 | Messages, Notes, Mail | Mensajes, Notas, Mail | Messaggi, Note, Mail | Mensagens, Notas, Mail |
 | Apple Account | cuenta de Apple | Apple Account | Conta Apple |
-| touch and hold | mantén pulsado | tieni premuto | toque e segure |
+| touch and hold | mantén presionado (America Latina; in Spagna «pulsado») | tieni premuto | mantenha pressionado |
 | tap | toca | tocca | toque em |
 | iCloud Drive | iCloud Drive | iCloud Drive | iCloud Drive |
 
@@ -66,7 +66,7 @@ Il file esportato si chiama «WhatsApp Chat - <nome>.zip» in ogni lingua (misur
 | Only the results | Solo los resultados | Solo i risultati | Apenas os resultados |
 | Incoming, Ready | Entrantes, Listo | In arrivo, Pronta | Chegando, Pronta |
 | Which app?, Choose | ¿De qué app?, Elegir | Da quale app?, Scegli | De qual app?, Escolher |
-| Limit reached | Límite alcanzado | Limite raggiunto | Limite atingido |
+| Limit reached | Límite alcanzado (importando); l'avviso di MERGE dice «Se ha alcanzado el límite» | Limite raggiunto | Limite atingido |
 | Not imported, Partly imported | No importado, Importado en parte | Non importata, Importata in parte | Não importada, Importada em parte |
 | Merge with Other Chats | Combinar con otras conversaciones | Unisci con altre chat | Juntar com Outras Conversas |
 | MERGE MODE | MODO MERGE | MODALITÀ MERGE | MODO MERGE |
@@ -77,15 +77,17 @@ Ogni altra etichetta dell'app si prende dai suoi testi, non si traduce a mano.
 
 ## Le chat degli esempi
 
-Sono le chat vetrina dell'app in ogni lingua (`whatool-swift`, `whatoolUITests/StoreChats`): così i testi dicono ciò che mostreranno le catture in quella lingua.
+Sono le chat vetrina dell'app in ogni lingua (`whatool-swift`, `whatoolUITests/StoreChats`): così i testi dicono ciò che mostreranno le catture in quella lingua. Per lo spagnolo valgono quelle messicane (`es-MX`): in America Latina «pachanga», usata nella versione di Spagna, vuol dire festa.
 
 | Inglese | Spagnolo | Italiano | Portoghese |
 |---|---|---|---|
 | Family | Familia | Famiglia | Família |
 | Mom, Dad | Mamá, Papá | Mamma, Papà | Mãe, Pai |
+| Emma (chi usa il telefono), Jack | Valeria, Diego | Giulia, Marco | Ana, Lucas |
 | la parola cercata: beach | playa | mare | praia |
 | Lisbon 2026 | Lisboa 2026 | Lisbona 2026 | Lisboa 2026 |
-| Thursday soccer | Pachanga del jueves | Calcetto del giovedì | Pelada de quinta |
+| Thursday soccer | Fut del jueves | Calcetto del giovedì | Pelada de quinta |
 
 ## Da sapere
+- La scheda dell'App Store scrive «foglio di condivisione» e «menu de compartilhamento»; iOS dice «pannello di condivisione» e «tela de compartilhamento», e il sito segue iOS.
 - L'app in spagnolo scrive «Sin archivos»; la guida di WhatsApp oggi dice «Sin archivos multimedia». Il sito segue WhatsApp.

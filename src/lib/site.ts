@@ -70,7 +70,7 @@ export const SLUGS: Record<Lang, Slugs> = {
     articles: {
       export: 'exportar-conversa-whatsapp-iphone',
       line: 'exportar-conversa-line',
-      open: 'abrir-conversa-whatsapp-exportada',
+      open: 'abrir-conversa-exportada-whatsapp',
       search: 'buscar-em-conversa-whatsapp',
       old: 'encontrar-mensagens-antigas-whatsapp',
       merge: 'juntar-conversas-whatsapp',

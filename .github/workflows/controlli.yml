@@ -44,26 +44,34 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.motore }}
       - name: Rendering in ${{ matrix.motore }}
         run: npx playwright test --project=${{ matrix.motore }} --shard=${{ matrix.parte }}/3
-      # le anteprime di condivisione si fanno alla pubblicazione: qui si prova che lo script giri (#6)
-      - name: Anteprime di condivisione
-        if: matrix.motore == 'chromium' && matrix.parte == 1
-        run: node scripts/anteprime.mjs
-      # le foto intere delle pagine, da guardare prima di unire: si scaricano da Artifacts
-      - name: Foto delle pagine
-        if: matrix.motore == 'chromium' && matrix.parte == 1
-        run: node scripts/foto.mjs
-      - uses: actions/upload-artifact@v4
-        if: matrix.motore == 'chromium' && matrix.parte == 1
-        with:
-          name: foto
-          path: foto
-          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: rendering-${{ matrix.motore }}-${{ matrix.parte }}
           path: playwright-report
           retention-days: 7
+  # Le foto intere delle pagine, da guardare prima di unire: si scaricano da Artifacts («foto»).
+  # Le anteprime di condivisione si fanno alla pubblicazione: qui si prova che lo script giri (#6).
+  foto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Foto delle pagine
+        run: node scripts/foto.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foto
+          path: foto
+          retention-days: 7
+      - name: Anteprime di condivisione
+        run: node scripts/anteprime.mjs
   # Lighthouse (#6): prestazioni, accessibilità, buone pratiche e SEO delle pagine principali, sopra 0,9 su telefono.
   # Le prestazioni avvisano senza fermare (dipendono dalla macchina della pipeline); il rapporto si scarica da Artifacts.
   lighthouse:

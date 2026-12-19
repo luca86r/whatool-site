@@ -34,7 +34,7 @@ export const es: Strings = {
     trademarks: 'WhatsApp y LINE son marcas de sus propietarios; Whatool no está afiliada a ellos.',
   },
   home: {
-    seo: { title: 'Whatool | Abrir chats exportados de WhatsApp en iPhone y iPad', desc: 'Abre chats exportados de WhatsApp en iPhone y iPad y busca por palabra, remitente o fecha. Gratis, sin cuenta y sin conexión: se quedan en tu dispositivo.', ogDesc: 'Abre los chats que exportas de WhatsApp y busca en ellos por palabra, remitente o fecha.' },
+    seo: { title: 'Whatool | Abrir chats exportados de WhatsApp en iPhone y iPad', desc: 'Abre chats exportados de WhatsApp en iPhone y iPad y busca por palabra, remitente o fecha. Gratis, sin cuenta y sin conexión. Tus chats no salen del dispositivo.', ogDesc: 'Abre los chats que exportas de WhatsApp y busca en ellos por palabra, remitente o fecha.' },
     close: { title: 'Busca en tus chats antiguos desde el iPhone', line: 'Gratis en el App Store para iPhone y iPad. Prueba primero con el chat de ejemplo y luego trae los tuyos. Creada por Luca Rubin, desarrollador independiente, en el App Store desde 2014.' },
     os: 'iOS 16.0 o posterior',
     h1: 'Busca en tus chats exportados de WhatsApp desde el iPhone',
@@ -47,7 +47,7 @@ export const es: Strings = {
       list: [
         { crop: 'condividi', alt: 'La hoja de compartir del iPhone para WhatsApp Chat - Familia.zip, con Whatool e Importar en Whatool entre las acciones', h3: 'Exporta el chat', p: 'En WhatsApp, abre el chat, toca su nombre y luego «Exportar chat». Elige «Sin archivos multimedia» para obtener un archivo pequeño, solo con los mensajes.' },
         { crop: 'lista', alt: 'La lista de chats de Whatool: Familia en Entrantes, listo para abrir, encima de los chats ya importados', h3: 'Envíalo a Whatool', p: 'Con Whatool en tu iPhone, toca «Importar en Whatool» en la hoja de compartir. Whatool importa el chat automáticamente.' },
-        { crop: 'cerca', alt: 'El chat Familia en Whatool con la búsqueda «playa»: cuatro mensajes encontrados, con cada resultado resaltado en naranja', h3: 'Busca en él', p: 'Escribe una palabra, elige un remitente o marca un intervalo de fechas. Whatool resalta todos los resultados en el chat.' },
+        { crop: 'cerca', alt: 'El chat Familia en Whatool con la búsqueda «playa»: cuatro mensajes encontrados, con cada resultado resaltado en naranja', h3: 'Busca en él', p: 'Escribe una palabra, elige un remitente o define un intervalo de fechas. Whatool resalta todos los resultados en el chat.' },
       ],
     },
     privacy: {
@@ -64,8 +64,8 @@ export const es: Strings = {
     },
     keep: {
       h2: 'Una copia que dura más que el teléfono',
-      p: 'El chat con alguien que ya no está, el grupo de un viaje. Expórtalos antes de cambiar de teléfono, guárdalos en Archivos o en iCloud Drive, y Whatool los abre en cualquier iPhone o iPad, años después.',
-      alt: 'Cuatro chats exportados de WhatsApp guardados en la app Archivos del iPhone: Familia, Lisboa 2026, Mamá y Pachanga del jueves, cada uno en un archivo zip con su fecha y su tamaño',
+      p: 'El chat con alguien a quien extrañas, el grupo de un viaje. Expórtalos antes de cambiar de teléfono, guárdalos en Archivos o en iCloud Drive, y Whatool los abre en cualquier iPhone o iPad, años después.',
+      alt: 'Cuatro chats exportados de WhatsApp guardados en la app Archivos del iPhone: Familia, Lisboa 2026, Mamá y Fut del jueves, cada uno en un archivo zip con su fecha y su tamaño',
     },
     merge: {
       h2: 'MERGE une varios chats en una sola línea de tiempo',
@@ -77,7 +77,7 @@ export const es: Strings = {
       h2: 'Preguntas sobre Whatool',
       all: 'Ver todas las preguntas',
       list: [
-        { q: '¿Mi chat es privado?', a: 'Sí. Whatool lo lee y lo guarda en tu iPhone o iPad y no envía nada de él a un servidor.' },
+        { q: '¿Mi chat es privado?', a: 'Sí. Whatool lo lee y lo guarda en tu iPhone o iPad y no lo envía a ningún servidor.' },
         { q: '¿Puedo probar la app antes de exportar nada?', a: 'Sí. Abre el chat de ejemplo en la app y busca en él enseguida.' },
         { q: '¿Puedo abrir un chat que exporté hace años?', a: 'Sí. Whatool abre las exportaciones .zip de hoy y los archivos .txt más antiguos, desde la hoja de compartir, Archivos o iCloud Drive.' },
         { q: '¿Whatool es de WhatsApp?', a: 'No. Whatool es una app independiente de Luca Rubin, está en el App Store desde 2014 y no está afiliada a WhatsApp.' },
@@ -116,14 +116,14 @@ export const es: Strings = {
         { q: '¿Cómo llevo un chat a Whatool?', a: 'Instala primero Whatool. En WhatsApp, toca el nombre del chat, luego «Exportar chat» y, si te lo pregunta, «Sin archivos multimedia». En la hoja de compartir, toca «Importar en Whatool»; si no está, toca «Editar acciones…» y añádela. Whatool importa el chat automáticamente.', link: ['Cómo exportar un chat de WhatsApp en iPhone', 'guide:export'] },
         { q: '¿Puedo abrir una exportación que guardé antes?', a: 'Sí. Un archivo que ya está en Archivos o en iCloud Drive se abre igual que uno que compartes directamente desde WhatsApp.', link: ['Cómo abrir un chat exportado de WhatsApp', 'guide:open'] },
         { q: '¿Puedo conservar un chat después de eliminarlo en WhatsApp?', a: 'Sí. La exportación es una copia aparte: aunque elimines el chat en WhatsApp, no cambia. Guárdala en Archivos o en iCloud Drive, y Whatool la abre en cualquier iPhone o iPad.' },
-        { q: '¿Por qué no aparece «Exportar chat»?', a: 'Lo más probable es que el chat tenga activada la opción «Chat limitado», o «Privacidad avanzada del chat», el ajuste al que sustituyó. Mientras está activada, nadie en el chat puede exportarlo. En un grupo, un administrador puede desactivarla desde su teléfono principal; en un chat entre dos personas, puede hacerlo cualquiera de las dos.', link: ['Cómo exportar un chat de WhatsApp en iPhone', 'guide:export#si-no-aparece-exportar-chat'] },
+        { q: '¿Por qué no aparece «Exportar chat»?', a: 'Lo más probable es que el chat tenga activada la opción «Chat limitado», o «Privacidad avanzada del chat», el ajuste al que reemplaza. Mientras está activada, nadie en el chat puede exportarlo. En un grupo, un administrador puede desactivarla desde su teléfono principal; en un chat entre dos personas, puede hacerlo cualquiera de las dos.', link: ['Cómo exportar un chat de WhatsApp en iPhone', 'guide:export#si-no-aparece-exportar-chat'] },
         { q: '¿Puedo ver las fotos y las notas de voz?', a: 'No. Whatool lee el texto de tus mensajes; por eso la opción que debes elegir al exportar es «Sin archivos multimedia».' },
         { q: '¿Whatool puede abrir mi copia de seguridad de WhatsApp en iCloud?', a: 'No. Abre los chats que exportas de WhatsApp, de uno en uno. Tu copia de seguridad de iCloud se queda como está.' },
       ],
     },
     purchases: {
       h2: 'La versión gratuita y las compras',
-      alt: 'La lista de chats de Whatool: el chat Familia recién importado arriba del todo, listo para abrir',
+      alt: 'La lista de chats de Whatool: el chat Familia recién importado en primer lugar, listo para abrir',
       list: [
         { q: '¿Whatool es gratis?', a: 'Sí. Whatool se descarga gratis y guarda hasta 3 chats gratis. Las compras opcionales dentro de la app eliminan los anuncios, dejan espacio para más chats y quitan el límite de MERGE.', link: ['Cómo restaurar tus compras', 'guide:purchases'] },
         { q: '¿Puedo probar la app antes de exportar nada?', a: 'Sí. Toca «Prueba con el chat de ejemplo» en la app y busca en él enseguida. Puedes eliminarlo cuando quieras.' },
@@ -141,7 +141,7 @@ export const es: Strings = {
     try: {
       h2: 'Empieza por la guía y las preguntas frecuentes',
       export: { h3: 'Cómo exportar un chat de WhatsApp en iPhone', p: 'Toca el nombre del chat y luego «Exportar chat».' },
-      help: { h3: 'Si un chat exportado no se abre', p: 'Desde «Exportar chat», que no aparece, hasta un archivo que Whatool no puede leer.' },
+      help: { h3: 'Si un chat exportado no se abre', p: 'Desde la opción «Exportar chat» que no aparece hasta un archivo que Whatool no puede leer.' },
       faq: { h3: 'Preguntas frecuentes sobre Whatool', p: 'Privacidad, importación, versión gratuita y compras.' },
     },
     report: {
@@ -172,7 +172,7 @@ export const es: Strings = {
         { h3: 'Lo que puedes elegir sobre los anuncios', p: 'Una compra dentro de la app elimina los anuncios. Si en tu región se pide el consentimiento para los anuncios, puedes cambiarlo en Ajustes → «Opciones de privacidad».' },
       ],
       link: 'Leer la política de privacidad completa de la app',
-      alt: 'Cuatro chats exportados de WhatsApp guardados en la app Archivos: Familia, Lisboa 2026, Mamá y Pachanga del jueves',
+      alt: 'Cuatro chats exportados de WhatsApp guardados en la app Archivos: Familia, Lisboa 2026, Mamá y Fut del jueves',
     },
     site: {
       h2: 'El sitio web de Whatool',
@@ -199,7 +199,7 @@ export const es: Strings = {
     fonts: { h3: 'Tipografías del sitio web de Whatool', p: 'Tipografías: Manrope y JetBrains Mono, con la licencia SIL Open Font License.' },
   },
   guide: {
-    seo: { title: 'Whatool | Guía de chats exportados de WhatsApp en iPhone', desc: 'Cómo exportar un chat de WhatsApp o LINE en iPhone, abrirlo en Whatool y buscar por palabra, remitente o fecha. Paso a paso, con los textos de WhatsApp.', ogTitle: 'Guía de chats exportados de WhatsApp en iPhone' },
+    seo: { title: 'Whatool | Guía de chats exportados de WhatsApp en iPhone', desc: 'Cómo exportar un chat de WhatsApp o LINE en iPhone, abrirlo en Whatool y buscar por palabra, remitente o fecha. Paso a paso, con las opciones que ves en WhatsApp.', ogTitle: 'Guía de chats exportados de WhatsApp en iPhone' },
     close,
     h1: 'Guía de chats exportados de WhatsApp en iPhone',
     lead: 'Cómo sacar un chat de WhatsApp, abrirlo en tu iPhone o iPad y encontrar el mensaje que necesitas.',
@@ -216,7 +216,7 @@ export const es: Strings = {
       old: ['Cómo encontrar mensajes antiguos de WhatsApp', 'En un chat que has exportado, ve directamente a un día en vez de recorrer años de mensajes.'],
       merge: ['Cómo combinar chats de WhatsApp', 'Varios chats en una sola línea de tiempo, en orden.'],
       purchases: ['Cómo restaurar tus compras de Whatool', 'Recupera tus compras en un iPhone o iPad nuevo.'],
-      help: ['Si un chat exportado no se abre', 'Qué comprobar: desde «Exportar chat», que no aparece, hasta un archivo que Whatool no puede leer.'],
+      help: ['Si un chat exportado no se abre', 'Qué comprobar: desde la opción «Exportar chat» que no aparece hasta un archivo que Whatool no puede leer.'],
     },
     video: 'Grabación en iPhone: una búsqueda en el chat Familia, con los resultados resaltados',
     importAlt: 'Importar en Whatool: el archivo WhatsApp Chat - Familia.zip, de 17 KB, y el botón con la flecha',
@@ -231,15 +231,15 @@ export const es: Strings = {
       two: ['En un chat entre dos personas', 'Toca el nombre, luego «Chat limitado», y desactívalo'],
     },
     file: {
-      label: 'La exportación de Familia abierta como texto sin formato: una línea por mensaje, con la fecha, la hora, el remitente y las palabras',
+      label: 'La exportación de Familia abierta como texto sin formato: una línea por mensaje, con la fecha, la hora, el remitente y el texto',
       name: 'WhatsApp Chat - Familia.zip',
       kind: 'Archivo ZIP',
       lines: [
         ['12/07/24, 18:20:31', 'Mamá: ¿Quién viene a la playa el domingo? Yo hago sándwiches'],
         ['12/07/24, 18:24:02', 'Papá: Yo me apunto, llevo las sillas'],
         ['12/07/24, 18:31:47', 'Mamá: Trae la sombrilla grande'],
-        ['13/07/24, 09:02:15', 'Leo: Yo llevo la pelota'],
-        ['13/07/24, 09:05:40', 'Anna: Salimos a las 10, ya no cabe nada más'],
+        ['13/07/24, 09:02:15', 'Diego: Yo llevo la pelota'],
+        ['13/07/24, 09:05:40', 'Valeria: Salimos a las 10, ya no cabe nada más'],
       ],
     },
   },
