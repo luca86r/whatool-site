@@ -99,6 +99,8 @@
   /* la testata su iPhone, dove la pagina non ha la barra in basso: il pulsante si toglie quando non ci sta accanto al logo e al menu */
   @media (max-width: 374px) { .nav:not(.is-open) .nav__actions { display: none !important; } }
   @media (max-width: 479px) { .nav:not(.is-open) .nav__actions:lang(fr) { display: none !important; } }
+  /* su iPhone l'area da toccare di un link è alta 44px: la linea sta sotto le parole, non in fondo all'area */
+  @media (max-width: 639px) { html .link:is(.more, .section-link > *) { background-image: none !important; text-decoration: underline 1px var(--line-strong) !important; text-underline-offset: 5px; } }
   .nw { white-space: nowrap; }   /* le parole corte con il trattino: src/middleware.ts */
   /* niente parola sola sull'ultima riga nelle domande, negli elenchi e nella frase del piè di pagina */
   .faq :is(h3, summary), .faq-list h3, .footer__lede { text-wrap: balance; }
