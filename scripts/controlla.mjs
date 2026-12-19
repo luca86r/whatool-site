@@ -1,6 +1,8 @@
 // Controlli del sito costruito (#4): si lancia dopo `npm run build`.
 // - ogni link interno porta a una pagina o a un file che esiste in dist/, e ogni #ancora a un id della pagina;
-// - ogni link all'App Store porta il provider token e il token di campagna della sua posizione, di 30 caratteri al massimo (pt=…&ct=en-…, #9);
+// - ogni link all'App Store porta il provider token e il token di campagna della sua posizione, di 30 caratteri al massimo (pt=…&ct=en-…, #9),
+//   nella lingua della pagina;
+// - ogni pagina tradotta dichiara le sue traduzioni (hreflang), e quelle dichiarano lei (#3);
 // - ogni codice QR si legge, e porta all'App Store con il token che ha nel nome (#9);
 // - ogni immagine ha un testo alternativo (anche vuoto, per le immagini decorative);
 // - nessuna pagina ha due volte lo stesso id.
@@ -31,16 +33,31 @@ const target = (path) => {
 };
 
 const errors = [];
+const SITE = 'https://whatool.lucarubin.com';
+/** Le traduzioni che una pagina dichiara: codice della lingua → indirizzo. */
+const alternates = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(([, l, url]) => [l, url]));
 for (const p of pages) {
   const html = readFileSync(p, 'utf8');
   const where = '/' + relative(DIST, p);
+  const lang = where.match(/^\/([a-z]{2})\//)?.[1] ?? 'en', declared = html.match(/<html\b[^>]*\slang="([^"]+)"/)?.[1];
+  if (declared && declared.slice(0, 2) !== lang) errors.push(`${where}: la pagina dichiara la lingua ${declared}`);
+  const own_alt = alternates(html), self = SITE + where.replace(/index\.html$/, '');
+  if (Object.keys(own_alt).length) {
+    if (own_alt[declared] !== self) errors.push(`${where}: hreflang senza la pagina stessa`);
+    if (!own_alt['x-default']) errors.push(`${where}: hreflang senza x-default`);
+    for (const [l, url] of Object.entries(own_alt)) {
+      const file = url.startsWith(SITE) && target(url.slice(SITE.length));
+      if (!file) errors.push(`${where}: hreflang ${l} verso una pagina che non c'è: ${url}`);
+      else if (alternates(readFileSync(file, 'utf8'))[declared] !== self) errors.push(`${where}: hreflang ${l} non ricambiato da ${url}`);
+    }
+  }
   const own = ids.get(p);
   const dup = own.filter((id, i) => own.indexOf(id) !== i);
   if (dup.length) errors.push(`${where}: id ripetuti: ${[...new Set(dup)].join(', ')}`);
   for (const [, attr, url] of html.matchAll(/\s(href|src|poster)="([^"]*)"/g)) {
     if (/^(mailto:|tel:|data:)/.test(url)) continue;
     if (/^https?:\/\//.test(url)) {
-      if (url.includes('apps.apple.com') && !/\?pt=408708&(amp;|#38;)?ct=en-[a-z0-9-]{1,27}&/.test(url)) errors.push(`${where}: link all'App Store senza i suoi token: ${url}`);
+      if (url.includes('apps.apple.com') && !new RegExp(`\\?pt=408708&(amp;|#38;)?ct=${lang}-[a-z0-9-]{1,27}&`).test(url)) errors.push(`${where}: link all'App Store senza i suoi token: ${url}`);
       continue;
     }
     const [path, hash] = url.split('#');

@@ -2,9 +2,9 @@
 // Nascono alla costruzione dallo stesso indirizzo dei pulsanti (store), e scripts/controlla.mjs li rilegge.
 import type { APIRoute } from 'astro';
 import QRCode from 'qrcode';
-import { QR_PAGES, store } from '../../lib/site';
+import { QR_TOKENS, store } from '../../lib/site';
 
-export const getStaticPaths = () => QR_PAGES.map((p) => ({ params: { ct: `en-${p}-qr` } }));
+export const getStaticPaths = () => QR_TOKENS.map((ct) => ({ params: { ct } }));
 
 const QUIET = 4;   // il margine bianco che lo standard chiede attorno al codice, in moduli
 export const GET: APIRoute = ({ params }) => {

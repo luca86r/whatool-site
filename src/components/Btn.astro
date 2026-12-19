@@ -1,7 +1,8 @@
 ---
 // Il pulsante verso l'App Store, con il token di campagna della sua posizione (#9).
 import { ARROW, store } from '../lib/site';
+import { locale } from '../i18n';
 interface Props { ct: string; label?: string; cls?: string }
-const { ct, label = 'Download on the App Store', cls = 'btn btn--primary' } = Astro.props;
+const { ct, label = locale(Astro.url.pathname).t.common.download, cls = 'btn btn--primary' } = Astro.props;
 ---
 <a class={cls} href={store(ct)}>{label}<Fragment set:html={ARROW} /></a>

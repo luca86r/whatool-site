@@ -1,7 +1,9 @@
 ---
 // L'export aperto come testo: una riga per messaggio (articolo sull'export).
+import { locale } from '../../i18n';
+const { file } = locale(Astro.url.pathname).t.article;
 ---
-<div class="n-txt" role="img" aria-label="The Family export opened as plain text: one line per message, with the date, the time, the sender and the words"><div class="ui ui-whatool wt wt-txt ">
-            <div class="wt-txt__head"><span class="wt-file__ic" aria-hidden="true"></span><b>WhatsApp Chat - Family.zip</b><small>ZIP archive</small></div>
-            <div class="wt-txt__body"><span>[</span>12/07/24, 18:20:31<span>]</span> Mom: Who’s coming to the beach on Sunday? I’ll make sandwiches{'\n'}<span>[</span>12/07/24, 18:24:02<span>]</span> Dad: Count me in, I’ll bring the chairs{'\n'}<span>[</span>12/07/24, 18:31:47<span>]</span> Mom: Bring the big umbrella{'\n'}<span>[</span>13/07/24, 09:02:15<span>]</span> Leo: I’ll bring the football{'\n'}<span>[</span>13/07/24, 09:05:40<span>]</span> Anna: Leaving at 10, the car is full</div>
+<div class="n-txt" role="img" aria-label={file.label}><div class="ui ui-whatool wt wt-txt ">
+            <div class="wt-txt__head"><span class="wt-file__ic" aria-hidden="true"></span><b>{file.name}</b><small>{file.kind}</small></div>
+            <div class="wt-txt__body">{file.lines.map(([time, text], i) => <>{i > 0 && "\n"}<span>[</span>{time}<span>]</span> {text}</>)}</div>
           </div></div>

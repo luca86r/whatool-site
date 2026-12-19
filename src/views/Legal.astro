@@ -1,0 +1,57 @@
+---
+// legal notes in direction C (#21). plan: hero 1 · notes 1 · footer 1
+// Portata da design/impianti/c/legale.html (#4).
+import Base from '../layouts/Base.astro';
+import Device from '../components/Device.astro';
+import Btn from '../components/Btn.astro';
+import StoreCard from '../components/StoreCard.astro';
+import { locale, parts } from '../i18n';
+const { lang, t } = locale(Astro.url.pathname);
+const l = t.legal;
+const own = parts(l.trademarks.own), license = parts(l.license.p), maker = parts(l.maker.p);
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #notes { --hm: 2; }
+    #notes .wrap :is(div, article):has(.store-card--big) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #notes .wrap .grid:has(.store-card--big) { gap: var(--card-gap); }
+    #notes .store-card--big { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
+    #notes .store-card--big .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title={l.seo.title} desc={l.seo.desc} ogTitle={l.seo.ogTitle} ct="legal" css={['pagine']} alternate pageCss={PAGE_CSS} close={l.close}>
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h" data-enter-whole>{l.h1}</h1>
+        <p class="hero__lead">{l.lead}</p>
+        <p class="hero__proof">{t.common.proof}</p>
+        <div class="btn-row"><Btn ct={`${lang}-legal-hero`} /></div>
+      </div>
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label={l.art}>
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="lista" eager /></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="notes" aria-labelledby="notes-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="notes-h">{l.h2}</h2>
+          <div class="faq-list page-cards legal-list">
+            <div><h3>{l.trademarks.h3}</h3><p>{l.trademarks.p}</p>
+          <p>{l.trademarks.apple}</p>
+          <p>{own[0]}<a class="link" href="mailto:whatool@lucarubin.com">{own[1]}</a>{own[2]}</p></div>
+            <div><h3>{l.license.h3}</h3><p>{license[0]}<a class="link" href="https://github.com/luca86r/whatool-site">{license[1]}</a>{license[2]}</p></div>
+            <div><h3>{l.maker.h3}</h3><p>{maker[0]}<a class="link" href="mailto:whatool@lucarubin.com">{maker[1]}</a>{maker[2]}</p></div>
+          </div>
+        </div>
+        <div class="span-6 start-7 store-col"><StoreCard big />
+          <div class="faq-list page-cards legal-list">
+            <div><h3>{l.fonts.h3}</h3><p>{l.fonts.p}</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

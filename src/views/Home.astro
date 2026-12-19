@@ -1,0 +1,129 @@
+---
+// type: software (an iPhone and iPad app; site-kind software)
+// deal: hero collage (dealt; its h1 holds 48 characters and the approved h1 has 44), nav centre, close type,
+// footer statement (the lit slab), rhythm space, buttons pill (re-dealt: solid was B's), mark: the app icon, radius round
+// palette: dealt for the trade, dark: a near-black ground #0b0d0a, light ink #f2f4ef, the app's brand green #46c832 as the
+// accent and the action; type Manrope + JetBrains Mono at scale 0.97. The app's own dark mode in every screen
+// grounds (pick.mjs, dark; the first deal gave the hero bg-field, which is B's: dealt again): search bg-band, keep bg-dots
+// moment: marquee-row, the app's ten languages running under the closing button
+// new direction (12-12-2026, build_nuova.py): alternating compositions, big captures cut by the edge, dark grounds only. plan, at 1440x900: hero 1 · how (the flow) 1 · privacy 1 · search (band) 1 · keep 1 · merge 1 · faq 1 (price taken out, 11-12-2026: no ads or purchases on the pages that sell) · footer 1
+// Portata da design/impianti/c/index.html (#4).
+import Base from '../layouts/Base.astro';
+import Device from '../components/Device.astro';
+import Rec from '../components/Rec.astro';
+import Crop from '../components/Crop.astro';
+import Btn from '../components/Btn.astro';
+import Qr from '../components/Qr.astro';
+import StoreCard from '../components/StoreCard.astro';
+import { guidePath, pagePath } from '../lib/site';
+import { locale, parts } from '../i18n';
+const { lang, t } = locale(Astro.url.pathname);
+const h = t.home;
+const [before, hit, after] = parts(h.search.p);
+---
+<Base title={h.seo.title} desc={h.seo.desc} ogDesc={h.seo.ogDesc} ct="home" cssEnd={['home']} close={h.close}>
+{/* i dati strutturati dell'app (#6): solo fatti della scheda App Store (API pubblica, 16-12-2026), la descrizione è quella di condivisione; niente valutazione (design/testi/fatti.md) */}
+<script type="application/ld+json" slot="head" set:html={JSON.stringify({
+  "@context": "https://schema.org", "@type": "MobileApplication",
+  "name": "Whatool", "alternateName": t.common.store.name,
+  "operatingSystem": h.os, "applicationCategory": "UtilitiesApplication",
+  "description": h.seo.ogDesc,
+  "url": new URL(pagePath(lang, 'home'), Astro.site).href, "installUrl": "https://apps.apple.com/app/id818579485",
+  "author": { "@type": "Person", "name": "Luca Rubin", "url": "https://lucarubin.com" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "inLanguage": ["en", "it", "es", "de", "fr", "id", "pt", "tr", "vi", "ar"],
+})} />
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h" data-enter-whole>{h.h1}</h1>
+        <p class="hero__lead">{h.lead}</p>
+        <!-- the primary stands in for Apple's official "Download on the App Store" badge, which goes in at #4 -->
+        <div class="btn-row"><Btn ct={`${lang}-home-hero`} /><a class="btn btn--secondary" href={guidePath(lang, 'export')}>{h.how}</a></div>
+        <p class="hero__proof">{t.common.proof}</p>
+        <div class="hero__qr"><p class="t-small">{t.common.scan}</p><Qr /></div>
+      </div>
+      <div class="hero__art hero__art--fan span-6 start-7" role="img" aria-label={h.art}>
+        <div class="ly-piece fan__side fan__side--l" aria-hidden="true"><Device name="lista" /></div>
+        <div class="ly-piece fan__side fan__side--r" aria-hidden="true"><Device name="chat" /></div>
+        <div class="ly-piece ly-piece--main fan__main" aria-hidden="true"><Device name="cerca-tutte" eager /></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section n-flush n-g-surface" id="how" style="--hm: 2" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">{h.steps.h2}</h2>
+      <ol class="n-steps" aria-label={h.steps.label}>{h.steps.list.map((s) => <li class="n-step"><Crop name={s.crop} alt={s.alt} /><h3>{s.h3}</h3><p>{s.p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section n-flush" id="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="grid n-split">
+        <div class="span-5">
+          <h2 id="privacy-h">{h.privacy.h2}</h2>
+          <p class="t-lead section-lead">{h.privacy.p}</p>
+          <p class="section-link"><a class="link" href={pagePath(lang, 'privacy')}>{h.privacy.link}</a></p>
+        </div>
+        <!-- the airplane-mode capture asked on whatool-swift#537 replaces senza-rete here, under the same name -->
+        <div class="n-art span-6 start-7" role="img" aria-label={h.privacy.art}><div class="n-at" style="--y: 0px"><Device name="chat" /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section n-flush n-g-green" id="search" aria-labelledby="search-h">
+    <div class="wrap">
+      <div class="grid n-split">
+        <div class="span-5">
+          <h2 id="search-h">{h.search.h2}</h2>
+          <p class="t-lead section-lead">{before}<mark class="n-hit">{hit}</mark>{after}</p>
+          <p class="n-more">{h.search.more}</p>
+        </div>
+        <div class="n-art span-6 start-7" role="img" aria-label={h.search.art}><div class="n-at" style="--y: 0px"><Device name="filtri" /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section n-flush n-g-surface" id="keep" aria-labelledby="keep-h">
+    <div class="wrap">
+      <div class="grid n-split">
+        <div class="span-5">
+          <h2 id="keep-h">{h.keep.h2}</h2>
+          <p class="t-lead section-lead">{h.keep.p}</p>
+        </div>
+        <div class="n-art n-art--file span-6 start-7"><Crop name="file" alt={h.keep.alt} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section n-flush" id="merge" aria-labelledby="merge-h">
+    <div class="wrap">
+      <div class="grid n-split">
+        <div class="span-5">
+          <h2 id="merge-h">{h.merge.h2}</h2>
+          <p class="t-lead section-lead">{h.merge.p}</p>
+        </div>
+        <div class="n-art n-art--merge span-6 start-7" role="img" aria-label={h.merge.art}>
+          <div class="n-m n-m--pick"><Device name="merge-scelta" /></div>
+          <div class="n-m n-m--video"><Rec name="video-merge" label={h.merge.video} /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="faq-h">{h.faq.h2}</h2>
+          <p class="section-link"><a class="link" href={pagePath(lang, 'faq')}>{h.faq.all}</a></p>
+          <StoreCard />
+          <p class="n-card-cta"><Btn ct={`${lang}-home-faq`} /></p>
+        </div>
+        <div class="faq span-6 start-7"><div class="faq__item"><h3>Is my chat private?</h3><p>Yes. Whatool reads and stores it on your iPhone or iPad and sends none of it to a server.</p></div><div class="faq__item"><h3>Can I try it before exporting anything?</h3><p>Yes. Open the sample chat in the app and search it right away.</p></div><div class="faq__item"><h3>Can I open a chat I exported years ago?</h3><p>Yes. Whatool opens today’s .zip exports and older .txt files, from the share sheet, Files or iCloud Drive.</p></div><div class="faq__item"><h3>Is Whatool made by WhatsApp?</h3><p>No. Whatool is an independent app by Luca Rubin, on the App Store since 2014, and is not affiliated with WhatsApp.</p></div></div>
+      </div>
+    </div>
+  </section>
+<img slot="close" class="n-close-icon" src="/comune/icona-whatool.png" alt="" width="240" height="240" loading="lazy" decoding="async">
+</Base>

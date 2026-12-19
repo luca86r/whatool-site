@@ -1,10 +1,10 @@
 ---
 // Un dettaglio ritagliato e ingrandito da una cattura (docs/percorso.md, «Catture ritagliate e ingrandite»):
 // scripts/catture.py, RITAGLI. Larghezza e altezza si leggono dal file, così un ritaglio rifatto entra senza toccare le pagine.
-import { webpSize } from '../lib/site';
+import { captureFile, webpSize, whichPage } from '../lib/site';
 interface Props { name: string; alt?: string; cls?: string }
 const { name, alt = '', cls } = Astro.props;
-const src = `/catture/ritaglio-${name}.webp`;
+const src = captureFile(`ritaglio-${name}.webp`, whichPage(Astro.url.pathname).lang);
 const { w, h } = webpSize(`public${src}`);
 ---
 <figure class:list={['n-crop', cls]}><img src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async"></figure>

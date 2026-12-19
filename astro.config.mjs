@@ -3,13 +3,21 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import fogli from './scripts/fogli.mjs';
+import { LANG_LIST, SITE_LANGS, translations } from './src/lib/site.ts';
+
+const site = 'https://whatool.lucarubin.com';
+// nella sitemap ogni pagina elenca le sue traduzioni: gli slug sono tradotti, quindi le coppie le dà il sito (src/lib/site.ts)
+const serialize = (item) => {
+  const links = translations(new URL(item.url).pathname).map((a) => ({ lang: SITE_LANGS[a.lang].html, url: site + a.path }));
+  return links.length ? { ...item, links } : item;
+};
 
 export default defineConfig({
-  site: 'https://whatool.lucarubin.com',
+  site,
   trailingSlash: 'always',
   build: { format: 'directory' },
-  i18n: { defaultLocale: 'en', locales: ['en'], routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false } },
-  // la radice porta alla lingua di partenza; la scelta della lingua del visitatore arriva con #3
+  i18n: { defaultLocale: 'en', locales: LANG_LIST, routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false } },
+  // la radice porta sempre all'inglese, senza guardare la lingua del browser: la lingua si cambia nel piè di pagina (#3)
   redirects: { '/': '/en/' },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/404/') }), fogli()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/404/'), serialize }), fogli()],
 });

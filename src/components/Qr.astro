@@ -2,5 +2,6 @@
 // Il codice QR verso l'App Store, con il token di campagna della pagina in cui sta (#9).
 // 90 px: 45 moduli, margine compreso, di 2 px ciascuno; a una misura non multipla di 45 non si legge su uno schermo normale.
 import { qrToken } from '../lib/site';
+import { locale } from '../i18n';
 ---
-<img src={`/qr/${qrToken(Astro.url.pathname)}.svg`} alt="QR code for Whatool on the App Store" width="90" height="90">
+<img src={`/qr/${qrToken(Astro.url.pathname)}.svg`} alt={locale(Astro.url.pathname).t.common.qrAlt} width="90" height="90">

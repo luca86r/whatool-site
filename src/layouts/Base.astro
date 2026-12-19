@@ -4,7 +4,8 @@
 // dell'app, poi i fogli del sito; la regia (docs/percorso.md) chiude il body.
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { store, type PageKey } from '../lib/site';
+import { SITE_LANGS, store, translations, type PageKey } from '../lib/site';
+import { locale } from '../i18n';
 
 interface Props {
   /** <title> e descrizione per i motori di ricerca. */
@@ -37,7 +38,10 @@ interface Props {
   crumbs?: [string, string][];
 }
 const { title, desc, ogTitle = title, ogDesc = desc, ogType = 'website', ct, campaign, bar = true, here, css = [], cssEnd = [], alternate = false, pageCss, close, noindex = false, crumbs } = Astro.props;
+const { lang, t } = locale(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// la stessa pagina nelle altre lingue (#3, #6): per Google, l'inglese è quella per chi parla una lingua che il sito non ha
+const alternates = translations(Astro.url.pathname).map((a) => ({ lang: a.lang, html: SITE_LANGS[a.lang].html, href: new URL(a.path, Astro.site).href }));
 // l'anteprima di ogni pagina è la foto del suo primo schermo, 1200 x 630: la fa scripts/anteprime.mjs alla pubblicazione (#6)
 const share = new URL(`/anteprime/${Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'home'}.jpg`, Astro.site).href;
 const breadcrumbs = crumbs && {
@@ -46,7 +50,7 @@ const breadcrumbs = crumbs && {
 };
 ---
 <!doctype html>
-<html lang="en" data-type="software" data-radius="round" data-ground="sage" data-buttons="pill" data-motion>
+<html lang={SITE_LANGS[lang].html} dir={(SITE_LANGS[lang].dir as string) === 'rtl' ? 'rtl' : undefined} data-type="software" data-radius="round" data-ground="sage" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -69,11 +73,13 @@ const breadcrumbs = crumbs && {
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="Whatool news" href="/en/news/rss.xml">
+{lang === 'en' && <link rel="alternate" type="application/rss+xml" title="Whatool news" href="/en/news/rss.xml">}
 <meta name="theme-color" content="#0b0d0a">
 {!noindex && <link rel="canonical" href={canonical}>}
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
+{alternates.map((a) => <link rel="alternate" hreflang={a.html} href={a.href}>)}
+{alternates.filter((a) => a.lang === 'en').map((a) => <link rel="alternate" hreflang="x-default" href={a.href}>)}
 {breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}
 <slot name="head" />
 <!-- i font sono del sito (css/font.css); il latino di Manrope parte subito, insieme ai fogli. I fogli della testa
@@ -101,13 +107,13 @@ const breadcrumbs = crumbs && {
 <link rel="modulepreload" href="/assets/moments/marquee-row/moment.js">
 </head>
 <body>
-<Nav ct={campaign ?? `en-${ct}-header`} here={here} />
+<Nav ct={campaign ?? `${lang}-${ct}-header`} here={here} />
 <main id="top">
 <slot />
 </main>
-<Footer ct={campaign ?? `en-${ct}-close`} title={close.title} line={close.line}><slot name="close" /></Footer>
-{bar && <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href={store(campaign ?? `en-${ct}-sticky`)}>Get Whatool free</a>
+<Footer ct={campaign ?? `${lang}-${ct}-close`} title={close.title} line={close.line}><slot name="close" /></Footer>
+{bar && <nav class="actionbar" aria-label={t.common.quick}>
+  <a class="btn btn--primary" href={store(campaign ?? `${lang}-${ct}-sticky`)}>{t.common.get}</a>
 </nav>}
 <script is:inline type="module" src="/assets/system.js"></script>
 <script is:inline type="module" src="/assets/motion/motion.js"></script>

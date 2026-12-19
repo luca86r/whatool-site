@@ -1,0 +1,82 @@
+---
+// support in direction C (#21): «we» is allowed here (fatti.md, «Voce»). No response time is promised.
+// The email beside «Report a problem» is the one the app writes. plan: hero 1 · try 1 · report 1 · restore 1 · footer 1
+// Portata da design/impianti/c/supporto.html (#4).
+import Base from '../layouts/Base.astro';
+import Device from '../components/Device.astro';
+import Crop from '../components/Crop.astro';
+import { guidePath, pagePath } from '../lib/site';
+import { locale, parts } from '../i18n';
+const { lang, t } = locale(Astro.url.pathname);
+const s = t.support;
+const [before, mail, after] = parts(s.report.write);
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #try { --hm: 2; }
+    #try .wrap :is(div, article):has(.panel) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #try .wrap .grid:has(.panel) { gap: var(--card-gap); }
+    #try .panel { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
+    #try .panel .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title={s.seo.title} desc={s.seo.desc} ogTitle={s.seo.ogTitle} ct="support" here="support" css={['pagine']} alternate pageCss={PAGE_CSS} close={s.close}>
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h" data-enter-whole>{s.h1}</h1>
+        <p class="hero__lead">{s.lead}</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#report">{s.toReport}</a><a class="btn btn--secondary" href="#restore">{s.toRestore}</a></div>
+      </div>
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label={s.art}>
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="guida-export" eager /></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="try" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="try-h">{s.try.h2}</h2></div>
+      <div class="grid page-cards">
+        <article class="card card--open page-card span-4">
+          <div class="panel panel--crop" aria-hidden="true"><Crop name="condividi" /></div>
+          <h3><a href={guidePath(lang, 'export')}>{s.try.export.h3}</a></h3>
+          <p>{s.try.export.p}</p>
+        </article>
+        <article class="card card--open page-card span-4">
+          <div class="panel panel--crop" aria-hidden="true"><Crop name="importa" /></div>
+          <h3><a href={guidePath(lang, 'help')}>{s.try.help.h3}</a></h3>
+          <p>{s.try.help.p}</p>
+        </article>
+        <article class="card card--open page-card span-4">
+          <div class="panel" aria-hidden="true"><div class="stage-device"><Device name="lista" /></div></div>
+          <h3><a href={pagePath(lang, 'faq')}>{s.try.faq.h3}</a></h3>
+          <p>{s.try.faq.p}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="report" aria-labelledby="report-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="report-h">{s.report.h2}</h2>
+          <p class="t-lead section-lead">{s.report.lead}</p>
+          <p class="section-lead">{before}<a class="link mail" href="mailto:whatool@lucarubin.com">{mail}</a>{after}</p>
+          <ul class="notes">{s.report.list.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label={s.report.art}><Crop name="bug" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="restore" aria-labelledby="restore-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="restore-h">{s.restore.h2}</h2>
+          <p class="t-lead section-lead">{s.restore.p}</p>
+        </div>
+        <div class="span-6 start-7 n-crops" role="img" aria-label={s.restore.art}><Crop name="impostazioni" /><Crop name="ripristina" /></div>
+      </div>
+    </div>
+  </section>
+</Base>

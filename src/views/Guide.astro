@@ -1,0 +1,101 @@
+---
+// the guide index of direction C (#21): the hero of the article, then the three groups of struttura.md §2, each article a card
+// that carries the capture of what it explains. Every card links its article (#11).
+// moment: marquee-row in the close, as on the home. plan, at 1440x900: hero 1 · out 1 · read 1 · help 1 · footer 1
+// Portata da design/impianti/c/guida-indice.html (#4).
+import Base from '../layouts/Base.astro';
+import Device from '../components/Device.astro';
+import Rec from '../components/Rec.astro';
+import Crop from '../components/Crop.astro';
+import Btn from '../components/Btn.astro';
+import Qr from '../components/Qr.astro';
+import { guidePath } from '../lib/site';
+import { locale } from '../i18n';
+const { lang, t } = locale(Astro.url.pathname);
+const g = t.guide;
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #out { --hm: 2; }
+    #out .wrap :is(div, article):has(.panel) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #out .wrap .grid:has(.panel) { gap: var(--s-7); }   /* two cards, each with its title and line: the gap of the page's other stacked cards */
+    #out .panel { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
+    #out .panel .device { --dev-w: min(80%, 290px); }
+    #read { --hm: 2; }
+    #read .wrap :is(div, article):has(.big-card > .panel), #read .big-card { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #read .wrap .grid:has(.big-card > .panel) { gap: var(--card-gap); }
+    #read .big-card > .panel { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
+    #read .big-card > .panel .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title={g.seo.title} desc={g.seo.desc} ogTitle={g.seo.ogTitle} ct="guide" here="guide" css={['pagine']} alternate pageCss={PAGE_CSS} close={g.close}>
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h" data-enter-whole>{g.h1}</h1>
+        <p class="hero__lead">{g.lead}</p>
+        <p class="hero__proof">{t.common.proof}</p>
+        <div class="btn-row"><Btn ct={`${lang}-guide-hero`} /><a class="btn btn--secondary" href={guidePath(lang, 'export')}>{g.start}</a></div>
+        <div class="hero__qr"><p class="t-small">{t.common.scan}</p><Qr /></div>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label={g.art}>
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="guida-export" eager /></div>
+        <div class="ly-piece ly-piece--note" aria-hidden="true">
+          <Device name="condividi" />
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="out" aria-labelledby="out-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="out-h">{g.out}</h2></div>
+      <div class="grid page-cards out-cards">
+        <article class="card card--open page-card span-6" id="a-export">
+          <div class="panel panel--crop panel--black" aria-hidden="true"><Crop name="condividi" /><div class="stage-device stage-device--frame"><Device name="condividi" /></div></div>
+          <h3><a href={guidePath(lang, 'export')}>{g.cards.export[0]}</a></h3>
+          <p>{g.cards.export[1]}</p>
+        </article>
+        <article class="card card--open page-card span-6" id="a-line">
+          <div class="panel panel--black" aria-hidden="true"><div class="stage-device stage-device--frame"><Device name="chat" /></div></div>
+          <h3><a href={guidePath(lang, 'line')}>{g.cards.line[0]}</a></h3>
+          <p>{g.cards.line[1]}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="read" aria-labelledby="read-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="read-h">{g.read}</h2></div>
+      <div class="grid grid--top page-cards">
+        <article class="card card--open span-6 big-card" id="a-search">
+          <div class="panel" aria-hidden="true"><div class="stage-device"><Rec name="video-cerca" label={g.video} /></div></div>
+          <h3><a href={guidePath(lang, 'search')}>{g.cards.search[0]}</a></h3><p>{g.cards.search[1]}</p>
+        </article>
+        <div class="span-6 rows">
+          <article class="row-card" id="a-open">
+            <div><h3><a href={guidePath(lang, 'open')}>{g.cards.open[0]}</a></h3><p>{g.cards.open[1]}</p></div>
+          </article>
+          <article class="row-card" id="a-old">
+            <div><h3><a href={guidePath(lang, 'old')}>{g.cards.old[0]}</a></h3><p>{g.cards.old[1]}</p></div>
+          </article>
+          <article class="row-card" id="a-merge">
+            <div><h3><a href={guidePath(lang, 'merge')}>{g.cards.merge[0]}</a></h3><p>{g.cards.merge[1]}</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="help" aria-labelledby="help-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="help-h">{g.help}</h2>
+          <div class="faq-list page-cards"><div id="a-purchases"><h3><a href={guidePath(lang, 'purchases')}>{g.cards.purchases[0]}</a></h3><p>{g.cards.purchases[1]}</p></div><div id="a-troubleshooting"><h3><a href={guidePath(lang, 'help')}>{g.cards.help[0]}</a></h3><p>{g.cards.help[1]}</p></div></div>
+        </div>
+        <div class="frame frame--lit frame--split stage-device span-6 start-7">
+          <Device name="importa" alt={g.importAlt} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

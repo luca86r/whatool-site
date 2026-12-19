@@ -1,10 +1,11 @@
 ---
 // I link di un articolo: guide:<articolo>[#ancora] porta a un altro articolo, store: all'App Store con il token della pagina.
 import { guidePath, store, type GuideKey } from '../../lib/site';
+import { locale } from '../../i18n';
 interface Props { href: string }
 const { href } = Astro.props;
 const { ct } = Astro.locals as { ct: string };
 const [key, hash] = href.replace(/^guide:/, '').split('#');
-const to = href === 'store:' ? store(ct) : href.startsWith('guide:') ? guidePath(key as GuideKey) + (hash ? `#${hash}` : '') : href;
+const to = href === 'store:' ? store(ct) : href.startsWith('guide:') ? guidePath(locale(Astro.url.pathname).lang, key as GuideKey) + (hash ? `#${hash}` : '') : href;
 ---
 <a class="link" href={to}><slot /></a>

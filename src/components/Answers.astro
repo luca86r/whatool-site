@@ -1,0 +1,9 @@
+---
+// Le domande e risposte della FAQ, ognuna aperta, con il link alla guida dove c'è altro da dire.
+import type { Question } from '../i18n/en';
+import { linkTo, locale } from '../i18n';
+interface Props { list: Question[] }
+const { list } = Astro.props;
+const { lang } = locale(Astro.url.pathname);
+---
+{list.map(({ q, a, link }) => <details open><summary>{q}</summary><p>{a}</p>{link && <a class="link more" href={linkTo(lang, link[1])}>{link[0]}</a>}</details>)}
