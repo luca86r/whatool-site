@@ -235,3 +235,5 @@ Testi accorciati dopo la revisione di design e ricontrollati da un revisore ling
 | Supporto, scheda | Cómo exportar un chat de WhatsApp | Come esportare una chat WhatsApp |
 | FAQ, link sugli acquisti | Cómo restaurar tus compras | Come ripristinare i tuoi acquisti (porta alla sezione giusta dell'articolo) |
 | Privacy, link | Política de privacidad completa de la app | Informativa privacy completa dell'app |
+
+Con le catture in spagnolo (whatool-swift#550), l'esempio del file esportato dice «Yo hago tortas», come il messaggio che si vede nella cattura. Controllato dal revisore.

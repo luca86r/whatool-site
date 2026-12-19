@@ -41,7 +41,7 @@ Il **codice** del sito è sotto licenza MIT. I **contenuti** (testi, traduzioni,
 
 1. Una riga in `SITE_LANGS` e i suoi indirizzi in `SLUGS` (`src/lib/site.ts`).
 2. I testi in `src/i18n/<lingua>.ts` (e la riga in `src/i18n/index.ts`) e gli otto articoli in `src/content/guida/<lingua>/`, dall'inglese approvato, con il glossario di `design/testi/glossario.md` e il revisore (`docs/percorso.md`, «Lingue e traduzioni»).
-3. Le catture in quella lingua, se ci sono, in `public/catture/<lingua>/`, con gli stessi nomi: quelle che mancano restano in inglese.
+3. Le catture in quella lingua, con gli stessi nomi: `python3 scripts/catture.py <cartella delle catture>/<lingua> <lingua>` le mette in `public/catture/<lingua>/`. Quelle che mancano restano in inglese. Le altezze dei ritagli vanno riguardate: dove un testo più lungo sposta le righe, si correggono in `RITAGLI_LINGUA`.
 
 Il selettore nel piè di pagina, `hreflang`, la sitemap e i codici QR seguono da soli; `npm run controlla` verifica che ogni pagina e le sue traduzioni si dichiarino a vicenda.
 

@@ -1,0 +1,29 @@
+{
+  "app_version": "3.0 (in collaudo)",
+  "commit": "0a2cff49",
+  "note": "Catture dalla 3.0 in collaudo (release/3.0, 0a2cff49, build Debug), con il test e lo script della #550: è la versione che uscirà sullo Store, dove oggi c'è la 2.5. App e sistema nella lingua della cartella: File, foglio di condivisione e tastiera compresi. Stessi passi dell'inglese; dove un testo più lungo sposta le righe, l'inquadratura cambia di conseguenza. gratis non c'è perché il sito non la usa. In merge il primo messaggio in cima è tagliato dalla fascia «MODO MERGE». ripristina contiene i prodotti di «Funzioni aggiuntive» in inglese e con i prezzi in dollari, perché vengono dalla configurazione StoreKit locale: la cattura serve solo per il pulsante di ripristino, tradotto, nella fascia da y 2290 a y 2550 come l'inglese.",
+  "generated": "2026-12-19",
+  "appearance": "dark",
+  "language": "pt-BR",
+  "files": [
+    "cerca-chat__iPadPro13M5.png",
+    "cerca-chat__iPhone18ProMax.png",
+    "cerca-tutte__iPhone18ProMax.png",
+    "chat__iPhone18ProMax.png",
+    "condividi__iPhone18ProMax.png",
+    "file__iPhone18ProMax.png",
+    "filtri__iPhone18ProMax.png",
+    "guida-export__iPhone18ProMax.png",
+    "importa__iPhone18ProMax.png",
+    "impostazioni__iPhone18ProMax.png",
+    "lista__iPhone18ProMax.png",
+    "merge-scelta__iPhone18ProMax.png",
+    "merge__iPhone18ProMax.png",
+    "ripristina__iPhone18ProMax.png",
+    "senza-rete__iPhone18ProMax.png",
+    "video-cerca__iPhone18ProMax.mp4",
+    "video-importa__iPhone18ProMax.mp4",
+    "video-merge__iPhone18ProMax.mp4"
+  ],
+  "skipped": {}
+}

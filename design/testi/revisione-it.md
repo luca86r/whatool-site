@@ -274,3 +274,5 @@ Testi accorciati dopo la revisione di design e ricontrollati da un revisore ling
 | FAQ, link sugli acquisti | Come ripristinare gli acquisti (porta alla sezione giusta dell'articolo) |
 | Privacy, link | Informativa privacy completa dell’app |
 | Note legali, titolo | Note legali dell’app Whatool |
+
+Con le catture in italiano (whatool-swift#550), due testi alternativi del foglio Filtri non citano più «Al», che nella cattura non si vede. Controllati dal revisore.

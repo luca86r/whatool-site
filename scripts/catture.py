@@ -4,7 +4,10 @@ Le catture le produce il progetto Swift e restano nel suo perimetro (sito/cattur
 dell'app). Questo script le va a prendere lì e ne ricava le versioni per il web in public/catture/,
 con gli stessi nomi: una cattura nuova con lo stesso nome entra nelle pagine senza toccarle.
 
-    python3 scripts/catture.py <cartella delle catture>
+    python3 scripts/catture.py <cartella delle catture>            # le inglesi, in public/catture/
+    python3 scripts/catture.py <cartella delle catture>/it it      # una lingua, in public/catture/it/ (whatool-swift#550)
+
+Le pagine di una lingua usano le sue catture e, dove una manca, quella inglese (captureFile in src/lib/site.ts).
 
 - PNG -> WebP alla larghezza che serve (iPhone 780 px, il doppio della cornice più larga; iPad 1200 px). WebP e non
   JPEG (#6): a parità di aspetto pesa meno della metà, e lo leggono tutti i browser da Safari 14. Serve cwebp
@@ -22,7 +25,7 @@ import json, os, subprocess, sys, tempfile
 SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = os.path.join(SITE, 'public', 'catture')
 WIDTH = {'iPhone18ProMax': 780, 'iPadPro13M5': 1200}
-TAGLIO = {'video-cerca': 0.5}
+TAGLIO = {'video-cerca': 0.5}   # solo la registrazione inglese: quelle delle altre lingue partono dalla chat ferma
 FINE = {'video-cerca', 'video-merge', 'video-importa'}
 RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo[, margine tolto a destra e a sinistra]]); un ritaglio dell'iPad si riduce a 1320 px
     'ritaglio-condividi': ('condividi', 790, 1975),   # il foglio di condivisione intero
@@ -41,6 +44,18 @@ RITAGLI = {  # nome del ritaglio: (cattura, da y, a y[, dispositivo[, margine to
     'ritaglio-app-merge': ('merge-scelta', 160, 1190),
     'ritaglio-app-ipad': ('cerca-chat', 52, 1663, 'iPadPro13M5'),
 }
+# Dove in una lingua i testi sono più lunghi e le righe si spostano (#3). I tre ritagli della FAQ restano alla stessa proporzione fra loro.
+APP = {  # il primo risultato va su due righe
+    'ritaglio-app-cerca': ('cerca-tutte', 160, 1215),
+    'ritaglio-app-merge': ('merge-scelta', 160, 1215),
+    'ritaglio-app-ipad': ('cerca-chat', 52, 1702, 'iPadPro13M5'),
+}
+RITAGLI_LINGUA = {
+    # il foglio Filtri si ferma prima dell'angolo in basso, dove spunta un messaggio della chat sotto
+    'es': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2834, 'iPhone18ProMax', 40)},
+    'pt': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2806, 'iPhone18ProMax', 40)},
+    'it': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2760, 'iPhone18ProMax', 40)},   # le persone vanno su due righe: si ferma a «Dal»
+}
 
 
 def run(*a):
@@ -58,7 +73,11 @@ def webp(ffmpeg_in, vf, out):
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    global OUT
     src_dir = os.path.abspath(sys.argv[1])
+    lang = sys.argv[2] if len(sys.argv) > 2 else None
+    if lang:
+        OUT = os.path.join(OUT, lang)
     man = json.load(open(os.path.join(src_dir, 'manifest.json')))
     os.makedirs(OUT, exist_ok=True)
     for f in man['files']:
@@ -69,17 +88,24 @@ def main():
             webp(['-i', src], f'scale={w}:-2:flags=lanczos', name)
         elif ext == '.mp4':
             base = name.split('__')[0]
-            cut = ['-ss', str(TAGLIO[base])] if base in TAGLIO else []
+            cut = ['-ss', str(TAGLIO[base])] if base in TAGLIO and not lang else []
             run('ffmpeg', '-v', 'error', '-y', *cut, '-i', src, '-an', '-vf', 'scale=720:-2:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(OUT, name + '.mp4'))
             at = ['-sseof', '-0.2'] if base in FINE else cut
             webp([*at, '-i', src], 'scale=720:-2:flags=lanczos', name)
-    for out, (base, y0, y1, *dev) in RITAGLI.items():
+    crops = {**RITAGLI, **RITAGLI_LINGUA.get(lang, {})}
+    missing = []
+    for out, (base, y0, y1, *dev) in crops.items():
         src = os.path.join(src_dir, f"{base}__{dev[0] if dev else 'iPhone18ProMax'}.png")
+        if lang and not os.path.exists(src):   # la cattura manca in questa lingua: la pagina usa il ritaglio inglese
+            missing.append(out)
+            continue
         x = dev[1] if len(dev) > 1 else 0
         webp(['-i', src], f"crop=iw-{2 * x}:{y1 - y0}:{x}:{y0},scale='min(iw,1320)':-2:flags=lanczos", out)
     json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2, ensure_ascii=False)
-    print(f"{len(man['files'])} catture e {len(RITAGLI)} ritagli da {src_dir} (app {man.get('app_version')}, {man.get('generated')})")
+    print(f"{len(man['files'])} catture e {len(crops) - len(missing)} ritagli da {src_dir} (app {man.get('app_version')}, {man.get('generated')})")
+    if missing:
+        print('restano in inglese:', ', '.join(missing))
 
 
 if __name__ == '__main__':
