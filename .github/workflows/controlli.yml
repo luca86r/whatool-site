@@ -22,7 +22,8 @@ jobs:
         run: npm run build
       - name: Link, ancore, token di campagna, testi alternativi
         run: node scripts/controlla.mjs
-  # Il rendering in Chromium, Firefox e WebKit (il motore di Safari): tests/rendering.spec.ts, un motore per lavoro.
+  # Il rendering in Chromium, Firefox e WebKit (il motore di Safari): tests/rendering.spec.ts, un motore per lavoro,
+  # con le pagine divise in tre parti: con più lingue (#3) le pagine sono molte, e le parti girano insieme.
   # Se un controllo fallisce, il rapporto con le tracce si scarica dalla pagina del lavoro (Artifacts).
   rendering:
     runs-on: ubuntu-latest
@@ -30,6 +31,7 @@ jobs:
       fail-fast: false
       matrix:
         motore: [chromium, firefox, webkit]
+        parte: [1, 2, 3]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -41,17 +43,17 @@ jobs:
       - name: Il motore e le sue librerie di sistema
         run: npx playwright install --with-deps ${{ matrix.motore }}
       - name: Rendering in ${{ matrix.motore }}
-        run: npx playwright test --project=${{ matrix.motore }}
+        run: npx playwright test --project=${{ matrix.motore }} --shard=${{ matrix.parte }}/3
       # le anteprime di condivisione si fanno alla pubblicazione: qui si prova che lo script giri (#6)
       - name: Anteprime di condivisione
-        if: matrix.motore == 'chromium'
+        if: matrix.motore == 'chromium' && matrix.parte == 1
         run: node scripts/anteprime.mjs
       # le foto intere delle pagine, da guardare prima di unire: si scaricano da Artifacts
       - name: Foto delle pagine
-        if: matrix.motore == 'chromium'
+        if: matrix.motore == 'chromium' && matrix.parte == 1
         run: node scripts/foto.mjs
       - uses: actions/upload-artifact@v4
-        if: matrix.motore == 'chromium'
+        if: matrix.motore == 'chromium' && matrix.parte == 1
         with:
           name: foto
           path: foto
@@ -59,7 +61,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: rendering-${{ matrix.motore }}
+          name: rendering-${{ matrix.motore }}-${{ matrix.parte }}
           path: playwright-report
           retention-days: 7
   # Lighthouse (#6): prestazioni, accessibilità, buone pratiche e SEO delle pagine principali, sopra 0,9 su telefono.

@@ -14,6 +14,9 @@ export const store = (ct: string) => `https://apps.apple.com/app/apple-store/id8
  */
 export const SITE_LANGS = {
   en: { html: 'en', name: 'English', dir: 'ltr' },
+  es: { html: 'es', name: 'Español', dir: 'ltr' },
+  it: { html: 'it', name: 'Italiano', dir: 'ltr' },
+  pt: { html: 'pt-BR', name: 'Português', dir: 'ltr' },
 } as const;
 export type Lang = keyof typeof SITE_LANGS;
 export const LANG_LIST = Object.keys(SITE_LANGS) as Lang[];
@@ -34,6 +37,45 @@ export const SLUGS: Record<Lang, Slugs> = {
       merge: 'merge-whatsapp-chats',
       purchases: 'remove-ads-and-restore-purchases',
       help: 'troubleshooting',
+    },
+  },
+  es: {
+    guide: 'guia', faq: 'preguntas-frecuentes', support: 'soporte', privacy: 'privacidad', legal: 'aviso-legal',
+    articles: {
+      export: 'exportar-chat-whatsapp-iphone',
+      line: 'exportar-chat-line',
+      open: 'abrir-chat-whatsapp-exportado',
+      search: 'buscar-en-chat-whatsapp',
+      old: 'encontrar-mensajes-antiguos-whatsapp',
+      merge: 'combinar-chats-whatsapp',
+      purchases: 'eliminar-publicidad-y-restaurar-compras',
+      help: 'solucion-de-problemas',
+    },
+  },
+  it: {
+    guide: 'guida', faq: 'domande-frequenti', support: 'assistenza', privacy: 'privacy', legal: 'note-legali',
+    articles: {
+      export: 'esportare-chat-whatsapp-iphone',
+      line: 'esportare-chat-line',
+      open: 'aprire-chat-whatsapp-esportata',
+      search: 'cercare-in-chat-whatsapp',
+      old: 'trovare-vecchi-messaggi-whatsapp',
+      merge: 'unire-chat-whatsapp',
+      purchases: 'rimuovere-pubblicita-e-ripristinare-acquisti',
+      help: 'risoluzione-problemi',
+    },
+  },
+  pt: {
+    guide: 'guia', faq: 'perguntas-frequentes', support: 'suporte', privacy: 'privacidade', legal: 'aviso-legal',
+    articles: {
+      export: 'exportar-conversa-whatsapp-iphone',
+      line: 'exportar-conversa-line',
+      open: 'abrir-conversa-whatsapp-exportada',
+      search: 'buscar-em-conversa-whatsapp',
+      old: 'encontrar-mensagens-antigas-whatsapp',
+      merge: 'juntar-conversas-whatsapp',
+      purchases: 'remover-anuncios-e-restaurar-compras',
+      help: 'solucao-de-problemas',
     },
   },
 };

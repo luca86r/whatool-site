@@ -9,7 +9,10 @@
         "http://localhost/en/guide/search-whatsapp-chat/",
         "http://localhost/en/faq/",
         "http://localhost/en/support/",
-        "http://localhost/en/news/whatool-2-5/"
+        "http://localhost/en/news/whatool-2-5/",
+        "http://localhost/es/",
+        "http://localhost/it/",
+        "http://localhost/pt/"
       ],
       "numberOfRuns": 3
     },
