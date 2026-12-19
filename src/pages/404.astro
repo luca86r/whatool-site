@@ -3,13 +3,13 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Btn from '../components/Btn.astro';
-import { PAGES, guidePath } from '../lib/site';
+import { guidePath, pagePath } from '../lib/site';
 ---
 <Base title="Whatool | Page not found" desc="This page isn’t here. Try the guide, the Whatool FAQ or the home." ct="404" css={['pagine']} alternate noindex
       close={{ title: 'Looking for a way to read an exported chat?', line: 'Whatool opens it on your iPhone or iPad, free.' }}>
   <PageHero h1="This page isn’t here, but the Whatool chat guide is" lead="The address may be old or mistyped. Try one of these:" main="cerca-chat"
             label="Whatool on iPhone, a chat searched for “beach”" qr={false} proof={false}>
-    <ul class="links-404" slot="extra"><li><a class="link" href={guidePath('export')}>How to export a WhatsApp chat on iPhone</a></li><li><a class="link" href={PAGES.guide}>Guide</a></li><li><a class="link" href={PAGES.faq}>Whatool FAQ</a></li><li><a class="link" href={PAGES.home}>Home</a></li></ul>
+    <ul class="links-404" slot="extra"><li><a class="link" href={guidePath('en', 'export')}>How to export a WhatsApp chat on iPhone</a></li><li><a class="link" href={pagePath('en', 'guide')}>Guide</a></li><li><a class="link" href={pagePath('en', 'faq')}>Whatool FAQ</a></li><li><a class="link" href={pagePath('en', 'home')}>Home</a></li></ul>
     <Btn slot="buttons" ct="en-404-hero" />
   </PageHero>
 </Base>

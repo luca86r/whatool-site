@@ -1,0 +1,25 @@
+---
+// Tutte le pagine tradotte del sito (#3): ogni lingua di SITE_LANGS ha le stesse pagine, agli indirizzi di SLUGS. Il modello di
+// una pagina è uno solo, in src/views/, e i testi arrivano da src/i18n/ e da src/content/guida/ nella lingua dell'indirizzo.
+// Le novità (en/news) e la 404 hanno una lingua sola e restano file a sé.
+import Home from '../../views/Home.astro';
+import Faq from '../../views/Faq.astro';
+import Support from '../../views/Support.astro';
+import Privacy from '../../views/Privacy.astro';
+import Legal from '../../views/Legal.astro';
+import Guide from '../../views/Guide.astro';
+import Article from '../../views/Article.astro';
+import { GUIDE_KEYS, LANG_LIST, SECTIONS, guidePath, pagePath, type GuideKey, type Section } from '../../lib/site';
+
+type Props = { page: 'home' | Section; article?: GuideKey };
+export function getStaticPaths() {
+  const path = (url: string) => url.split('/').slice(2, -1).join('/') || undefined;
+  return LANG_LIST.flatMap((lang) => [
+    ...(['home', ...SECTIONS] as const).map((page) => ({ params: { lang, path: path(pagePath(lang, page)) }, props: { page } as Props })),
+    ...GUIDE_KEYS.map((article) => ({ params: { lang, path: path(guidePath(lang, article)) }, props: { page: 'guide', article } as Props })),
+  ]);
+}
+const { page, article } = Astro.props as Props;
+const View = { home: Home, faq: Faq, support: Support, privacy: Privacy, legal: Legal, guide: Guide }[page];
+---
+{article ? <Article article={article} /> : <View />}

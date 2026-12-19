@@ -6,7 +6,7 @@ import Btn from '../../../components/Btn.astro';
 import StoreCard from '../../../components/StoreCard.astro';
 import Qr from '../../../components/Qr.astro';
 import { versioni } from '../../../lib/versioni';
-import { PAGES, store, versionPath } from '../../../lib/site';
+import { NEWS, store, versionPath } from '../../../lib/site';
 
 export async function getStaticPaths() {
   return (await versioni()).map((entry) => ({ params: { slug: versionPath(entry.data.version).split('/')[3] }, props: { entry } }));
@@ -18,13 +18,13 @@ const desc = entry.data.description ?? `What’s new in Whatool ${v} for iPhone 
 // le note: la lista del file Markdown, con la classe del modello approvato
 const notes = (entry.rendered?.html ?? '').replace('<ul>', '<ul class="notes">');
 ---
-<Base crumbs={[['News', PAGES.news], [`Whatool ${v}`, versionPath(v)]]} title={title} desc={desc} ogType="article" ct="news" css={['pagine', 'articolo', 'versione']} alternate
+<Base crumbs={[['News', NEWS], [`Whatool ${v}`, versionPath(v)]]} title={title} desc={desc} ogType="article" ct="news" css={['pagine', 'articolo', 'versione']} alternate
       close={{ title: 'New to Whatool?', line: 'It opens the chats you export from WhatsApp and searches them on iPhone and iPad. Free, and your chats stay on your device.' }}>
   <section class="hero n-article n-version" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="grid n-article__grid">
         <article class="n-read span-7">
-          <nav class="crumbs t-small" aria-label="Breadcrumb"><a href={PAGES.news}>News</a> › <span>Whatool {v}</span></nav>
+          <nav class="crumbs t-small" aria-label="Breadcrumb"><a href={NEWS}>News</a> › <span>Whatool {v}</span></nav>
           <h1 id="hero-h" data-enter-whole>What’s new in Whatool {v} for iPhone and iPad</h1>
           <p class="t-small version-date"><time datetime={date}>{month}</time></p>
           <p class="hero__lead">{intro}</p>
@@ -32,7 +32,7 @@ const notes = (entry.rendered?.html ?? '').replace('<ul>', '<ul class="notes">')
           <h2 id="notes-h">In this version</h2>
           <Fragment set:html={notes} />
           <p class="n-version__update"><b>Already have Whatool?</b> <a class="link" href={store('en-news-update')}>Update it from the App Store</a>.</p>
-          <p><a class="link back" href={PAGES.news}>All versions</a></p>
+          <p><a class="link back" href={NEWS}>All versions</a></p>
         </article>
         <aside class="n-aside span-4 start-9" aria-label="Get Whatool">
           <div class="n-aside__card">

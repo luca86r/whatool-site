@@ -1,7 +1,7 @@
 // Il feed RSS delle novità (#6): una voce per versione, dalla più recente, con la riga dell'elenco e le note della pagina.
 import type { APIRoute } from 'astro';
 import { versioni } from '../../../lib/versioni';
-import { PAGES, versionPath } from '../../../lib/site';
+import { NEWS, versionPath } from '../../../lib/site';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
       `<pubDate>${pubDate}</pubDate><description>${esc(`<p>${data.intro}</p>${rendered?.html ?? ''}`)}</description></item>`;
   });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>` +
-    `<title>Whatool news</title><link>${url(PAGES.news)}</link><description>Every version of Whatool since its return in 2026, newest first.</description>` +
+    `<title>Whatool news</title><link>${url(NEWS)}</link><description>Every version of Whatool since its return in 2026, newest first.</description>` +
     `<language>en</language><atom:link href="${url('/en/news/rss.xml')}" rel="self" type="application/rss+xml"/>${items.join('')}</channel></rss>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
 };

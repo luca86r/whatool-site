@@ -3,8 +3,9 @@
 import Btn from '../Btn.astro';
 import Device from '../Device.astro';
 import Rec from '../Rec.astro';
+import { locale } from '../../i18n';
 interface Props { title: string; proof?: string; video?: string; name?: string; alt: string }
-const { title, proof = 'Free on the App Store · the chat stays on your device', video, name, alt } = Astro.props;
+const { title, proof = locale(Astro.url.pathname).t.article.proof, video, name, alt } = Astro.props;
 const { ct } = Astro.locals as { ct: string };
 ---
 <div class="n-open" id="open">

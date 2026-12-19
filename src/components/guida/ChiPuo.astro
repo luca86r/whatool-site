@@ -1,7 +1,9 @@
 ---
 // Chi può togliere Restricted chat, in un gruppo e in una chat a due (articolo sull'export).
+import { locale } from '../../i18n';
+const { who } = locale(Astro.url.pathname).t.article;
 ---
-<div class="n-who ui ui-whatool wt wt--dark" role="img" aria-label="Who can turn Restricted chat on or off: in a group, an admin; in a chat between two people, either of you"><div class="wt-list who-can">
-              <div class="wt-row"><span class="wt-av"><svg viewBox="0 0 20 20"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="8" r="2.4"/><path d="M1.5 16c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5zM12.5 12.2c2.6-.3 5 .8 5.5 3.8h-4"/></svg></span><span><b>In a group</b><small>Ask an admin to turn off Restricted chat, then export again</small></span></div>
-              <div class="wt-row"><span class="wt-av"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.4"/><path d="M3.5 17c.6-3.6 3.3-5.2 6.5-5.2s5.9 1.6 6.5 5.2z"/></svg></span><span><b>In a chat between two people</b><small>Tap the name, then Restricted chat, and turn it off</small></span></div>
+<div class="n-who ui ui-whatool wt wt--dark" role="img" aria-label={who.label}><div class="wt-list who-can">
+              <div class="wt-row"><span class="wt-av"><svg viewBox="0 0 20 20"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="8" r="2.4"/><path d="M1.5 16c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5zM12.5 12.2c2.6-.3 5 .8 5.5 3.8h-4"/></svg></span><span><b>{who.group[0]}</b><small>{who.group[1]}</small></span></div>
+              <div class="wt-row"><span class="wt-av"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.4"/><path d="M3.5 17c.6-3.6 3.3-5.2 6.5-5.2s5.9 1.6 6.5 5.2z"/></svg></span><span><b>{who.two[0]}</b><small>{who.two[1]}</small></span></div>
             </div></div>

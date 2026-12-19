@@ -1,0 +1,87 @@
+---
+// the FAQ of direction C (#21): the four groups of struttura.md §4, each a section beside the capture it talks about.
+// FAQPage structured data in the head. moment: marquee-row in the close. plan: hero 1 · app 1-2 · privacy 1 · import 1-2 · purchases 1 · footer 1
+// Portata da design/impianti/c/faq.html (#4).
+import Base from '../layouts/Base.astro';
+import Device from '../components/Device.astro';
+import Crop from '../components/Crop.astro';
+import Btn from '../components/Btn.astro';
+import Qr from '../components/Qr.astro';
+import Answers from '../components/Answers.astro';
+import { locale } from '../i18n';
+const { lang, t } = locale(Astro.url.pathname);
+const f = t.faq;
+const all = [...f.app.list, ...f.privacy.list, ...f.import.list, ...f.purchases.list];
+const PAGE_CSS = `
+  @media (max-width: 639px) {
+    #app { --hm: 2; }
+    #app .wrap :is(div, article):has(.n-strip) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #app .wrap .grid:has(.n-strip) { gap: var(--card-gap); }
+    #app .n-strip { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 200px; }
+    #app .n-strip .device { --dev-w: min(80%, 290px); }
+    #import { --hm: 2; }
+    #import .wrap :is(div, article):has(.n-strip) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #import .wrap .grid:has(.n-strip) { gap: var(--card-gap); }
+    #import .n-strip { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 140px; }
+    #import .n-strip .device { --dev-w: min(80%, 290px); }
+    #purchases { --hm: 2; }
+    #purchases .wrap :is(div, article):has(.price-dev) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #purchases .wrap .grid:has(.price-dev) { gap: var(--card-gap); }
+    #purchases .price-dev { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 340px; }
+    #purchases .price-dev .device { --dev-w: min(80%, 290px); }
+  }
+`;
+---
+<Base title={f.seo.title} desc={f.seo.desc} ct="faq" here="faq" css={['pagine']} alternate pageCss={PAGE_CSS} close={f.close}>
+<script type="application/ld+json" slot="head" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": all.map(({ q, a }) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })) })} />
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h" data-enter-whole>{f.h1}</h1>
+        <p class="hero__lead">{f.lead}</p>
+        <p class="hero__proof">{t.common.proof}</p>
+        <div class="btn-row"><Btn ct={`${lang}-faq-hero`} /></div>
+        <div class="hero__qr"><p class="t-small">{t.common.scan}</p><Qr /></div>
+      </div>
+      <div class="hero__art span-6 start-7 art-solo" role="img" aria-label={f.art}>
+        <div class="ly-piece ly-piece--main phone-piece" aria-hidden="true"><Device name="chat" eager /></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="app-h">{f.app.h2}</h2></div>
+      <div class="n-strip n-strip--app" aria-hidden="true"><Crop name="app-cerca" /><Crop name="app-merge" /><Crop name="app-ipad" /></div>
+      <div class="grid grid--top faq-wide">{[0, 2, 4].map((i) => <div class="faq span-4"><Answers list={f.app.list.slice(i, i + 2)} /></div>)}</div>
+    </div>
+  </section>
+  <section class="section" id="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="privacy-h">{f.privacy.h2}</h2>
+          <div class="faq faq-short"><Answers list={f.privacy.list} /></div>
+        </div>
+        <div class="frame frame--lit frame--split stage-device span-6 start-7"><Device name="senza-rete" alt={f.privacy.alt} /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="import" aria-labelledby="import-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="import-h">{f.import.h2}</h2></div>
+      <div class="n-strip" aria-hidden="true"><Crop name="condividi" /><Crop name="importa" /><Crop name="file" /></div>
+      <div class="grid grid--top faq-wide">{[0, 2, 4].map((i) => <div class="faq span-4"><Answers list={f.import.list.slice(i, i + 2)} /></div>)}</div>
+    </div>
+  </section>
+  <section class="section" id="purchases" aria-labelledby="purchases-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="purchases-h">{f.purchases.h2}</h2>
+          <div class="faq faq-short"><Answers list={f.purchases.list} /></div>
+        </div>
+        <div class="card card--open span-6 start-7 price-card"><div class="panel stage-device price-dev"><Device name="lista" alt={f.purchases.alt} /></div></div>
+      </div>
+    </div>
+  </section>
+</Base>

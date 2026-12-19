@@ -1,10 +1,12 @@
 ---
 // La scheda dell'app come sull'App Store: icona, nome, sviluppatore, prezzo, dispositivi e lingue.
+import { locale } from '../i18n';
 interface Props { big?: boolean }
 const { big = false } = Astro.props;
 const size = big ? 128 : 96;
+const { store } = locale(Astro.url.pathname).t.common;
 ---
-<div class:list={['store-card', { 'store-card--big': big }]} role="img" aria-label="Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store">
+<div class:list={['store-card', { 'store-card--big': big }]} role="img" aria-label={store.label}>
             <img src="/comune/icona-whatool.png" alt="" width={size} height={size}>
-            <div><b>Whatool: Saved Chat Search</b><span>Luca Rubin</span><span>Free on the App Store</span><span>iPhone and iPad · 10 languages</span></div>
+            <div><b>{store.name}</b><span>Luca Rubin</span><span>{store.free}</span><span>{store.devices}</span></div>
           </div>

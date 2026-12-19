@@ -1,5 +1,5 @@
 // I dati comuni del sito (#4): indirizzi delle pagine, link all'App Store, catture dell'app.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 /**
  * L'App Store, nella forma dei link di campagna di App Store Connect (#9): `pt` è il provider token dell'account (pubblico),
@@ -7,42 +7,75 @@ import { readFileSync } from 'node:fs';
  */
 export const store = (ct: string) => `https://apps.apple.com/app/apple-store/id818579485?pt=408708&ct=${ct}&mt=8`;
 
-/** Gli indirizzi delle pagine, per lingua (docs/percorso.md; design/struttura.md §2). */
-export const PAGES = {
-  home: '/en/',
-  guide: '/en/guide/',
-  faq: '/en/faq/',
-  news: '/en/news/',
-  support: '/en/support/',
-  privacy: '/en/privacy/',
-  legal: '/en/legal/',
+/**
+ * Le lingue del sito (#3), nell'ordine del selettore. La chiave, due lettere, è il prefisso degli indirizzi e dei token di
+ * campagna; `html` è il codice che la pagina dichiara (per il portoghese, quello del Brasile); `name` è il nome della lingua scritto nella lingua stessa.
+ * Una lingua nuova: la sua riga qui, i suoi indirizzi in SLUGS, i testi in src/i18n/ e gli articoli in src/content/guida/.
+ */
+export const SITE_LANGS = {
+  en: { html: 'en', name: 'English', dir: 'ltr' },
 } as const;
-export type PageKey = keyof typeof PAGES;
+export type Lang = keyof typeof SITE_LANGS;
+export const LANG_LIST = Object.keys(SITE_LANGS) as Lang[];
 
 /**
- * Gli articoli della guida (#11): il nome del file in src/content/guida/<lingua>/ e lo slug di ogni lingua, nell'ordine
- * della guida (design/struttura.md §2). Una lingua nuova aggiunge qui i suoi slug tradotti.
+ * Gli indirizzi delle pagine e degli articoli della guida, per lingua (design/struttura.md §2): gli slug si traducono.
+ * Gli articoli (#11) hanno come chiave il nome del file in src/content/guida/<lingua>/, e stanno nell'ordine della guida.
  */
-export const GUIDES = {
-  export: 'export-whatsapp-chat-iphone',
-  line: 'export-line-chat',
-  open: 'open-exported-whatsapp-chat',
-  search: 'search-whatsapp-chat',
-  old: 'find-old-whatsapp-messages',
-  merge: 'merge-whatsapp-chats',
-  purchases: 'remove-ads-and-restore-purchases',
-  help: 'troubleshooting',
-} as const;
-export type GuideKey = keyof typeof GUIDES;
-export const guidePath = (key: GuideKey) => `/en/guide/${GUIDES[key]}/`;
+export const SLUGS: Record<Lang, Slugs> = {
+  en: {
+    guide: 'guide', faq: 'faq', support: 'support', privacy: 'privacy', legal: 'legal',
+    articles: {
+      export: 'export-whatsapp-chat-iphone',
+      line: 'export-line-chat',
+      open: 'open-exported-whatsapp-chat',
+      search: 'search-whatsapp-chat',
+      old: 'find-old-whatsapp-messages',
+      merge: 'merge-whatsapp-chats',
+      purchases: 'remove-ads-and-restore-purchases',
+      help: 'troubleshooting',
+    },
+  },
+};
+export const GUIDE_KEYS = ['export', 'line', 'open', 'search', 'old', 'merge', 'purchases', 'help'] as const;
+export type GuideKey = (typeof GUIDE_KEYS)[number];
+export const SECTIONS = ['guide', 'faq', 'support', 'privacy', 'legal'] as const;
+export type Section = (typeof SECTIONS)[number];
+type Slugs = Record<Section, string> & { articles: Record<GuideKey, string> };
+/** Le pagine del sito. Le novità ci sono solo in inglese (#3): le cerca chi ha già l'app. */
+export type PageKey = 'home' | 'news' | Section;
+
+export const pagePath = (lang: Lang, key: PageKey) => key === 'news' ? NEWS : key === 'home' ? `/${lang}/` : `/${lang}/${SLUGS[lang][key]}/`;
+export const guidePath = (lang: Lang, key: GuideKey) => `${pagePath(lang, 'guide')}${SLUGS[lang].articles[key]}/`;
+export const NEWS = '/en/news/';
+
 /** Il token di campagna di un articolo: uno solo per tutta la pagina, così App Store Connect dice quale articolo porta download. */
-export const guideToken = (key: GuideKey) => `en-guide-${key}`;
+export const guideToken = (lang: Lang, key: GuideKey) => `${lang}-guide-${key}`;
+
+/** Che pagina è un indirizzo: la lingua, la pagina e, nella guida, l'articolo. La 404 è una sola, in inglese. */
+export function whichPage(pathname: string): { lang: Lang; page: PageKey | '404'; article?: GuideKey } {
+  const [first = '', section, sub] = pathname.split('/').filter(Boolean);
+  if (!(first in SITE_LANGS)) return { lang: 'en', page: '404' };
+  const lang = first as Lang;
+  if (!section) return { lang, page: 'home' };
+  if (section === 'news') return { lang, page: 'news' };
+  const page = SECTIONS.find((k) => SLUGS[lang][k] === section);
+  if (!page) return { lang, page: '404' };
+  return { lang, page, article: page === 'guide' && sub ? GUIDE_KEYS.find((k) => SLUGS[lang].articles[k] === sub) : undefined };
+}
+
+/** La stessa pagina nelle altre lingue, la sua compresa: per hreflang e per il selettore. Vuoto dove la pagina ha una lingua sola. */
+export function translations(pathname: string): { lang: Lang; path: string }[] {
+  const { page, article } = whichPage(pathname);
+  if (page === '404' || page === 'news' || LANG_LIST.length < 2) return [];
+  return LANG_LIST.map((lang) => ({ lang, path: article ? guidePath(lang, article) : pagePath(lang, page) }));
+}
 
 /** Il token di campagna del codice QR di una pagina (#9): /en/guide/… → en-guide-qr, /en/ → en-home-qr, /404 → en-404-qr. */
-export const QR_PAGES = ['home', 'guide', 'faq', 'news', 'support', 'privacy', 'legal', '404'] as const;
+export const QR_TOKENS = [...LANG_LIST.flatMap((lang) => ['home', ...SECTIONS].map((p) => `${lang}-${p}-qr`)), 'en-news-qr', 'en-404-qr'];
 export const qrToken = (pathname: string) => {
-  const [lang, section = 'home'] = pathname.split('/').filter(Boolean);
-  return lang.startsWith('404') ? 'en-404-qr' : `${lang}-${section}-qr`;
+  const { lang, page } = whichPage(pathname);
+  return `${lang}-${page}-qr`;
 };
 
 /** L'indirizzo della pagina di una versione: 2.5 → /en/news/whatool-2-5/ */
@@ -63,7 +96,9 @@ export const DEVICES = {
   iPadPro13M5: { kind: 'ipad', w: 1200, h: 1600 },
 } as const;
 export type Device = keyof typeof DEVICES;
-export const capture = (name: string, d: Device = 'iPhone18ProMax', ext = 'webp') => `/catture/${name}__${d}.${ext}`;
+/** Un file di public/catture/ nella lingua della pagina: se quella lingua non ha ancora le sue catture, vale quello inglese. */
+export const captureFile = (file: string, lang: Lang) => lang !== 'en' && existsSync(`public/catture/${lang}/${file}`) ? `/catture/${lang}/${file}` : `/catture/${file}`;
+export const capture = (lang: Lang, name: string, d: Device = 'iPhone18ProMax', ext = 'webp') => captureFile(`${name}__${d}.${ext}`, lang);
 
 
 // Larghezza e altezza di un WebP, lette dalla sua intestazione (al momento della costruzione): VP8 (con perdita, quello
