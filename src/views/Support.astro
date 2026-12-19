@@ -14,9 +14,10 @@ const PAGE_CSS = `
   @media (max-width: 639px) {
     #try { --hm: 2; }
     #try .wrap :is(div, article):has(.panel) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-    #try .wrap .grid:has(.panel) { gap: var(--card-gap); }
+    #try .wrap .grid:has(.panel) { gap: var(--s-7); }   /* come le schede della guida: ognuna con il suo titolo e la sua riga */
     #try .panel { flex: 1 1 0; height: auto !important; max-height: none !important; min-height: 300px; }
     #try .panel .device { --dev-w: min(80%, 290px); }
+    #report .grid--top { row-gap: var(--s-6); }
   }
 `;
 ---
