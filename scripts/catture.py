@@ -53,7 +53,7 @@ APP = {  # il primo risultato va su due righe
 RITAGLI_LINGUA = {
     # il foglio Filtri si ferma prima dell'angolo in basso, dove spunta un messaggio della chat sotto
     'es': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2834, 'iPhone18ProMax', 40)},
-    'pt': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2798, 'iPhone18ProMax', 40)},
+    'pt': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2806, 'iPhone18ProMax', 40)},
     'it': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2760, 'iPhone18ProMax', 40)},   # le persone vanno su due righe: si ferma a «Dal»
 }
 
