@@ -6,7 +6,7 @@ const close: Strings['faq']['close'] = { title: 'Cherchez dans vos anciennes dis
 export const fr: Strings = {
   common: {
     download: 'Télécharger dans l’App Store',
-    get: 'Obtenir gratuitement',
+    get: 'Télécharger gratuitement',
     getApp: 'Télécharger Whatool',
     proof: 'Gratuit sur l’App Store · iPhone et iPad · Vos discussions restent sur votre appareil',
     scan: 'Scannez avec l’appareil photo de votre iPhone ou iPad',
@@ -34,10 +34,10 @@ export const fr: Strings = {
     trademarks: 'WhatsApp et LINE sont des marques de leurs propriétaires respectifs ; Whatool n’est affilié ni à l’un ni à l’autre.',
   },
   home: {
-    seo: { title: 'Whatool | Lire une discussion WhatsApp exportée sur iPhone et iPad', desc: 'Ouvrez vos exports WhatsApp sur iPhone et iPad, cherchez par mot, expéditeur ou date. Gratuit, sans compte, hors ligne : vos discussions restent sur l’appareil.', ogDesc: 'Ouvrez les discussions que vous exportez de WhatsApp et cherchez dans vos messages par mot, expéditeur ou date.' },
+    seo: { title: 'Whatool | Lire une conversation WhatsApp exportée sur iPhone', desc: 'Ouvrez vos conversations WhatsApp exportées et cherchez par mot, expéditeur ou date. Gratuit, sans compte, hors ligne : vos messages restent sur votre appareil.', ogDesc: 'Ouvrez les discussions que vous exportez de WhatsApp et cherchez dans vos messages par mot, expéditeur ou date.' },
     close: { title: 'Cherchez dans vos anciennes discussions sur iPhone', line: 'Gratuit sur l’App Store pour iPhone et iPad. Essayez d’abord la discussion d’exemple, puis importez les vôtres. Whatool est créé par Luca Rubin, développeur indépendant, et présent sur l’App Store depuis 2014.' },
     os: 'iOS 16.0 ou version ultérieure',
-    h1: 'Cherchez sur iPhone dans vos discussions WhatsApp exportées',
+    h1: 'Cherchez dans vos discussions WhatsApp exportées, sur iPhone',
     lead: 'Ouvrez le fichier que WhatsApp crée quand vous exportez une discussion, et cherchez dans des années de messages par mot, expéditeur ou date. Sans compte, sans rien mettre en ligne, et même hors connexion.',
     how: 'Comment exporter une discussion',
     art: 'Whatool en mode sombre sur trois iPhone : devant, la recherche de « plage » dans toutes les discussions, avec les résultats en orange ; à côté, la liste des discussions, où Famille vient d’être importée, et la discussion Famille ouverte',
@@ -85,7 +85,7 @@ export const fr: Strings = {
     },
   },
   faq: {
-    seo: { title: 'Whatool | FAQ : discussions WhatsApp exportées sur iPhone et iPad', desc: 'Réponses courtes sur Whatool pour iPhone et iPad : où restent vos discussions, comment importer un export WhatsApp, chercher un message et restaurer vos achats.' },
+    seo: { title: 'Whatool | FAQ : discussions WhatsApp exportées sur iPhone et iPad', desc: 'Réponses courtes sur Whatool pour iPhone et iPad : où restent vos discussions, comment importer une conversation WhatsApp, y chercher et restaurer vos achats.' },
     close,
     h1: 'Questions sur les discussions WhatsApp exportées sur iPhone',
     lead: 'Whatool ouvre les discussions que vous exportez de WhatsApp et vous permet d’y chercher des messages, sur iPhone et iPad. Voici des réponses courtes, avec un lien vers le guide quand il y a plus à dire.',
@@ -125,9 +125,9 @@ export const fr: Strings = {
       h2: 'La version gratuite et les achats',
       alt: 'La liste des discussions dans Whatool : en haut, la discussion Famille qui vient d’être importée, prête à être ouverte',
       list: [
-        { q: 'Whatool est-il gratuit ?', a: 'Oui. Le téléchargement est gratuit, et vous pouvez conserver gratuitement jusqu’à 3 discussions. Des achats intégrés, facultatifs, suppriment les publicités et la limite de MERGE, et font de la place pour d’autres discussions.', link: ['Comment restaurer vos achats', 'guide:purchases'] },
+        { q: 'Whatool est-il gratuit ?', a: 'Oui. Le téléchargement est gratuit, et vous pouvez conserver gratuitement jusqu’à 3 discussions. Des achats intégrés, facultatifs, suppriment les publicités et la limite de MERGE, et font de la place pour d’autres discussions.', link: ['Comment restaurer vos achats', 'guide:purchases#restaurer-vos-achats'] },
         { q: 'Puis-je essayer Whatool avant d’exporter une discussion ?', a: 'Oui. Touchez « Essayer avec la discussion d’exemple » dans l’app et lancez tout de suite une recherche. Vous pouvez supprimer cette discussion quand vous voulez.' },
-        { q: 'Comment restaurer mes achats sur un nouvel iPhone ?', a: 'Dans Whatool, ouvrez Réglages, puis « Fonctions supplémentaires », et touchez « Restaurer ». Vous retrouvez vos achats avec le compte Apple qui a servi à les faire ; s’il manque encore quelque chose, vérifiez quel compte Apple vous utilisez.', link: ['Comment supprimer les publicités et restaurer vos achats', 'guide:purchases'] },
+        { q: 'Comment restaurer mes achats sur un nouvel iPhone ?', a: 'Dans Whatool, ouvrez Réglages, puis « Fonctions supplémentaires », et touchez « Restaurer ». Vous retrouvez vos achats avec le compte Apple utilisé pour les faire ; s’il manque encore quelque chose, vérifiez quel compte Apple vous utilisez.', link: ['Comment supprimer les publicités et restaurer vos achats', 'guide:purchases'] },
       ],
     },
   },
@@ -153,22 +153,22 @@ export const fr: Strings = {
     },
     restore: {
       h2: 'Restaurer vos achats',
-      p: 'Sur un nouvel iPhone ou iPad, ou après avoir réinstallé Whatool, ouvrez Réglages dans l’app, puis « Fonctions supplémentaires », et touchez « Restaurer ». Vous retrouvez vos achats avec le compte Apple qui a servi à les faire. S’il manque encore quelque chose, vérifiez quel compte Apple vous utilisez.',
+      p: 'Sur un nouvel iPhone ou iPad, ou après avoir réinstallé Whatool, ouvrez Réglages dans l’app, puis « Fonctions supplémentaires », et touchez « Restaurer ». Vous retrouvez vos achats avec le compte Apple utilisé pour les faire. S’il manque encore quelque chose, vérifiez quel compte Apple vous utilisez.',
       art: 'Les réglages de Whatool sur iPhone, avec Fonctions supplémentaires en haut et, dans Fonctions supplémentaires, le bouton pour restaurer les achats',
     },
   },
   privacy: {
     seo: { title: 'Whatool | Confidentialité : vos discussions restent sur l’appareil', desc: 'Whatool lit et conserve vos discussions WhatsApp sur votre iPhone ou iPad et n’en envoie aucune à un serveur. Ce que l’app collecte, et vos choix.' },
-    close: { title: 'Lisez vos discussions exportées et cherchez dans vos messages, sur iPhone et iPad', line: 'Vos discussions ne sont jamais envoyées à un serveur.' },
+    close: { title: 'Lisez et explorez vos discussions exportées, sur iPhone et iPad', line: 'Vos discussions ne sont jamais envoyées à un serveur.' },
     h1: 'Vos discussions restent sur votre appareil',
     lead: 'Whatool lit et conserve vos messages sur votre iPhone ou iPad et n’en envoie aucun à un serveur. Aucun compte n’est nécessaire.',
-    policy: 'Politique de confidentialité complète',
+    policy: 'Politique de confidentialité',
     art: 'Whatool sur iPhone, une discussion ouverte avec la recherche de « plage »',
     app: {
       h2: 'L’app',
       list: [
-        { h3: 'Vos discussions exportées', p: 'Whatool importe et lit vos exports et y cherche des messages sur votre appareil, même sans connexion. Vos messages ne sont transmis à personne, pas même au développeur.' },
-        { h3: 'Publicités et statistiques dans Whatool', p: 'La version gratuite affiche des publicités via Google AdMob, et l’app mesure son utilisation avec Google Firebase. Sur l’App Store, les informations de confidentialité de l’app indiquent ce qu’ils collectent : identifiants, position approximative et données publicitaires. Vos discussions n’en font pas partie.' },
+        { h3: 'Vos discussions exportées', p: 'Whatool importe vos discussions, les lit et y cherche des messages sur votre appareil, même sans connexion. Vos messages ne sont transmis à personne, pas même au développeur.' },
+        { h3: 'Publicités et statistiques dans Whatool', p: 'La version gratuite affiche des publicités via Google AdMob, et l’app mesure son utilisation avec Google Firebase. Sur l’App Store, les informations de confidentialité de l’app indiquent ce que ces services collectent : identifiants, position approximative et données publicitaires. Vos discussions n’en font pas partie.' },
         { h3: 'Vos choix concernant les publicités', p: 'Un achat intégré supprime les publicités. Dans les régions où votre consentement est demandé pour la publicité, vous pouvez modifier votre choix dans Réglages → « Options de confidentialité ».' },
       ],
       link: 'Lire la politique de confidentialité complète de l’app',
@@ -199,7 +199,7 @@ export const fr: Strings = {
     fonts: { h3: 'Polices du site de Whatool', p: 'Polices : Manrope et JetBrains Mono, sous licence SIL Open Font License.' },
   },
   guide: {
-    seo: { title: 'Whatool | Guide des discussions WhatsApp exportées sur iPhone', desc: 'Exportez une discussion WhatsApp ou LINE sur iPhone, ouvrez-la dans Whatool et cherchez par mot, expéditeur ou date. Pas à pas, avec les libellés de WhatsApp.', ogTitle: 'Guide des discussions WhatsApp exportées sur iPhone' },
+    seo: { title: 'Whatool | Guide des discussions WhatsApp exportées sur iPhone', desc: 'Exportez une conversation WhatsApp ou LINE sur iPhone, ouvrez-la dans Whatool et cherchez par mot, expéditeur ou date. Pas à pas, avec les libellés de WhatsApp.', ogTitle: 'Guide des discussions WhatsApp exportées sur iPhone' },
     close,
     h1: 'Guide des discussions WhatsApp exportées sur iPhone',
     lead: 'Comment exporter une discussion de WhatsApp, l’ouvrir sur votre iPhone ou iPad et trouver le message que vous cherchez.',
