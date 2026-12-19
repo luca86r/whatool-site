@@ -122,7 +122,7 @@ Stesse fonti, lette il 19-12-2026: la guida di WhatsApp con `locale=de_DE|fr_FR|
 | share sheet | Teilen-Menü (la scheda dello store; iOS dice «Share-Sheet») | feuille de partage | lembar berbagi |
 | Share | Teilen | Partager | Bagikan |
 | Edit Actions… | Aktionen bearbeiten … | Modifier les actions… | Edit Tindakan… |
-| Files (l'app) | Dateien | Fichiers | File |
+| Files (l'app) | App „Dateien“ | Fichiers | File |
 | Save to Files | In Dateien sichern | Enregistrer dans Fichiers | Simpan ke File |
 | Messages, Notes, Mail | Nachrichten, Notizen, Mail | Messages, Notes, Mail | Pesan, Catatan, Mail |
 | Apple Account | Apple Account | compte Apple | Akun Apple |
