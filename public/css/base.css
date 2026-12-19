@@ -76,7 +76,7 @@
   .close__langs { margin-top: var(--s-7); margin-bottom: var(--s-7); min-width: 0; max-width: 100%; }
   footer.closing > .wrap > *, .closing__cta { min-width: 0; }
   /* le lingue dell'app hanno un'etichetta, quelle del sito una riga di link sopra quella legale (#3) */
-  .close__speaks { margin-top: var(--s-7); color: var(--muted); } .close__speaks + .close__langs { margin-top: var(--s-2); }
+  .close__speaks { margin-top: var(--s-7); color: var(--muted); } .close__speaks + .close__langs { margin-top: calc(var(--s-1) - var(--s-6)); }
   .footer__langs { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-6); margin-top: var(--s-7); font-size: var(--t-small); }
   .footer__langs > span { color: var(--muted); }
   .footer .footer__langs ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
@@ -84,3 +84,6 @@
   .footer__langs + .footer__legal { margin-top: var(--s-5) !important; }
   @media (max-width: 1023px) { .footer__langs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } .footer .footer__langs ul { row-gap: 0; } }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
+  /* le parole delle lingue romanze stanno intere anche su un iPhone piccolo: il trattino nel titolo («expor-tados») resta
+     alle lingue che compongono parole lunghe, come il tedesco (#3) */
+  :is(h1, h2, h3, h4):lang(es), :is(h1, h2, h3, h4):lang(it), :is(h1, h2, h3, h4):lang(pt) { hyphens: manual; -webkit-hyphens: manual; }

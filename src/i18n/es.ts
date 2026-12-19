@@ -6,7 +6,7 @@ const close: Strings['faq']['close'] = { title: 'Busca en tus chats antiguos des
 export const es: Strings = {
   common: {
     download: 'Descargar en el App Store',
-    get: 'Obtén Whatool gratis',
+    get: 'Descargar gratis',
     getApp: 'Descargar Whatool',
     proof: 'Gratis en el App Store · iPhone y iPad · Los chats se quedan en tu dispositivo',
     scan: 'Escanea el código con la cámara de tu iPhone o iPad',
@@ -171,7 +171,7 @@ export const es: Strings = {
         { h3: 'Anuncios y estadísticas en Whatool', p: 'La versión gratuita muestra anuncios a través de Google AdMob, y la app mide cómo se usa con Google Firebase. La etiqueta de privacidad del App Store indica qué recopilan: identificadores, ubicación aproximada y datos de publicidad. Tus chats no forman parte de ello.' },
         { h3: 'Lo que puedes elegir sobre los anuncios', p: 'Una compra dentro de la app elimina los anuncios. Si en tu región se pide el consentimiento para los anuncios, puedes cambiarlo en Ajustes → «Opciones de privacidad».' },
       ],
-      link: 'Leer la política de privacidad completa de la app',
+      link: 'Política de privacidad completa de la app',
       alt: 'Cuatro chats exportados de WhatsApp guardados en la app Archivos: Familia, Lisboa 2026, Mamá y Fut del jueves',
     },
     site: {

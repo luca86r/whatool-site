@@ -171,7 +171,7 @@ export const it: Strings = {
         { h3: 'Pubblicità e statistiche in Whatool', p: 'La versione gratuita mostra annunci tramite Google AdMob, e l’app raccoglie statistiche d’uso con Google Firebase. L’etichetta sulla privacy dell’App Store elenca i dati raccolti: identificatori, posizione approssimativa e dati pubblicitari. Le tue chat non ne fanno parte.' },
         { h3: 'Le tue scelte sulla pubblicità', p: 'Un acquisto in-app rimuove la pubblicità. Dove la legge prevede il consenso alla pubblicità, puoi cambiare la tua scelta in Impostazioni → «Opzioni sulla privacy».' },
       ],
-      link: 'Leggi l’informativa completa sulla privacy dell’app',
+      link: 'Informativa privacy completa dell’app',
       alt: 'Quattro chat esportate da WhatsApp nell’app File: Famiglia, Lisbona 2026, Mamma e Calcetto del giovedì',
     },
     site: {

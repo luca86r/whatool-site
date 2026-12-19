@@ -171,7 +171,7 @@ export const pt: Strings = {
         { h3: 'Anúncios e estatísticas no Whatool', p: 'A versão gratuita mostra anúncios pelo Google AdMob, e o app usa o Google Firebase para medir como é usado. A seção de privacidade na App Store lista o que eles coletam: identificadores, localização aproximada e dados de publicidade. Suas conversas não fazem parte disso.' },
         { h3: 'Suas opções sobre anúncios', p: 'Uma compra dentro do app remove os anúncios. Se a sua região exige consentimento para anúncios, você pode alterá-lo em Ajustes → “Opções de privacidade”.' },
       ],
-      link: 'Leia a política de privacidade completa do app',
+      link: 'Política de privacidade completa do app',
       alt: 'Quatro conversas exportadas do WhatsApp guardadas no app Arquivos: Família, Lisboa 2026, Mãe e Pelada de quinta',
     },
     site: {
