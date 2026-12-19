@@ -1,7 +1,7 @@
 // I testi del sito in portoghese del Brasile (#3), tradotti da en.ts con il glossario di design/testi/glossario.md.
 import type { Strings } from './en';
 
-const close: Strings['faq']['close'] = { title: 'Busque nas suas conversas antigas pelo iPhone', line: 'Grátis para iPhone e iPad, em 10 idiomas. Criado por Luca Rubin, desenvolvedor independente, e na App Store desde 2014.' };
+const close: Strings['faq']['close'] = { title: 'Busque nas suas conversas antigas pelo iPhone', line: 'Grátis para iPhone e iPad, em 10 idiomas. Criado por Luca Rubin, desenvolvedor independente, e na App Store desde 2014.' };
 
 export const pt: Strings = {
   common: {
@@ -14,7 +14,7 @@ export const pt: Strings = {
     skip: 'Ir para o conteúdo',
     quick: 'Ações rápidas',
     breadcrumb: 'Trilha de navegação',
-    store: { label: 'O Whatool na App Store: Whatool: busca nas conversas, de Luca Rubin, grátis na App Store', name: 'Whatool: busca nas conversas', free: 'Grátis na App Store', devices: 'iPhone e iPad · 10 idiomas' },
+    store: { label: 'O Whatool na App Store: Whatool: busca nas conversas, de Luca Rubin, grátis na App Store', name: 'Whatool: busca nas conversas', free: 'Grátis na App Store', devices: 'iPhone e iPad · 10 idiomas' },
   },
   nav: {
     label: 'Principal', menu: 'Menu', guide: 'Guia', faq: 'FAQ', support: 'Suporte',

@@ -1,7 +1,7 @@
 // I testi indonesiani del sito (#3), tradotti da en.ts con il glossario di design/testi/glossario.md.
 import type { Strings } from './en';
 
-const close: Strings['faq']['close'] = { title: 'Cari isi chat lama Anda di iPhone', line: 'Gratis untuk iPhone dan iPad, dalam 10 bahasa. Dibuat oleh Luca Rubin, pengembang independen, dan ada di App Store sejak 2014.' };
+const close: Strings['faq']['close'] = { title: 'Cari isi chat lama Anda di iPhone', line: 'Gratis untuk iPhone dan iPad, dalam 10 bahasa. Dibuat oleh Luca Rubin, pengembang independen, dan ada di App Store sejak 2014.' };
 
 export const id: Strings = {
   common: {
@@ -14,7 +14,7 @@ export const id: Strings = {
     skip: 'Langsung ke konten',
     quick: 'Tindakan cepat',
     breadcrumb: 'Jalur navigasi',
-    store: { label: 'Whatool di App Store: Whatool: cari chat, oleh Luca Rubin, gratis di App Store', name: 'Whatool: cari chat', free: 'Gratis di App Store', devices: 'iPhone dan iPad · 10 bahasa' },
+    store: { label: 'Whatool di App Store: Whatool: cari chat, oleh Luca Rubin, gratis di App Store', name: 'Whatool: cari chat', free: 'Gratis di App Store', devices: 'iPhone dan iPad · 10 bahasa' },
   },
   nav: {
     label: 'Utama', menu: 'Menu', guide: 'Panduan', faq: 'FAQ', support: 'Dukungan',

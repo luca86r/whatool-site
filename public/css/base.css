@@ -89,8 +89,17 @@
   :is(h1, h2, h3, h4):lang(es), :is(h1, h2, h3, h4):lang(it), :is(h1, h2, h3, h4):lang(pt), :is(h1, h2, h3, h4):lang(fr), :is(h1, h2, h3, h4):lang(id) { hyphens: manual; -webkit-hyphens: manual; }
   /* in tedesco una parola si spezza solo dove non sta in una riga («wiederherstellen» su un iPhone piccolo): «exportierte» va a capo intera (#3) */
   @media (min-width: 375px) { :is(h1, h2, h3, h4):lang(de) { hyphens: manual; -webkit-hyphens: manual; } }
-  /* in italiano, in portoghese e in francese il titolo è più lungo: un corpo appena più piccolo evita una riga in più (#3) */
-  #hero-h:lang(it) { font-size: calc(var(--ly-h1-col) * .9); } #hero-h:is(:lang(pt), :lang(fr)) { font-size: calc(var(--ly-h1-col) * .88); }
+  /* dove il titolo è più lungo dell'inglese, un corpo appena più piccolo evita una riga in più (#3) */
+  #hero-h:lang(it), #hero-h:lang(de) { font-size: calc(var(--ly-h1-col) * .9); } #hero-h:is(:lang(pt), :lang(fr)) { font-size: calc(var(--ly-h1-col) * .88); }
+  #hero-h:lang(id) { font-size: calc(var(--ly-h1-col) * .86); }
+  @media (min-width: 1024px) { #hero-h:lang(fr) { font-size: calc(var(--ly-h1-col) * .84); } }
+  /* il francese: i due pulsanti in cima stanno sulla stessa riga, e il titolo della chiusura su due */
+  @media (min-width: 1024px) { .hero .btn-row > .btn:lang(fr) { padding-inline: calc(var(--s-5) - 8px); } }
+  @media (min-width: 640px) { #close-h:lang(fr) { max-width: 26ch; } }
+  /* la testata su iPhone, dove la pagina non ha la barra in basso: il pulsante si toglie quando non ci sta accanto al logo e al menu */
+  @media (max-width: 374px) { .nav:not(.is-open) .nav__actions { display: none !important; } }
+  @media (max-width: 479px) { .nav:not(.is-open) .nav__actions:lang(fr) { display: none !important; } }
+  .nw { white-space: nowrap; }   /* le parole corte con il trattino: src/middleware.ts */
   /* niente parola sola sull'ultima riga nelle domande, negli elenchi e nella frase del piè di pagina */
   .faq :is(h3, summary), .faq-list h3, .footer__lede { text-wrap: balance; }
   .n-read li, .who-can small { text-wrap: pretty; }

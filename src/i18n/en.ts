@@ -8,7 +8,7 @@ export interface Question { q: string; a: string; link?: [string, To] }
 export interface Seo { title: string; desc: string; ogTitle?: string; ogDesc?: string }
 export interface Close { title: string; line: string }
 
-const close: Close = { title: 'Your old chats, searchable on iPhone', line: 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.' };
+const close: Close = { title: 'Your old chats, searchable on iPhone', line: 'Free for iPhone and iPad, in 10 languages. Made by Luca Rubin, an independent developer, and on the App Store since 2014.' };
 
 export const en = {
   /** Ciò che torna in più pagine. */
@@ -23,7 +23,7 @@ export const en = {
     quick: 'Quick actions',
     breadcrumb: 'Breadcrumb',
     /** La scheda dell'app, com'è sull'App Store in questa lingua. */
-    store: { label: 'Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store', name: 'Whatool: Saved Chat Search', free: 'Free on the App Store', devices: 'iPhone and iPad · 10 languages' },
+    store: { label: 'Whatool on the App Store: Whatool: Saved Chat Search, by Luca Rubin, free on the App Store', name: 'Whatool: Saved Chat Search', free: 'Free on the App Store', devices: 'iPhone and iPad · 10 languages' },
   },
   nav: {
     label: 'Main', menu: 'Menu', guide: 'Guide', faq: 'FAQ', support: 'Support',

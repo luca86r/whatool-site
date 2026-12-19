@@ -1,7 +1,7 @@
 // I testi tedeschi del sito (#3), tradotti da en.ts con il glossario di design/testi/glossario.md.
 import type { Strings } from './en';
 
-const close: Strings['faq']['close'] = { title: 'Durchsuche deine alten Chats auf dem iPhone', line: 'Kostenlos für iPhone und iPad, in 10 Sprachen. Whatool kommt von Luca Rubin, einem unabhängigen Entwickler, und ist seit 2014 im App Store.' };
+const close: Strings['faq']['close'] = { title: 'Durchsuche deine alten Chats auf dem iPhone', line: 'Kostenlos für iPhone und iPad, in 10 Sprachen. Whatool kommt von Luca Rubin, einem unabhängigen Entwickler, und ist seit 2014 im App Store.' };
 
 export const de: Strings = {
   common: {
@@ -9,12 +9,12 @@ export const de: Strings = {
     get: 'Gratis laden',
     getApp: 'Whatool laden',
     proof: 'Kostenlos im App Store · iPhone und iPad · Chats bleiben auf deinem Gerät',
-    scan: 'Mit der Kamera deines iPhone oder iPad scannen',
+    scan: 'Mit iPhone- oder iPad-Kamera scannen',
     qrAlt: 'QR-Code für Whatool im App Store',
     skip: 'Zum Inhalt springen',
     quick: 'Schnellaktionen',
     breadcrumb: 'Navigationspfad',
-    store: { label: 'Whatool im App Store: Whatool: Chat-Suche, von Luca Rubin, kostenlos im App Store', name: 'Whatool: Chat-Suche', free: 'Kostenlos im App Store', devices: 'iPhone und iPad · 10 Sprachen' },
+    store: { label: 'Whatool im App Store: Whatool: Chat-Suche, von Luca Rubin, kostenlos im App Store', name: 'Whatool: Chat-Suche', free: 'Kostenlos im App Store', devices: 'iPhone und iPad · 10 Sprachen' },
   },
   nav: {
     label: 'Hauptnavigation', menu: 'Menü', guide: 'Anleitung', faq: 'FAQ', support: 'Support',
@@ -171,7 +171,7 @@ export const de: Strings = {
         { h3: 'Werbung und Statistik in Whatool', p: 'Die Gratisversion zeigt Werbung über Google AdMob, und die App wertet mit Google Firebase aus, wie sie genutzt wird. Welche Daten beide erfassen, steht in den Datenschutzangaben im App Store: Kennungen, ungefährer Standort und Werbedaten. Deine Chats gehören nicht dazu.' },
         { h3: 'Deine Wahl bei der Werbung', p: 'Ein In-App-Kauf entfernt die Werbung. Wenn in deiner Region für Werbung eine Einwilligung nötig ist, kannst du sie unter Einstellungen → „Datenschutzoptionen“ ändern.' },
       ],
-      link: 'Vollständige Datenschutzerklärung der App lesen',
+      link: 'Datenschutzerklärung der App lesen',
       alt: 'Vier exportierte WhatsApp-Chats in der App „Dateien“: Familie, Lissabon 2026, Mama und Fußball am Donnerstag',
     },
     site: {
