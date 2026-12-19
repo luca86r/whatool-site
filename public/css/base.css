@@ -97,8 +97,8 @@
   @media (min-width: 1024px) { .hero .btn-row > .btn:lang(fr) { padding-inline: calc(var(--s-5) - 8px); } }
   @media (min-width: 640px) { #close-h:lang(fr) { max-width: 26ch; } }
   /* la testata su iPhone, dove la pagina non ha la barra in basso: il pulsante si toglie quando non ci sta accanto al logo e al menu */
-  @media (max-width: 374px) { .nav:not(.is-open) .nav__actions { display: none !important; } }
-  @media (max-width: 479px) { .nav:not(.is-open) .nav__actions:lang(fr) { display: none !important; } }
+  @media (max-width: 374px) { .nav:not(.is-open) .nav__actions { display: none !important; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto !important; } }
+  @media (max-width: 479px) { .nav:not(.is-open) .nav__actions:lang(fr) { display: none !important; } .nav:not(.is-open) .nav__actions + .nav__toggle:lang(fr) { margin-left: auto !important; } }
   /* su iPhone l'area da toccare di un link è alta 44px: la linea sta sotto le parole, non in fondo all'area */
   @media (max-width: 639px) { html .link:is(.more, .section-link > *) { background-image: none !important; text-decoration: underline 1px var(--line-strong) !important; text-underline-offset: 5px; } }
   .nw { white-space: nowrap; }   /* le parole corte con il trattino: src/middleware.ts */

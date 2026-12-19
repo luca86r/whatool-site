@@ -205,7 +205,7 @@ export const de: Strings = {
     lead: 'So holst du einen Chat aus WhatsApp heraus, öffnest ihn auf deinem iPhone oder iPad und findest die Nachricht, die du brauchst.',
     start: 'Mit dem Export beginnen',
     art: 'Die Hilfeseite von Whatool im Dunkelmodus auf dem iPhone, der Export in fünf Schritten; daneben das Teilen-Menü mit In Whatool importieren',
-    out: 'Chats aus WhatsApp und LINE exportieren',
+    out: 'WhatsApp- und LINE-Chats exportieren',
     read: 'Chats lesen und durchsuchen',
     help: 'Hilfe und Problemlösung',
     cards: {
