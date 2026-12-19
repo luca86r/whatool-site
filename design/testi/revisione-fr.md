@@ -220,3 +220,5 @@ Le voci con un’osservazione sono nella tabella sopra; qui c’è tutto il rest
 ## Decisioni (19-12-2026)
 
 Applicate tutte le 32 osservazioni, con una modifica alla 3: «tout reste sur votre iPhone ou iPad» promette troppo, perché l'app usa AdMob e Firebase; la descrizione dice «vos messages restent sur votre appareil». Dubbio 2: nel testo visibile resta sempre «discussion», la parola di WhatsApp; «conversation» sta solo nei titoli e nelle descrizioni per Google.
+
+Nel file d'esempio «Chloé» è diventata «Camille», chi usa il telefono nella chat vetrina (segnalato dal revisore dell'indonesiano).

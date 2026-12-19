@@ -161,7 +161,7 @@ Stesse fonti, lette il 19-12-2026: la guida di WhatsApp con `locale=de_DE|fr_FR|
 | Family | Familie | Famille | Keluarga |
 | Mom, Dad | Mama, Papa | Maman, Papa | Ibu, Ayah |
 | Emma (chi usa il telefono), Jack | Lena, Jonas | Camille, Hugo | Putri, Bayu |
-| Leo, Anna (nel file di esempio) | Jonas, Anna | Hugo, Chloé | Bayu, Dewi |
+| Leo, Anna (nel file di esempio) | Jonas, Lena | Hugo, Camille | Bayu, Putri |
 | la parola cercata: beach | Strand | plage | pantai |
 | Lisbon 2026 | Lissabon 2026 | Lisbonne 2026 | Lisbon 2026 |
 | Thursday soccer | Fußball am Donnerstag | Foot du jeudi | Futsal Kamis |

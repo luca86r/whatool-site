@@ -284,3 +284,5 @@ Le voci con un’osservazione sono nella tabella sopra; qui c’è tutto il rest
 ## Decisioni (19-12-2026)
 
 Applicate tutte le 44 osservazioni. Dubbio 1: l'app File si scrive App „Dateien“ in tutto il sito, con le virgolette come fa iOS. Dubbio 2: si guarda nelle foto della pipeline.
+
+Nel file d'esempio «Anna» è diventata «Lena», chi usa il telefono nella chat vetrina (segnalato dal revisore dell'indonesiano).

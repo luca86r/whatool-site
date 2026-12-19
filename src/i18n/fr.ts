@@ -239,7 +239,7 @@ export const fr: Strings = {
         ['12/07/24, 18:24:02', 'Papa: Moi ! J’apporte les chaises'],
         ['12/07/24, 18:31:47', 'Maman: Prends le grand parasol'],
         ['13/07/24, 09:02:15', 'Hugo: J’apporte le ballon'],
-        ['13/07/24, 09:05:40', 'Chloé: On part à 10 h, la voiture est pleine'],
+        ['13/07/24, 09:05:40', 'Camille: On part à 10 h, la voiture est pleine'],
       ],
     },
   },

@@ -113,7 +113,7 @@ export const SLUGS: Record<Lang, Slugs> = {
       export: 'ekspor-chat-whatsapp-iphone',
       line: 'ekspor-chat-line',
       open: 'buka-chat-whatsapp-yang-diekspor',
-      search: 'cari-di-chat-whatsapp',
+      search: 'cari-pesan-di-chat-whatsapp',
       old: 'cari-pesan-lama-whatsapp',
       merge: 'gabungkan-chat-whatsapp',
       purchases: 'hapus-iklan-dan-pulihkan-pembelian',
