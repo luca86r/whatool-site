@@ -40,7 +40,7 @@
   @media (max-width: 639px) { .n-read .steps, .n-read .n-list { font-size: 17px; line-height: 1.5; } .n-read .steps { gap: var(--s-4); } }
   .n-aside .store-card { margin-top: 0; padding: 0; background: none; gap: var(--s-4); }   /* la scheda a lato ha già il suo margine */
   .n-aside .store-card img { width: 72px; height: 72px; border-radius: 17px; }
-  .crumbs a { display: inline-block; padding-block: 4px; } @media (max-width: 639px) { .crumbs a { padding-block: 12px; } .crumbs { margin-block: -12px 0; } }
+  .crumbs a { display: inline-block; padding-block: 4px; } @media (max-width: 639px) { .crumbs a { padding-block: 12px; } .crumbs a:last-child { display: inline; } .crumbs { margin-block: -12px 0; } }
   /* l'indice dell'articolo: in testa alla colonna dove si cerca un messaggio, a lato dove chi legge ha già l'app */
   .n-toc__title { font-size: var(--t-card); font-weight: 600; color: var(--ink); }
   .n-toc ul { margin-top: var(--s-3); display: grid; }

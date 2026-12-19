@@ -1,7 +1,7 @@
 // Lo spagnolo del sito (#3), tradotto dall'inglese di en.ts con le parole di design/testi/glossario.md.
 import type { Strings } from './en';
 
-const close: Strings['faq']['close'] = { title: 'Busca en tus chats antiguos desde el iPhone', line: 'Gratis para iPhone y iPad, en 10 idiomas. Creada por Luca Rubin, desarrollador independiente, y en el App Store desde 2014.' };
+const close: Strings['faq']['close'] = { title: 'Busca en tus chats antiguos desde el iPhone', line: 'Gratis para iPhone y iPad, en 10 idiomas. Creada por Luca Rubin, desarrollador independiente, y en el App Store desde 2014.' };
 
 export const es: Strings = {
   common: {
@@ -14,7 +14,7 @@ export const es: Strings = {
     skip: 'Ir al contenido',
     quick: 'Acciones rápidas',
     breadcrumb: 'Ruta de navegación',
-    store: { label: 'Whatool en el App Store: Whatool: búsqueda en chats, de Luca Rubin, gratis en el App Store', name: 'Whatool: búsqueda en chats', free: 'Gratis en el App Store', devices: 'iPhone y iPad · 10 idiomas' },
+    store: { label: 'Whatool en el App Store: Whatool: búsqueda en chats, de Luca Rubin, gratis en el App Store', name: 'Whatool: búsqueda en chats', free: 'Gratis en el App Store', devices: 'iPhone y iPad · 10 idiomas' },
   },
   nav: {
     label: 'Principal', menu: 'Menú', guide: 'Guía', faq: 'Preguntas', support: 'Soporte',

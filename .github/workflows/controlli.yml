@@ -23,7 +23,7 @@ jobs:
       - name: Link, ancore, token di campagna, testi alternativi
         run: node scripts/controlla.mjs
   # Il rendering in Chromium, Firefox e WebKit (il motore di Safari): tests/rendering.spec.ts, un motore per lavoro,
-  # con le pagine divise in tre parti: con più lingue (#3) le pagine sono molte, e le parti girano insieme.
+  # con le pagine divise in quattro parti: con più lingue (#3) le pagine sono molte, e le parti girano insieme.
   # Se un controllo fallisce, il rapporto con le tracce si scarica dalla pagina del lavoro (Artifacts).
   rendering:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
       fail-fast: false
       matrix:
         motore: [chromium, firefox, webkit]
-        parte: [1, 2, 3]
+        parte: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -43,7 +43,7 @@ jobs:
       - name: Il motore e le sue librerie di sistema
         run: npx playwright install --with-deps ${{ matrix.motore }}
       - name: Rendering in ${{ matrix.motore }}
-        run: npx playwright test --project=${{ matrix.motore }} --shard=${{ matrix.parte }}/3
+        run: npx playwright test --project=${{ matrix.motore }} --shard=${{ matrix.parte }}/4
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
