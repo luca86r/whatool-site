@@ -171,7 +171,7 @@ export const fr: Strings = {
         { h3: 'Publicités et statistiques dans Whatool', p: 'La version gratuite affiche des publicités via Google AdMob, et l’app mesure son utilisation avec Google Firebase. Sur l’App Store, les informations de confidentialité de l’app indiquent ce que ces services collectent : identifiants, position approximative et données publicitaires. Vos discussions n’en font pas partie.' },
         { h3: 'Vos choix concernant les publicités', p: 'Un achat intégré supprime les publicités. Dans les régions où votre consentement est demandé pour la publicité, vous pouvez modifier votre choix dans Réglages → « Options de confidentialité ».' },
       ],
-      link: 'Lire la politique de confidentialité',
+      link: 'Politique de confidentialité de l’app',
       alt: 'Quatre discussions exportées de WhatsApp dans l’app Fichiers : Famille, Lisbonne 2026, Maman et Foot du jeudi',
     },
     site: {

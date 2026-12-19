@@ -222,3 +222,7 @@ Le voci con un’osservazione sono nella tabella sopra; qui c’è tutto il rest
 Applicate tutte le 32 osservazioni, con una modifica alla 3: «tout reste sur votre iPhone ou iPad» promette troppo, perché l'app usa AdMob e Firebase; la descrizione dice «vos messages restent sur votre appareil». Dubbio 2: nel testo visibile resta sempre «discussion», la parola di WhatsApp; «conversation» sta solo nei titoli e nelle descrizioni per Google.
 
 Nel file d'esempio «Chloé» è diventata «Camille», chi usa il telefono nella chat vetrina (segnalato dal revisore dell'indonesiano).
+
+## Testi accorciati dopo la revisione
+
+- Link nella pagina Privacy: accorciato per ragioni di spazio in «Lire la politique de confidentialité». Un revisore indipendente ha fatto notare che così non si capisce più che è la politica dell'app: ora è «Politique de confidentialité de l’app».

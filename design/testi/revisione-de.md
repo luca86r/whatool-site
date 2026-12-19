@@ -286,3 +286,11 @@ Le voci con un’osservazione sono nella tabella sopra; qui c’è tutto il rest
 Applicate tutte le 44 osservazioni. Dubbio 1: l'app File si scrive App „Dateien“ in tutto il sito, con le virgolette come fa iOS. Dubbio 2: si guarda nelle foto della pipeline.
 
 Nel file d'esempio «Anna» è diventata «Lena», chi usa il telefono nella chat vetrina (segnalato dal revisore dell'indonesiano).
+
+## Testi accorciati dopo la revisione
+
+Accorciati per ragioni di spazio dopo la revisione di design, e ricontrollati da un revisore indipendente: vanno bene tutti e tre.
+
+- Gruppo della guida: «WhatsApp- und LINE-Chats exportieren».
+- Accanto al codice QR: «Mit iPhone- oder iPad-Kamera scannen».
+- Link nella pagina Privacy: «Datenschutzerklärung der App lesen».
