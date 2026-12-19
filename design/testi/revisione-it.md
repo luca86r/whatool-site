@@ -264,3 +264,13 @@ Le voci con un’osservazione sono nella tabella sopra; qui c’è tutto il rest
 ## Decisioni (19-12-2026)
 
 Applicate tutte le osservazioni tranne la 24 (il nome della licenza resta intero). Dubbio 1: vale la regola delle fonti, quindi «pannello di condivisione» in tutto il sito; la scheda dell'App Store dice ancora «foglio». Nella chat d'esempio Leo e Anna sono diventati Marco e Giulia, i nomi della chat vetrina italiana.
+
+Testi accorciati dopo la revisione di design e ricontrollati da un revisore linguistico indipendente:
+
+| Dove | Testo |
+|---|---|
+| Piè di pagina | Leggi le chat WhatsApp e LINE esportate e cerca nei messaggi, su iPhone e iPad. · Aprire una chat · Unire con MERGE |
+| Supporto, scheda | Come esportare una chat WhatsApp |
+| FAQ, link sugli acquisti | Come ripristinare gli acquisti (porta alla sezione giusta dell'articolo) |
+| Privacy, link | Informativa privacy completa dell’app |
+| Note legali, titolo | Note legali dell’app Whatool |

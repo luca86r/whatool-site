@@ -125,9 +125,9 @@ export const es: Strings = {
       h2: 'La versión gratuita y las compras',
       alt: 'La lista de chats de Whatool: el chat Familia recién importado en primer lugar, listo para abrir',
       list: [
-        { q: '¿Whatool es gratis?', a: 'Sí. Whatool se descarga gratis y guarda hasta 3 chats gratis. Las compras opcionales dentro de la app eliminan los anuncios, dejan espacio para más chats y quitan el límite de MERGE.', link: ['Cómo restaurar tus compras', 'guide:purchases'] },
+        { q: '¿Whatool es gratis?', a: 'Sí. Whatool se descarga gratis y guarda hasta 3 chats gratis. Las compras opcionales dentro de la app eliminan los anuncios, dejan espacio para más chats y quitan el límite de MERGE.', link: ['Cómo restaurar tus compras', 'guide:purchases#restaurar-tus-compras'] },
         { q: '¿Puedo probar la app antes de exportar nada?', a: 'Sí. Toca «Prueba con el chat de ejemplo» en la app y busca en él enseguida. Puedes eliminarlo cuando quieras.' },
-        { q: '¿Cómo restauro mis compras en un iPhone nuevo?', a: 'En Whatool, abre Ajustes, luego «Características adicionales» y luego «Restaurar». Las compras vuelven con la cuenta de Apple con la que las hiciste; si todavía falta algo, comprueba con qué cuenta de Apple has iniciado sesión.', link: ['Cómo restaurar tus compras', 'guide:purchases'] },
+        { q: '¿Cómo restauro mis compras en un iPhone nuevo?', a: 'En Whatool, abre Ajustes, luego «Características adicionales» y luego «Restaurar». Las compras vuelven con la cuenta de Apple con la que las hiciste; si todavía falta algo, comprueba con qué cuenta de Apple has iniciado sesión.', link: ['Cómo restaurar tus compras', 'guide:purchases#restaurar-tus-compras'] },
       ],
     },
   },

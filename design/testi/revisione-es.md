@@ -226,3 +226,12 @@ Dove c'è un numero, il testo è buono tranne il punto dell'osservazione.
 ## Decisioni (19-12-2026)
 
 Applicate tutte le osservazioni. Dai dubbi: gli esempi seguono la chat vetrina messicana («Fut del jueves», Valeria, Diego); «videos» senza accento; «hoja de compartir» resta, come iOS in America Latina.
+
+Testi accorciati dopo la revisione di design e ricontrollati da un revisore linguistico indipendente:
+
+| Dove | Testo | Retrotraduzione |
+|---|---|---|
+| Pulsante in alto | Descargar gratis | Scarica gratis |
+| Supporto, scheda | Cómo exportar un chat de WhatsApp | Come esportare una chat WhatsApp |
+| FAQ, link sugli acquisti | Cómo restaurar tus compras | Come ripristinare i tuoi acquisti (porta alla sezione giusta dell'articolo) |
+| Privacy, link | Política de privacidad completa de la app | Informativa privacy completa dell'app |

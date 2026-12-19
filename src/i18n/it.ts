@@ -125,9 +125,9 @@ export const it: Strings = {
       h2: 'La versione gratuita e gli acquisti',
       alt: 'L’elenco delle chat in Whatool: in alto la chat Famiglia appena importata, pronta da aprire',
       list: [
-        { q: 'Whatool è gratis?', a: 'Sì. Whatool si scarica gratis e conserva gratis fino a 3 chat. Gli acquisti in-app, facoltativi, rimuovono la pubblicità, fanno spazio ad altre chat e tolgono il limite di MERGE.', link: ['Come ripristinare gli acquisti', 'guide:purchases'] },
+        { q: 'Whatool è gratis?', a: 'Sì. Whatool si scarica gratis e conserva gratis fino a 3 chat. Gli acquisti in-app, facoltativi, rimuovono la pubblicità, fanno spazio ad altre chat e tolgono il limite di MERGE.', link: ['Come ripristinare gli acquisti', 'guide:purchases#ripristinare-gli-acquisti'] },
         { q: 'Posso provare Whatool prima di esportare una chat?', a: 'Sì. Tocca «Prova con la chat d’esempio» nell’app e comincia subito a cercare. Puoi eliminarla quando vuoi.' },
-        { q: 'Come ripristino gli acquisti su un nuovo iPhone?', a: 'In Whatool apri Impostazioni, poi «Funzioni aggiuntive», poi «Ripristina». Ritrovi gli acquisti con l’Apple Account che hai usato per farli; se manca ancora qualcosa, controlla con quale Apple Account hai effettuato l’accesso.', link: ['Come ripristinare gli acquisti', 'guide:purchases'] },
+        { q: 'Come ripristino gli acquisti su un nuovo iPhone?', a: 'In Whatool apri Impostazioni, poi «Funzioni aggiuntive», poi «Ripristina». Ritrovi gli acquisti con l’Apple Account che hai usato per farli; se manca ancora qualcosa, controlla con quale Apple Account hai effettuato l’accesso.', link: ['Come ripristinare gli acquisti', 'guide:purchases#ripristinare-gli-acquisti'] },
       ],
     },
   },

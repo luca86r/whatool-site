@@ -307,3 +307,17 @@ Dopo la n. 20 cambia l'ancora del titolo in `merge.mdx`: nessun link la usa.
 ## Decisioni (19-12-2026)
 
 Applicate tutte le 32 osservazioni. Dai dubbi: «tela de compartilhamento» e «mantenha pressionado», come iOS; «FAQ» resta nel menu per lo spazio; «Pelada de quinta» resta, perché è il nome della chat vetrina.
+
+Testi accorciati dopo la revisione di design e ricontrollati da un revisore linguistico indipendente, con le sue tre correzioni:
+
+| Dove | Testo | Retrotraduzione |
+|---|---|---|
+| Home, titolo | Pesquise no iPhone conversas exportadas do WhatsApp | Cerca su iPhone chat esportate da WhatsApp |
+| FAQ, titolo | Perguntas sobre conversas exportadas do WhatsApp | Domande sulle chat esportate da WhatsApp |
+| FAQ, link | Como exportar uma conversa do WhatsApp · Como abrir uma conversa exportada | Come esportare una chat WhatsApp · Come aprire una chat esportata |
+| Guida, gruppo | Exporte conversas do WhatsApp e do LINE | Esporta chat da WhatsApp e LINE |
+| Guida, cercare, titolo | Como buscar em uma conversa do WhatsApp no iPhone | Come cercare in una chat WhatsApp su iPhone |
+| Supporto, scheda | Como exportar uma conversa · No WhatsApp, toque no nome e em “Exportar conversa”. | Come esportare una chat · In WhatsApp tocca il nome e «Esporta chat» |
+| Piè di pagina | Buscar mensagens | Cercare messaggi |
+| Privacy, link | Política de privacidade completa do app | Informativa privacy completa dell'app |
+| Note legali, titolo | Aviso legal do app Whatool | Note legali dell'app Whatool |
