@@ -29,7 +29,7 @@ export const pt: Strings = {
     speaks: 'Idiomas do app', choose: 'Idioma do site',
     lede: 'Leia e pesquise conversas exportadas do WhatsApp e do LINE no iPhone e no iPad.',
     guide: 'Guia',
-    links: [['export', 'Exportar no iPhone'], ['open', 'Abrir uma exportação'], ['search', 'Buscar em uma conversa'], ['merge', 'Juntar com o MERGE']],
+    links: [['export', 'Exportar no iPhone'], ['open', 'Abrir uma exportação'], ['search', 'Buscar na conversa'], ['merge', 'Juntar com o MERGE']],
     help: 'Ajuda', faq: 'FAQ', support: 'Suporte', news: 'Novidades', legalTitle: 'Informações legais', privacy: 'Privacidade', legal: 'Aviso legal',
     trademarks: 'WhatsApp e LINE são marcas de seus respectivos proprietários; o Whatool não é afiliado a eles.',
   },
@@ -37,7 +37,7 @@ export const pt: Strings = {
     seo: { title: 'Whatool | Abra conversas exportadas do WhatsApp no iPhone e iPad', desc: 'Abra conversas exportadas do WhatsApp no iPhone e iPad e busque por palavra, remetente ou data. Grátis, sem conta e offline: as conversas ficam no seu aparelho.', ogDesc: 'Abra as conversas que você exporta do WhatsApp e busque por palavra, remetente ou data.' },
     close: { title: 'Busque nas suas conversas antigas pelo iPhone', line: 'Grátis na App Store para iPhone e iPad. Experimente primeiro a conversa de exemplo e depois traga as suas. Criado por Luca Rubin, desenvolvedor independente, na App Store desde 2014.' },
     os: 'iOS 16.0 ou posterior',
-    h1: 'Busque nas conversas exportadas do WhatsApp no iPhone',
+    h1: 'Busque no iPhone nas conversas exportadas do WhatsApp',
     lead: 'Abra o arquivo que o WhatsApp cria quando você exporta uma conversa e busque em anos de mensagens por palavra, remetente ou data. Sem conta, sem upload, e funciona offline.',
     how: 'Veja como exportar uma conversa',
     art: 'O Whatool no modo escuro em três iPhones: na frente, uma busca por “praia” em todas as conversas, com os resultados em laranja; ao lado, a lista de conversas com Família recém-importada e a conversa Família aberta',
@@ -87,13 +87,13 @@ export const pt: Strings = {
   faq: {
     seo: { title: 'Whatool | FAQ: conversas exportadas do WhatsApp no iPhone e iPad', desc: 'Respostas curtas sobre o Whatool no iPhone e no iPad: onde ficam suas conversas, como importar do WhatsApp, como funciona a busca e como restaurar compras.' },
     close,
-    h1: 'Perguntas sobre conversas exportadas do WhatsApp no iPhone',
+    h1: 'Perguntas sobre conversas exportadas do WhatsApp',
     lead: 'O Whatool abre as conversas que você exporta do WhatsApp e permite fazer buscas nelas no iPhone e no iPad. Abaixo, respostas curtas, com um link para o guia quando há mais a dizer.',
     art: 'O Whatool no iPhone, no modo escuro: a conversa Família aberta, lida no próprio aparelho',
     app: {
       h2: 'O app',
       list: [
-        { q: 'O que o Whatool faz?', a: 'Ele abre as conversas que você exporta do WhatsApp ou do LINE e permite ler e pesquisar essas conversas no seu iPhone ou iPad.', link: ['Como abrir uma conversa exportada do WhatsApp', 'guide:open'] },
+        { q: 'O que o Whatool faz?', a: 'Ele abre as conversas que você exporta do WhatsApp ou do LINE e permite ler e pesquisar essas conversas no seu iPhone ou iPad.', link: ['Como abrir uma conversa exportada', 'guide:open'] },
         { q: 'Posso buscar em todas as conversas de uma vez?', a: 'Sim. Busque em uma conversa ou em todas, por palavra, remetente ou intervalo de datas, e combine os filtros. Vá direto a um dia, sem rolar a tela.', link: ['Como buscar em uma conversa do WhatsApp', 'guide:search'] },
         { q: 'O que o MERGE faz?', a: 'Ele junta várias conversas em uma única linha do tempo, em ordem. Cada mensagem mantém o remetente e a hora registrados na exportação.', link: ['Como juntar conversas do WhatsApp', 'guide:merge'] },
         { q: 'O Whatool é do WhatsApp?', a: 'Não. O Whatool é um app independente, criado por Luca Rubin. Ele abre exportações do WhatsApp e do LINE e não é afiliado a nenhum dos dois.' },
@@ -113,10 +113,10 @@ export const pt: Strings = {
     import: {
       h2: 'Como importar uma conversa do WhatsApp',
       list: [
-        { q: 'Como levo uma conversa para o Whatool?', a: 'Primeiro, instale o Whatool. No WhatsApp, toque no nome da conversa, depois em “Exportar conversa” e, se ele perguntar, em “Sem mídia”. Na tela de compartilhamento, toque em “Importar no Whatool”; se a opção não aparecer, toque em “Editar Ações…” e adicione-a. O Whatool importa a conversa sozinho.', link: ['Como exportar uma conversa do WhatsApp no iPhone', 'guide:export'] },
-        { q: 'Posso abrir uma exportação que salvei antes?', a: 'Sim. Um arquivo que já está no app Arquivos ou no iCloud Drive abre do mesmo jeito que um compartilhado direto do WhatsApp.', link: ['Como abrir uma conversa exportada do WhatsApp', 'guide:open'] },
+        { q: 'Como levo uma conversa para o Whatool?', a: 'Primeiro, instale o Whatool. No WhatsApp, toque no nome da conversa, depois em “Exportar conversa” e, se ele perguntar, em “Sem mídia”. Na tela de compartilhamento, toque em “Importar no Whatool”; se a opção não aparecer, toque em “Editar Ações…” e adicione-a. O Whatool importa a conversa sozinho.', link: ['Como exportar uma conversa do WhatsApp', 'guide:export'] },
+        { q: 'Posso abrir uma exportação que salvei antes?', a: 'Sim. Um arquivo que já está no app Arquivos ou no iCloud Drive abre do mesmo jeito que um compartilhado direto do WhatsApp.', link: ['Como abrir uma conversa exportada', 'guide:open'] },
         { q: 'Posso manter uma conversa mesmo depois de apagá-la no WhatsApp?', a: 'Sim. A exportação é uma cópia separada: apagar a conversa no WhatsApp não muda nada nela. Guarde-a no app Arquivos ou no iCloud Drive, e o Whatool a abre em qualquer iPhone ou iPad.' },
-        { q: 'Por que “Exportar conversa” não aparece?', a: 'O mais provável é que a conversa esteja com a opção Conversa restrita ativada, ou com a Privacidade avançada da conversa, que ela substituiu. Enquanto a opção está ativada, ninguém na conversa pode exportá-la. Em um grupo, um admin pode desativá-la no celular principal dele; em uma conversa entre duas pessoas, qualquer uma das duas pode.', link: ['Como exportar uma conversa do WhatsApp no iPhone', 'guide:export#quando-exportar-conversa-não-aparece'] },
+        { q: 'Por que “Exportar conversa” não aparece?', a: 'O mais provável é que a conversa esteja com a opção Conversa restrita ativada, ou com a Privacidade avançada da conversa, que ela substituiu. Enquanto a opção está ativada, ninguém na conversa pode exportá-la. Em um grupo, um admin pode desativá-la no celular principal dele; em uma conversa entre duas pessoas, qualquer uma das duas pode.', link: ['Como exportar uma conversa do WhatsApp', 'guide:export#quando-exportar-conversa-não-aparece'] },
         { q: 'Posso ver fotos e áudios?', a: 'Não. O Whatool lê só o texto das suas mensagens. Por isso, ao exportar, escolha “Sem mídia”.' },
         { q: 'O Whatool abre meu backup do WhatsApp no iCloud?', a: 'Não. Ele abre as conversas que você exporta do WhatsApp, uma de cada vez. Seu backup no iCloud continua como está.' },
       ],
@@ -140,7 +140,7 @@ export const pt: Strings = {
     art: 'A página de Ajuda do próprio Whatool no iPhone, no modo escuro',
     try: {
       h2: 'Comece pelo guia e pelo FAQ',
-      export: { h3: 'Como exportar uma conversa do WhatsApp no iPhone', p: 'Toque no nome da conversa e depois em “Exportar conversa”.' },
+      export: { h3: 'Como exportar uma conversa', p: 'Toque no nome da conversa e depois em “Exportar conversa”.' },
       help: { h3: 'Quando uma conversa exportada não abre', p: 'Desde a opção “Exportar conversa” que não aparece até um arquivo que o Whatool não consegue ler.' },
       faq: { h3: 'FAQ do Whatool', p: 'Privacidade, importação, a versão gratuita e as compras.' },
     },
@@ -184,7 +184,7 @@ export const pt: Strings = {
   legal: {
     seo: { title: 'Whatool | Aviso legal', desc: 'Marcas, licença e créditos do site do Whatool.', ogTitle: 'Aviso legal' },
     close,
-    h1: 'Aviso legal do Whatool, o app para conversas exportadas',
+    h1: 'Aviso legal do app Whatool',
     lead: 'Marcas, licença e créditos do site do Whatool.',
     art: 'A lista de conversas do Whatool no iPhone, no modo escuro',
     h2: 'Marcas, licença e créditos',
@@ -205,7 +205,7 @@ export const pt: Strings = {
     lead: 'Como exportar uma conversa do WhatsApp, abri-la no iPhone ou iPad e encontrar a mensagem de que você precisa.',
     start: 'Comece pela exportação',
     art: 'A página de Ajuda do próprio Whatool no iPhone, no modo escuro, com a exportação em cinco passos; ao lado, a tela de compartilhamento com Importar no Whatool',
-    out: 'Exporte suas conversas do WhatsApp e do LINE',
+    out: 'Exporte conversas do WhatsApp e do LINE',
     read: 'Leia e pesquise suas conversas',
     help: 'Ajuda e solução de problemas',
     cards: {

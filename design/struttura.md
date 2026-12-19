@@ -45,7 +45,7 @@ Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli ingle
 /en/privacy/                       Privacy: app + sito
 /en/legal/                         Note legali: marchi, licenza, crediti
 /en/press/                         Press kit (dopo il lancio, #17)
-/404                               Pagina non trovata, per lingua
+/404                               Pagina non trovata, una sola: GitHub Pages ne serve una, con i link alle home delle lingue
 ```
 
 File tecnici, generati: `sitemap-index.xml` con le alternative di lingua, `robots.txt`, `rss.xml` delle novità per lingua, un'immagine di anteprima per pagina, `CNAME`.

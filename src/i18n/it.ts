@@ -27,9 +27,9 @@ export const it: Strings = {
   footer: {
     langs: 'Le dieci lingue di Whatool',
     speaks: 'Le lingue dell’app', choose: 'Lingua del sito',
-    lede: 'Leggi le chat esportate da WhatsApp e LINE e cerca nei messaggi, su iPhone e iPad.',
+    lede: 'Leggi le chat WhatsApp e LINE esportate e cerca nei messaggi, su iPhone e iPad.',
     guide: 'Guida',
-    links: [['export', 'Esportare su iPhone'], ['open', 'Aprire una chat esportata'], ['search', 'Cercare in una chat'], ['merge', 'Unire le chat con MERGE']],
+    links: [['export', 'Esportare su iPhone'], ['open', 'Aprire una chat'], ['search', 'Cercare in una chat'], ['merge', 'Unire con MERGE']],
     help: 'Aiuto', faq: 'FAQ', support: 'Assistenza', news: 'Novità', legalTitle: 'Informazioni legali', privacy: 'Privacy', legal: 'Note legali',
     trademarks: 'WhatsApp e LINE sono marchi dei rispettivi titolari; Whatool non è affiliato a nessuno dei due.',
   },
@@ -127,7 +127,7 @@ export const it: Strings = {
       list: [
         { q: 'Whatool è gratis?', a: 'Sì. Whatool si scarica gratis e conserva gratis fino a 3 chat. Gli acquisti in-app, facoltativi, rimuovono la pubblicità, fanno spazio ad altre chat e tolgono il limite di MERGE.', link: ['Come ripristinare gli acquisti', 'guide:purchases'] },
         { q: 'Posso provare Whatool prima di esportare una chat?', a: 'Sì. Tocca «Prova con la chat d’esempio» nell’app e comincia subito a cercare. Puoi eliminarla quando vuoi.' },
-        { q: 'Come ripristino gli acquisti su un nuovo iPhone?', a: 'In Whatool apri Impostazioni, poi «Funzioni aggiuntive», poi «Ripristina». Ritrovi gli acquisti con l’Apple Account che hai usato per farli; se manca ancora qualcosa, controlla con quale Apple Account hai effettuato l’accesso.', link: ['Come rimuovere la pubblicità e ripristinare gli acquisti', 'guide:purchases'] },
+        { q: 'Come ripristino gli acquisti su un nuovo iPhone?', a: 'In Whatool apri Impostazioni, poi «Funzioni aggiuntive», poi «Ripristina». Ritrovi gli acquisti con l’Apple Account che hai usato per farli; se manca ancora qualcosa, controlla con quale Apple Account hai effettuato l’accesso.', link: ['Come ripristinare gli acquisti', 'guide:purchases'] },
       ],
     },
   },
@@ -140,7 +140,7 @@ export const it: Strings = {
     art: 'La pagina Guida di Whatool in modalità scura su iPhone',
     try: {
       h2: 'Comincia dalla guida e dalle FAQ',
-      export: { h3: 'Come esportare una chat WhatsApp su iPhone', p: 'Tocca il nome della chat, poi «Esporta chat».' },
+      export: { h3: 'Come esportare una chat WhatsApp', p: 'Tocca il nome della chat, poi «Esporta chat».' },
       help: { h3: 'Quando una chat esportata non si apre', p: 'Per esempio quando manca «Esporta chat» o Whatool non riesce a leggere il file.' },
       faq: { h3: 'Le FAQ di Whatool', p: 'Privacy, importazione, versione gratuita e acquisti.' },
     },
@@ -184,7 +184,7 @@ export const it: Strings = {
   legal: {
     seo: { title: 'Whatool | Note legali', desc: 'Marchi, licenza e crediti del sito di Whatool.', ogTitle: 'Note legali' },
     close,
-    h1: 'Note legali di Whatool, l’app per le chat',
+    h1: 'Note legali dell’app Whatool',
     lead: 'Marchi, licenza e crediti del sito di Whatool.',
     art: 'L’elenco delle chat di Whatool su iPhone, in modalità scura',
     h2: 'Marchi, licenza e crediti',

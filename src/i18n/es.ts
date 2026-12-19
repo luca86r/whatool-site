@@ -127,7 +127,7 @@ export const es: Strings = {
       list: [
         { q: '¿Whatool es gratis?', a: 'Sí. Whatool se descarga gratis y guarda hasta 3 chats gratis. Las compras opcionales dentro de la app eliminan los anuncios, dejan espacio para más chats y quitan el límite de MERGE.', link: ['Cómo restaurar tus compras', 'guide:purchases'] },
         { q: '¿Puedo probar la app antes de exportar nada?', a: 'Sí. Toca «Prueba con el chat de ejemplo» en la app y busca en él enseguida. Puedes eliminarlo cuando quieras.' },
-        { q: '¿Cómo restauro mis compras en un iPhone nuevo?', a: 'En Whatool, abre Ajustes, luego «Características adicionales» y luego «Restaurar». Las compras vuelven con la cuenta de Apple con la que las hiciste; si todavía falta algo, comprueba con qué cuenta de Apple has iniciado sesión.', link: ['Cómo eliminar la publicidad y restaurar las compras', 'guide:purchases'] },
+        { q: '¿Cómo restauro mis compras en un iPhone nuevo?', a: 'En Whatool, abre Ajustes, luego «Características adicionales» y luego «Restaurar». Las compras vuelven con la cuenta de Apple con la que las hiciste; si todavía falta algo, comprueba con qué cuenta de Apple has iniciado sesión.', link: ['Cómo restaurar tus compras', 'guide:purchases'] },
       ],
     },
   },
@@ -140,7 +140,7 @@ export const es: Strings = {
     art: 'La página de ayuda de Whatool en modo oscuro en iPhone',
     try: {
       h2: 'Empieza por la guía y las preguntas frecuentes',
-      export: { h3: 'Cómo exportar un chat de WhatsApp en iPhone', p: 'Toca el nombre del chat y luego «Exportar chat».' },
+      export: { h3: 'Cómo exportar un chat de WhatsApp', p: 'Toca el nombre del chat y luego «Exportar chat».' },
       help: { h3: 'Si un chat exportado no se abre', p: 'Desde la opción «Exportar chat» que no aparece hasta un archivo que Whatool no puede leer.' },
       faq: { h3: 'Preguntas frecuentes sobre Whatool', p: 'Privacidad, importación, versión gratuita y compras.' },
     },

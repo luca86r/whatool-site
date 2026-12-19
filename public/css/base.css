@@ -87,3 +87,8 @@
   /* le parole delle lingue romanze stanno intere anche su un iPhone piccolo: il trattino nel titolo («expor-tados») resta
      alle lingue che compongono parole lunghe, come il tedesco (#3) */
   :is(h1, h2, h3, h4):lang(es), :is(h1, h2, h3, h4):lang(it), :is(h1, h2, h3, h4):lang(pt) { hyphens: manual; -webkit-hyphens: manual; }
+  /* in italiano e in portoghese il titolo è più lungo: un corpo appena più piccolo evita una riga in più (#3) */
+  #hero-h:lang(it) { font-size: calc(var(--ly-h1-col) * .9); } #hero-h:lang(pt) { font-size: calc(var(--ly-h1-col) * .88); }
+  /* niente parola sola sull'ultima riga nelle domande, negli elenchi e nella frase del piè di pagina */
+  .faq :is(h3, summary), .faq-list h3, .footer__lede { text-wrap: balance; }
+  .n-read li, .who-can small { text-wrap: pretty; }
