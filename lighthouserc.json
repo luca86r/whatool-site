@@ -12,7 +12,10 @@
         "http://localhost/en/news/whatool-2-5/",
         "http://localhost/es/",
         "http://localhost/it/",
-        "http://localhost/pt/"
+        "http://localhost/pt/",
+        "http://localhost/de/",
+        "http://localhost/fr/",
+        "http://localhost/id/"
       ],
       "numberOfRuns": 3
     },

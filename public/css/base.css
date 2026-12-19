@@ -84,9 +84,9 @@
   .footer__langs + .footer__legal { margin-top: var(--s-5) !important; }
   @media (max-width: 1023px) { .footer__langs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } .footer .footer__langs ul { row-gap: 0; } }
   .close__langs .mo-mq__track { font-size: clamp(22px, 1.4vw + 14px, 34px); color: var(--ink); }
-  /* le parole delle lingue romanze stanno intere anche su un iPhone piccolo: il trattino nel titolo («expor-tados») resta
+  /* le parole delle lingue romanze e dell'indonesiano stanno intere anche su un iPhone piccolo: il trattino nel titolo («expor-tados») resta
      alle lingue che compongono parole lunghe, come il tedesco (#3) */
-  :is(h1, h2, h3, h4):lang(es), :is(h1, h2, h3, h4):lang(it), :is(h1, h2, h3, h4):lang(pt) { hyphens: manual; -webkit-hyphens: manual; }
+  :is(h1, h2, h3, h4):lang(es), :is(h1, h2, h3, h4):lang(it), :is(h1, h2, h3, h4):lang(pt), :is(h1, h2, h3, h4):lang(fr), :is(h1, h2, h3, h4):lang(id) { hyphens: manual; -webkit-hyphens: manual; }
   /* in italiano e in portoghese il titolo è più lungo: un corpo appena più piccolo evita una riga in più (#3) */
   #hero-h:lang(it) { font-size: calc(var(--ly-h1-col) * .9); } #hero-h:lang(pt) { font-size: calc(var(--ly-h1-col) * .88); }
   /* niente parola sola sull'ultima riga nelle domande, negli elenchi e nella frase del piè di pagina */

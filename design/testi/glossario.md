@@ -88,6 +88,84 @@ Sono le chat vetrina dell'app in ogni lingua (`whatool-swift`, `whatoolUITests/S
 | Lisbon 2026 | Lisboa 2026 | Lisbona 2026 | Lisboa 2026 |
 | Thursday soccer | Fut del jueves | Calcetto del giovedì | Pelada de quinta |
 
+## Tedesco, francese, indonesiano
+
+Stesse fonti, lette il 19-12-2026: la guida di WhatsApp con `locale=de_DE|fr_FR|id_ID`, iOS 26.5, i testi dell'app e la sua scheda.
+
+| | Tedesco | Francese | Indonesiano |
+|---|---|---|---|
+| forma | «du» | «vous» | «Anda» |
+| virgolette | „“ | « » con lo spazio non separabile | “” |
+| punteggiatura | spazio non separabile prima di «…» nelle etichette, come iOS | spazio non separabile prima di : ; ? ! | come in inglese |
+| la chat | Chat, maschile | discussion, femminile | chat |
+| indirizzi | `/de/` | `/fr/` | `/id/` |
+| pulsante dell'App Store | Laden im App Store | Télécharger dans l’App Store | Unduh di App Store |
+
+### WhatsApp
+
+| Inglese | Tedesco | Francese | Indonesiano |
+|---|---|---|---|
+| Export chat | Chat exportieren | Exporter la discussion | Ekspor chat |
+| With all media | Mit allen Medien | Avec tous les médias | Dengan semua media |
+| With selected media… | Mit ausgewählten Medien … | Avec les médias sélectionnés… | Dengan media terpilih… |
+| Without media | Ohne Medien | Sans médias | Tanpa media |
+| Restricted chat | Eingeschränkter Chat | Discussion restreinte | Obrolan terbatas (la guida scrive anche «Chat terbatas») |
+| Advanced chat privacy | Erweiterter Chat-Datenschutz | Confidentialité avancée de la discussion | Privasi obrolan tingkat lanjut |
+| View once messages | Nachrichten zur einmaligen Ansicht | messages à lecture unique | pesan sekali lihat |
+| group admin | Gruppenadmin | admin du groupe | admin grup |
+| backup | Backup | sauvegarde | cadangan |
+
+### iOS
+
+| Inglese | Tedesco | Francese | Indonesiano |
+|---|---|---|---|
+| share sheet | Teilen-Menü (la scheda dello store; iOS dice «Share-Sheet») | feuille de partage | lembar berbagi |
+| Share | Teilen | Partager | Bagikan |
+| Edit Actions… | Aktionen bearbeiten … | Modifier les actions… | Edit Tindakan… |
+| Files (l'app) | Dateien | Fichiers | File |
+| Save to Files | In Dateien sichern | Enregistrer dans Fichiers | Simpan ke File |
+| Messages, Notes, Mail | Nachrichten, Notizen, Mail | Messages, Notes, Mail | Pesan, Catatan, Mail |
+| Apple Account | Apple Account | compte Apple | Akun Apple |
+| touch and hold | halte … gedrückt | maintenez le doigt sur | sentuh dan tahan |
+| tap | tippe auf | touchez | ketuk |
+| Settings (di iOS) | Einstellungen | Réglages | Pengaturan |
+
+### Whatool
+
+| Inglese | Tedesco | Francese | Indonesiano |
+|---|---|---|---|
+| nome nello store | Whatool: Chat-Suche | Whatool: recherche de messages | Whatool: cari chat |
+| Import to Whatool | In Whatool importieren | Importer dans Whatool | Impor ke Whatool |
+| Settings | Einstellungen | Réglages | Pengaturan |
+| Additional features | Zusatzfunktionen | Fonctions supplémentaires | Fitur tambahan |
+| Remove ads | Werbung entfernen | Supprimer les publicités | Hapus iklan |
+| Restore | Wiederherstellen | Restaurer | Pulihkan |
+| Bug report | Problem melden | Signaler un problème | Laporkan masalah |
+| Version | Version | Version | Versi |
+| Privacy options | Datenschutzoptionen | Options de confidentialité | Opsi privasi |
+| Filters, People, Period, From, To | Filter, Personen, Zeitraum, Von, Bis | Filtres, Personnes, Période, Du, Au | Filter, Orang, Periode, Dari, Hingga |
+| Done (nei filtri e in MERGE) | Fertig | OK | Selesai |
+| Only the results | Nur die Ergebnisse | Résultats seulement | Hanya hasil |
+| Incoming, Ready | Eingehend, Fertig | Arrivées, Prête | Chat Masuk, Siap |
+| Which app?, Choose | Aus welcher App?, Auswählen | Quelle app ?, Choisir | Dari app mana?, Pilih |
+| Limit reached | Limit erreicht | Limite atteinte | Batas tercapai |
+| Not imported, Partly imported | Nicht importiert, Teilweise importiert | Non importée, Importée en partie | Tidak diimpor, Diimpor sebagian |
+| Merge with Other Chats | Mit anderen Chats zusammenführen | Fusionner avec d’autres conversations | Gabungkan dengan Percakapan Lain |
+| MERGE mode | MERGE-Modus | Mode MERGE | Mode MERGE |
+| Try the sample chat | Mit dem Beispielchat ausprobieren | Essayer avec la discussion d’exemple | Coba dengan chat contoh |
+
+### Le chat degli esempi
+
+| Inglese | Tedesco | Francese | Indonesiano |
+|---|---|---|---|
+| Family | Familie | Famille | Keluarga |
+| Mom, Dad | Mama, Papa | Maman, Papa | Ibu, Ayah |
+| Emma (chi usa il telefono), Jack | Lena, Jonas | Camille, Hugo | Putri, Bayu |
+| Leo, Anna (nel file di esempio) | Jonas, Anna | Hugo, Chloé | Bayu, Dewi |
+| la parola cercata: beach | Strand | plage | pantai |
+| Lisbon 2026 | Lissabon 2026 | Lisbonne 2026 | Lisbon 2026 |
+| Thursday soccer | Fußball am Donnerstag | Foot du jeudi | Futsal Kamis |
+
 ## Da sapere
 - La scheda dell'App Store scrive «foglio di condivisione» e «menu de compartilhamento»; iOS dice «pannello di condivisione» e «tela de compartilhamento», e il sito segue iOS.
 - L'app in spagnolo scrive «Sin archivos»; la guida di WhatsApp oggi dice «Sin archivos multimedia». Il sito segue WhatsApp.
