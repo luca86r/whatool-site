@@ -166,6 +166,88 @@ Stesse fonti, lette il 19-12-2026: la guida di WhatsApp con `locale=de_DE|fr_FR|
 | Lisbon 2026 | Lissabon 2026 | Lisbonne 2026 | Lisbon 2026 |
 | Thursday soccer | Fußball am Donnerstag | Foot du jeudi | Futsal Kamis |
 
+## Arabo e turco
+
+Stesse fonti, lette il 20-12-2026: la guida di WhatsApp con `locale=ar_AR|tr_TR`, iOS 26.5, i testi dell'app e la sua scheda (`ar-SA`, `tr`).
+
+| | Arabo | Turco |
+|---|---|---|
+| lingua | arabo standard moderno, per tutti i Paesi arabi | turco |
+| forma | seconda persona singolare, all'imperativo, come l'app («جرّب») | «siz», come l'app («deneyin») |
+| virgolette | « » | “” |
+| punteggiatura | ، ؛ ؟ arabe; cifre 0-9 come nell'app («لشبونة 2026») | come in inglese; l'apostrofo prima dei suffissi dei nomi propri («WhatsApp’ta») |
+| la chat | دردشة (WhatsApp e la ricerca dell'app); l'app scrive anche محادثة | sohbet |
+| direzione | da destra a sinistra: `dir="rtl"` | da sinistra a destra |
+| indirizzi | `/ar/` | `/tr/` |
+| pulsante dell'App Store | التنزيل من App Store | App Store’dan İndirin |
+
+### WhatsApp
+
+| Inglese | Arabo | Turco |
+|---|---|---|
+| Export chat | نقل الدردشة | Sohbeti Dışa Aktar (la scheda dello store; la guida di WhatsApp lo cita come «Sohbeti dışa aktarma»’ya dokunun) |
+| With all media | مع كل الوسائط | Tüm medya dosyalarıyla birlikte |
+| With selected media… | مع الوسائط المحددة… | Seçilen medya dosyalarıyla birlikte… |
+| Without media | بلا وسائط | Medya dosyaları olmadan |
+| Restricted chat | الدردشة المقيّدة | Kısıtlı sohbet |
+| Advanced chat privacy | خصوصية الدردشة المتقدمة | Gelişmiş sohbet gizliliği |
+| View once messages | رسائل العرض مرة واحدة | bir kez görüntülendikten sonra kaybolan mesajlar |
+| group admin | مشرف المجموعة | grup yöneticisi |
+| backup | نسخة احتياطية | yedek |
+
+### iOS
+
+| Inglese | Arabo | Turco |
+|---|---|---|
+| share sheet | قائمة المشاركة (la scheda dello store) | paylaşım sayfası (la scheda dello store) |
+| Share | مشاركة | Paylaş |
+| Edit Actions… | تعديل الإجراءات… | Eylemleri Düzenle… |
+| Files (l'app) | الملفات | Dosyalar |
+| Save to Files | حفظ في الملفات | Dosyalar’a Kaydet |
+| On My iPhone | على الـ iPhone | iPhone’umda |
+| Messages, Notes, Mail | الرسائل، الملاحظات، البريد | Mesajlar, Notlar, Mail |
+| Apple Account | حساب Apple | Apple Hesabı |
+| Settings (di iOS) | الإعدادات | Ayarlar |
+| Copy, More | نسخ، المزيد | Kopyala, Diğer |
+
+### Whatool
+
+| Inglese | Arabo | Turco |
+|---|---|---|
+| nome nello store | Whatool: بحث في المحادثات | Whatool: sohbet arama |
+| Import to Whatool | استيراد إلى Whatool | Whatool’a Aktar (l'app scrive l'apostrofo diritto) |
+| Additional features | ميزات إضافية | Ek özellikler |
+| Remove ads | إزالة الإعلانات | Reklamları kaldır |
+| Restore | استعادة | Geri Yükle |
+| Bug report | الإبلاغ عن مشكلة | Sorun bildir |
+| Version | الإصدار | Sürüm |
+| Privacy options | خيارات الخصوصية | Gizlilik seçenekleri |
+| Filters, People, Period, From, To | الفلاتر، الأشخاص، الفترة، من، إلى | Filtreler, Kişiler, Dönem, Başlangıç, Bitiş |
+| Done | تم | Bitti |
+| Search in all chats | البحث في كل الدردشات | Tüm sohbetlerde ara |
+| Only the results, Whole chat | النتائج فقط، الدردشة كاملة | Yalnızca sonuçlar, Sohbetin tamamı |
+| Incoming, Ready | عمليات الاستيراد، جاهزة | Gelenler, Hazır |
+| Which app?, Choose | من أي تطبيق؟، اختيار | Hangi uygulamadan?, Seç |
+| Limit reached | تم بلوغ الحد الأقصى | Sınıra ulaşıldı |
+| Not imported, Partly imported | غير مستوردة، مستوردة جزئيًا | İçe aktarılmadı, Kısmen içe aktarıldı |
+| Merge with Other Chats | دمج مع محادثات أخرى | Diğer Sohbetlerle Birleştir |
+| MERGE mode | وضع MERGE | MERGE modu |
+| Try the sample chat | جرّب دردشة المثال | Örnek sohbetle deneyin |
+
+### Le chat degli esempi
+
+Dalle conversazioni vetrina dell'app (`whatoolUITests/StoreChats/ar-SA` e `tr`).
+
+| Inglese | Arabo | Turco |
+|---|---|---|
+| Family | العائلة | Aile |
+| Mom, Dad | ماما، بابا | Annem, Babam |
+| Emma (chi usa il telefono), Jack | سارة، عمر | Elif, Can |
+| Leo, Anna (nel file di esempio) | عمر، سارة | Can, Elif |
+| la parola cercata: beach | البحر | deniz |
+| Lisbon 2026 | لشبونة 2026 | Lizbon 2026 |
+| Thursday soccer | كورة الخميس | Perşembe halı saha |
+
 ## Da sapere
 - La scheda dell'App Store scrive «foglio di condivisione» e «menu de compartilhamento»; iOS dice «pannello di condivisione» e «tela de compartilhamento», e il sito segue iOS.
 - L'app in spagnolo scrive «Sin archivos»; la guida di WhatsApp oggi dice «Sin archivos multimedia». Il sito segue WhatsApp.

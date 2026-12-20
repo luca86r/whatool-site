@@ -20,6 +20,8 @@ export const SITE_LANGS = {
   de: { html: 'de', name: 'Deutsch', dir: 'ltr' },
   fr: { html: 'fr', name: 'Français', dir: 'ltr' },
   id: { html: 'id', name: 'Bahasa Indonesia', dir: 'ltr' },
+  ar: { html: 'ar', name: 'العربية', dir: 'rtl' },
+  tr: { html: 'tr', name: 'Türkçe', dir: 'ltr' },
 } as const;
 export type Lang = keyof typeof SITE_LANGS;
 export const LANG_LIST = Object.keys(SITE_LANGS) as Lang[];
@@ -118,6 +120,34 @@ export const SLUGS: Record<Lang, Slugs> = {
       merge: 'gabungkan-chat-whatsapp',
       purchases: 'hapus-iklan-dan-pulihkan-pembelian',
       help: 'pemecahan-masalah',
+    },
+  },
+  // in arabo gli indirizzi restano in lettere latine, con le parole inglesi: un indirizzo in caratteri arabi, copiato in un
+  // messaggio o in una mail, diventa una lunga fila di %D8%… (#3)
+  ar: {
+    guide: 'guide', faq: 'faq', support: 'support', privacy: 'privacy', legal: 'legal',
+    articles: {
+      export: 'export-whatsapp-chat-iphone',
+      line: 'export-line-chat',
+      open: 'open-exported-whatsapp-chat',
+      search: 'search-whatsapp-chat',
+      old: 'find-old-whatsapp-messages',
+      merge: 'merge-whatsapp-chats',
+      purchases: 'remove-ads-and-restore-purchases',
+      help: 'troubleshooting',
+    },
+  },
+  tr: {
+    guide: 'rehber', faq: 'sss', support: 'destek', privacy: 'gizlilik', legal: 'yasal-bilgiler',
+    articles: {
+      export: 'whatsapp-sohbetini-disa-aktarma-iphone',
+      line: 'line-sohbetini-disa-aktarma',
+      open: 'disa-aktarilan-whatsapp-sohbetini-acma',
+      search: 'whatsapp-sohbetinde-arama',
+      old: 'eski-whatsapp-mesajlarini-bulma',
+      merge: 'whatsapp-sohbetlerini-birlestirme',
+      purchases: 'reklamlari-kaldirma-ve-satin-alimlari-geri-yukleme',
+      help: 'sorun-giderme',
     },
   },
 };

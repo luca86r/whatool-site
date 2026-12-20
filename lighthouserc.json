@@ -15,7 +15,9 @@
         "http://localhost/pt/",
         "http://localhost/de/",
         "http://localhost/fr/",
-        "http://localhost/id/"
+        "http://localhost/id/",
+        "http://localhost/ar/",
+        "http://localhost/tr/"
       ],
       "numberOfRuns": 3
     },
