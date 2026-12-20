@@ -29,7 +29,7 @@ html[dir="rtl"][data-buttons="pill"] .btn--primary::after, html[dir="rtl"] .m-ar
 html[dir="rtl"] :is(.link, .btn--arrow)::after { content: "\2190"; }
 html[dir="rtl"] :is(.row-card h3, #help .faq-list h3)::after { content: "\2190"; content: "\2190" / ""; }
 html[dir="rtl"] :is(.more, .back)::after { margin-left: 0; margin-right: var(--s-2); }
-@media (max-width: 639px) { html[dir="rtl"] :is(.faq, .faq-list) .more::after { margin-right: 0; content: "\00a0\2190"; content: "\00a0\2190" / ""; } }
+@media (max-width: 639px) { html[dir="rtl"] :is(:is(.faq, .faq-list) .more, .link.alone)::after { margin-right: 0; content: "\00a0\2190"; content: "\00a0\2190" / ""; } }
 @media (hover: hover) and (pointer: fine) {
   html[dir="rtl"][data-buttons="pill"] .btn:hover::after { transform: scaleX(-1) translateX(3px); }
   html[dir="rtl"] :is(.link, .btn--arrow):hover::after { transform: translateX(-3px); }
