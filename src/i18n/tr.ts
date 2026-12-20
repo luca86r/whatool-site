@@ -17,9 +17,9 @@ export const tr: Strings = {
     store: { label: 'App Store’da Whatool: Whatool: sohbet arama, Luca Rubin tarafından, App Store’da ücretsiz', name: 'Whatool: sohbet arama', free: 'App Store’da ücretsiz', devices: 'iPhone ve iPad · 10 dil' },
   },
   nav: {
-    label: 'Ana', menu: 'Menü', guide: 'Rehber', faq: 'SSS', support: 'Destek',
+    label: 'Ana menü', menu: 'Menü', guide: 'Rehber', faq: 'SSS', support: 'Destek',
     cards: [
-      { to: 'export', cap: 'importa', title: 'iPhone’da sohbeti dışa aktarma', line: 'Ada, ardından “Sohbeti Dışa Aktar”a dokunun' },
+      { to: 'export', cap: 'importa', title: 'iPhone’da sohbeti dışa aktarma', line: 'Adına, ardından “Sohbeti Dışa Aktar”a dokunun' },
       { to: 'open', cap: 'condividi', title: 'Dışa aktarılan sohbeti açma', line: 'Paylaşım sayfasından veya Dosyalar’dan' },
       { to: 'search', cap: 'filtri', title: 'Sohbette arama', line: 'Kelimeye, gönderene veya tarihe göre' },
     ],
@@ -34,11 +34,11 @@ export const tr: Strings = {
     trademarks: 'WhatsApp ve LINE, sahiplerinin ticari markalarıdır; Whatool’un ikisiyle de bağlantısı yoktur.',
   },
   home: {
-    seo: { title: 'Whatool | iPhone ve iPad için WhatsApp sohbet görüntüleyici', desc: 'Dışa aktarılan WhatsApp sohbetlerini iPhone ve iPad’de açın; kelimeye, gönderene veya tarihe göre arayın. Ücretsiz, hesapsız, çevrimdışı; sohbetler cihazda kalır.', ogDesc: 'WhatsApp’tan dışa aktardığınız sohbetleri açın ve kelimeye, gönderene veya tarihe göre arayın.' },
+    seo: { title: 'Whatool | Dışa aktarılan WhatsApp sohbetleri için görüntüleyici', desc: 'Dışa aktarılan WhatsApp sohbetlerini iPhone ve iPad’de açın; kelimeye, gönderene veya tarihe göre arayın. Ücretsiz, hesapsız, çevrimdışı; sohbetler cihazda kalır.', ogDesc: 'WhatsApp’tan dışa aktardığınız sohbetleri açın ve kelimeye, gönderene veya tarihe göre arayın.' },
     close: { title: 'Eski sohbetlerinizde iPhone’da arayın', line: 'iPhone ve iPad için App Store’da ücretsiz. Önce örnek sohbeti deneyin, sonra kendi sohbetlerinizi getirin. Bağımsız geliştirici Luca Rubin tarafından yapıldı; 2014’ten beri App Store’da.' },
     os: 'iOS 16.0 veya sonrası',
     h1: 'Dışa aktarılan WhatsApp sohbetlerinizde iPhone’da arama yapın',
-    lead: 'Bir sohbeti dışa aktardığınızda WhatsApp’ın oluşturduğu dosyayı açın ve yılların mesajlarında kelimeye, gönderene veya tarihe göre arayın. Hesap yok, yükleme yok, çevrimdışı da çalışır.',
+    lead: 'Bir sohbeti dışa aktardığınızda WhatsApp’ın oluşturduğu dosyayı açın ve yılların mesajlarında kelimeye, gönderene veya tarihe göre arayın. Hesap yok, sunucuya yükleme yok, çevrimdışı da çalışır.',
     how: 'Sohbet nasıl dışa aktarılır?',
     art: 'Üç iPhone’da koyu modda Whatool: önde tüm sohbetlerde “deniz” araması, eşleşmeler turuncu; yanlarında Aile’nin yeni içe aktarıldığı sohbet listesi ve açık Aile sohbeti',
     steps: {
@@ -63,13 +63,13 @@ export const tr: Strings = {
       art: 'Whatool Aile sohbetinde “deniz” arıyor, Filtreler sayfası açık: Kişiler altında Annem seçili, Dönem altında seçilebilecek yıllar',
     },
     keep: {
-      h2: 'Telefonunuzdan uzun yaşayan bir kopya',
-      p: 'Özlediğiniz biriyle sohbetiniz, bir gezinin grubu. Telefon değiştirmeden önce bunları dışa aktarın ve dosyaları Dosyalar’da veya iCloud Drive’da saklayın; Whatool onları yıllar sonra da herhangi bir iPhone veya iPad’de açar.',
+      h2: 'Telefonunuzdan daha uzun yaşayan bir kopya',
+      p: 'Özlediğiniz biriyle sohbetiniz, bir gezi için kurulan grup. Telefon değiştirmeden önce bunları dışa aktarın ve dosyaları Dosyalar’da veya iCloud Drive’da saklayın; Whatool onları yıllar sonra da herhangi bir iPhone veya iPad’de açar.',
       alt: 'iPhone’da Dosyalar uygulamasında saklanan dört WhatsApp sohbet dışa aktarması: Aile, Lizbon 2026, Annem ve Perşembe halı saha; her biri tarihi ve boyutuyla bir zip dosyası',
     },
     merge: {
       h2: 'MERGE birkaç sohbeti tek bir zaman çizgisinde birleştirir',
-      p: 'Grup sohbetinde, ayrı bir sohbette ve kız kardeşinizle planlanan bir gezi, sırasıyla tek bir sohbet gibi okunur. Her mesaj, dışa aktarılan dosyada yazan gönderenini ve saatini korur.',
+      p: 'Grup sohbetinde, ayrı bir sohbette ve kız kardeşinizle planlanan bir gezi, tarih sırasıyla tek bir sohbet gibi okunur. Her mesaj, dışa aktarılan dosyada yazan gönderenini ve saatini korur.',
       art: 'iPhone’da MERGE: sohbet listesinde Aile ve Lizbon 2026 işaretli; yanında ikisinin tek bir zaman çizgisinde okunduğu bir kayıt',
       video: 'iPhone’da Whatool kaydı: MERGE ile iki sohbet seçiliyor, ardından tek bir zaman çizgisinde okunuyor',
     },
@@ -79,7 +79,7 @@ export const tr: Strings = {
       list: [
         { q: 'Sohbetim gizli kalır mı?', a: 'Evet. Whatool sohbeti iPhone’unuzda veya iPad’inizde okur ve saklar, hiçbir kısmını bir sunucuya göndermez.' },
         { q: 'Bir şey dışa aktarmadan önce deneyebilir miyim?', a: 'Evet. Uygulamada örnek sohbeti açın ve hemen arama yapın.' },
-        { q: 'Yıllar önce dışa aktardığım bir sohbeti açabilir miyim?', a: 'Evet. Whatool, bugünkü .zip dosyalarını ve eski .txt dosyalarını paylaşım sayfasından, Dosyalar’dan veya iCloud Drive’dan açar.' },
+        { q: 'Yıllar önce dışa aktardığım bir sohbeti açabilir miyim?', a: 'Evet. Whatool, günümüzdeki .zip dosyalarını ve eski .txt dosyalarını paylaşım sayfasından, Dosyalar’dan veya iCloud Drive’dan açar.' },
         { q: 'Whatool, WhatsApp’ın bir uygulaması mı?', a: 'Hayır. Whatool, Luca Rubin’in bağımsız bir uygulamasıdır; 2014’ten beri App Store’dadır ve WhatsApp ile bağlantılı değildir.' },
       ],
     },
@@ -88,14 +88,14 @@ export const tr: Strings = {
     seo: { title: 'Whatool | Dışa aktarılan WhatsApp sohbetleri hakkında SSS', desc: 'iPhone ve iPad’de Whatool SSS: sohbetleriniz nerede kalır, WhatsApp sohbeti nasıl içe aktarılır, arama nasıl çalışır, satın alınanlar nasıl geri yüklenir.' },
     close,
     h1: 'iPhone’da dışa aktarılan WhatsApp sohbetleri hakkında sorular',
-    lead: 'Whatool, WhatsApp’tan dışa aktardığınız sohbetleri açar ve iPhone ile iPad’de onlarda arama yapmanızı sağlar. Aşağıda kısa yanıtlar var; anlatılacak daha çok şey olduğunda rehbere bir bağlantı da var.',
+    lead: 'Whatool, WhatsApp’tan dışa aktardığınız sohbetleri açar ve iPhone ile iPad’de onlarda arama yapmanızı sağlar. Aşağıda kısa yanıtları bulabilirsiniz; anlatılacak daha çok şey varsa rehbere bir bağlantı da ekledik.',
     art: 'iPhone’da koyu modda Whatool: Aile sohbeti açık, telefonda okunuyor',
     app: {
       h2: 'Uygulama',
       list: [
         { q: 'Whatool ne işe yarar?', a: 'WhatsApp’tan veya LINE’dan dışa aktardığınız sohbetleri açar; onları iPhone’unuzda veya iPad’inizde okuyabilir ve içlerinde arama yapabilirsiniz.', link: ['Dışa aktarılan WhatsApp sohbeti nasıl açılır', 'guide:open'] },
         { q: 'Tüm sohbetlerimde aynı anda arama yapabilir miyim?', a: 'Evet. Tek bir sohbette veya hepsinde kelimeye, gönderene ya da tarih aralığına göre arayın ve filtreleri birleştirin. Kaydırmak yerine doğrudan bir güne gidin.', link: ['WhatsApp sohbetinde nasıl arama yapılır', 'guide:search'] },
-        { q: 'MERGE ne işe yarar?', a: 'Birkaç sohbeti sırasıyla tek bir zaman çizgisinde birleştirir. Her mesaj, dışa aktarılan dosyada yazan gönderenini ve saatini korur.', link: ['WhatsApp sohbetleri nasıl birleştirilir', 'guide:merge'] },
+        { q: 'MERGE ne işe yarar?', a: 'Birkaç sohbeti tarih sırasıyla tek bir zaman çizgisinde birleştirir. Her mesaj, dışa aktarılan dosyada yazan gönderenini ve saatini korur.', link: ['WhatsApp sohbetleri nasıl birleştirilir', 'guide:merge'] },
         { q: 'Whatool, WhatsApp’ın bir uygulaması mı?', a: 'Hayır. Whatool, Luca Rubin’in bağımsız bir uygulamasıdır. WhatsApp ve LINE’dan dışa aktarılan sohbetleri açar; ikisiyle de bağlantılı değildir.' },
         { q: 'Hangi cihazlarda çalışır?', a: 'iOS 16 veya sonrası yüklü iPhone ve iPad’de.' },
         { q: 'Hangi dillerde kullanılabilir?', a: 'İngilizce, İtalyanca, İspanyolca, Almanca, Fransızca, Portekizce, Türkçe, Endonezce, Vietnamca ve Arapça.' },
@@ -125,7 +125,7 @@ export const tr: Strings = {
       h2: 'Ücretsiz sürüm ve satın almalar',
       alt: 'Whatool’da Sohbetler: yeni içe aktarılan Aile sohbeti en üstte, açılmaya hazır',
       list: [
-        { q: 'Whatool ücretsiz mi?', a: 'Evet. Whatool’u ücretsiz indirirsiniz ve 3 sohbete kadar ücretsiz saklayabilirsiniz. İsteğe bağlı uygulama içi satın almalar reklamları kaldırır, daha fazla sohbete yer açar ve MERGE sınırını kaldırır.', link: ['Satın alınanlar nasıl geri yüklenir', 'guide:purchases'] },
+        { q: 'Whatool ücretsiz mi?', a: 'Evet. Whatool’u ücretsiz indirirsiniz ve 3 sohbete kadar ücretsiz saklayabilirsiniz. İsteğe bağlı uygulama içi satın almalar reklamları kaldırır, daha fazla sohbete yer açar ve MERGE sınırını ortadan kaldırır.', link: ['Satın alınanlar nasıl geri yüklenir', 'guide:purchases'] },
         { q: 'Bir şey dışa aktarmadan önce deneyebilir miyim?', a: 'Evet. Uygulamada “Örnek sohbetle deneyin”e dokunun ve hemen arama yapın. Örnek sohbeti istediğiniz zaman silebilirsiniz.' },
         { q: 'Yeni bir iPhone’da satın aldıklarımı nasıl geri yüklerim?', a: 'Whatool’da Ayarlar’ı, ardından “Ek özellikler”i açın ve “Geri Yükle”ye dokunun. Satın aldıklarınız, satın alırken kullandığınız Apple Hesabı ile geri gelir; hâlâ eksik bir şey varsa hangi Apple Hesabı ile oturum açtığınızı kontrol edin.', link: ['Reklamlar nasıl kaldırılır, satın alınanlar nasıl geri yüklenir', 'guide:purchases'] },
       ],
@@ -147,7 +147,7 @@ export const tr: Strings = {
     report: {
       h2: 'Sorun bildirin',
       lead: 'En hızlı yol uygulamadan bildirmektir: Ayarlar’a, ardından “Sorun bildir”e dokunun. Açılan e-postada iOS ve uygulama sürümünüz zaten yer alır.',
-      write: 'Ayrıca [whatool@lucarubin.com] adresine de yazabilirsiniz. Şunları belirtin:',
+      write: '[whatool@lucarubin.com] adresine de yazabilirsiniz. Şunları belirtin:',
       list: ['uygulama sürümü (Ayarlar → “Sürüm”)', 'iPhone veya iPad modeliniz ve iOS sürümü', 'ne yaptığınız ve bunun yerine ne olduğu'],
       art: 'iPhone’da Whatool’un Ayarlar ekranı, listenin sonu: Whatool’u bir arkadaşa öner, ardından Resmî web sitesi, Sorun bildir ve Sürüm',
     },
@@ -190,7 +190,7 @@ export const tr: Strings = {
     h2: 'Ticari markalar, lisans ve emeği geçenler',
     trademarks: {
       h3: 'WhatsApp, LINE ve Apple ticari markaları',
-      p: 'WhatsApp ve LINE, ilgili sahiplerinin ticari markalarıdır. Whatool bağımsız bir uygulamadır: WhatsApp veya LINE ile bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemektedir.',
+      p: 'WhatsApp ve LINE, ilgili sahiplerinin ticari markalarıdır. Whatool bağımsız bir uygulamadır: WhatsApp veya LINE ile bağlantılı değildir, onlar tarafından onaylanmamakta veya desteklenmemektedir.',
       apple: 'Apple, Apple logosu, App Store, iPhone ve iPad; Apple Inc.’in ABD’de ve diğer ülkelerde tescilli ticari markalarıdır.',
       own: 'Bu web sitesinde adı geçen bir ticari markanın sahibi misiniz ve bir sorun mu görüyorsunuz? [whatool@lucarubin.com] adresine yazın, inceleyelim.',
     },
@@ -199,7 +199,7 @@ export const tr: Strings = {
     fonts: { h3: 'Whatool web sitesindeki yazı tipleri', p: 'Yazı tipleri: SIL Open Font License kapsamında Manrope ve JetBrains Mono.' },
   },
   guide: {
-    seo: { title: 'Whatool | iPhone’da dışa aktarılan WhatsApp sohbetleri rehberi', desc: 'iPhone’da WhatsApp veya LINE sohbeti nasıl dışa aktarılır, Whatool’da nasıl açılır, kelimeye, gönderene veya tarihe göre nasıl aranır. WhatsApp’taki adlarla adım adım.', ogTitle: 'iPhone’da dışa aktarılan WhatsApp sohbetleri rehberi' },
+    seo: { title: 'Whatool | iPhone’da dışa aktarılan WhatsApp sohbetleri rehberi', desc: 'iPhone’da WhatsApp veya LINE sohbetini dışa aktarın, Whatool’da açın, kelimeye, gönderene veya tarihe göre arayın. WhatsApp’taki adlarla adım adım.', ogTitle: 'iPhone’da dışa aktarılan WhatsApp sohbetleri rehberi' },
     close,
     h1: 'iPhone’da dışa aktarılan WhatsApp sohbetleri rehberi',
     lead: 'Bir sohbeti WhatsApp’tan nasıl çıkaracağınız, iPhone’unuzda veya iPad’inizde nasıl açacağınız ve aradığınız mesajı nasıl bulacağınız.',
@@ -214,12 +214,12 @@ export const tr: Strings = {
       open: ['Dışa aktarılan WhatsApp sohbeti nasıl açılır', 'Paylaşım sayfasından veya Dosyalar’a kaydettiğiniz bir dosyadan.'],
       search: ['WhatsApp sohbetinde nasıl arama yapılır', 'Kelimeye, gönderene veya tarihe göre; tek bir sohbette veya hepsinde.'],
       old: ['Eski WhatsApp mesajları nasıl bulunur', 'Dışa aktardığınız bir sohbette, yıllarca geriye kaydırmak yerine doğrudan bir güne gidin.'],
-      merge: ['WhatsApp sohbetleri nasıl birleştirilir', 'Birkaç sohbet, sırasıyla tek bir zaman çizgisinde.'],
+      merge: ['WhatsApp sohbetleri nasıl birleştirilir', 'Birkaç sohbet, tarih sırasıyla tek bir zaman çizgisinde.'],
       purchases: ['Whatool’da satın alınanlar nasıl geri yüklenir', 'Satın aldıklarınızı yeni bir iPhone veya iPad’de geri alın.'],
       help: ['Dışa aktarılan sohbet açılmıyorsa', 'Neleri kontrol etmeli: örneğin “Sohbeti Dışa Aktar” görünmüyorsa veya Whatool dosyayı okuyamıyorsa.'],
     },
     video: 'iPhone’da kayıt: Aile sohbetinde bir arama, eşleşmeler vurgulanmış',
-    importAlt: 'Whatool’a Aktar: WhatsApp Chat - Aile.zip dosyası, 17 KB, ve ok düğmesi',
+    importAlt: 'Whatool’a Aktar: WhatsApp Chat - Aile.zip dosyası, 17 KB ve ok düğmesi',
   },
   article: {
     onPage: 'Bu sayfada',
@@ -228,7 +228,7 @@ export const tr: Strings = {
     who: {
       label: 'Kısıtlı sohbeti kimler açıp kapatabilir: grupta bir yönetici; iki kişilik sohbette ikinizden herhangi biri',
       group: ['Grupta', 'Bir yöneticiden Kısıtlı sohbeti kapatmasını isteyin, sonra yeniden dışa aktarın'],
-      two: ['İki kişilik sohbette', 'Ada, ardından “Kısıtlı sohbet”e dokunun ve ayarı kapatın'],
+      two: ['İki kişilik sohbette', 'Kişinin adına, ardından “Kısıtlı sohbet”e dokunun ve ayarı kapatın'],
     },
     file: {
       label: 'Aile sohbetinin düz metin olarak açılmış dışa aktarması: her mesaj için bir satır; tarih, saat, gönderen ve metin',
