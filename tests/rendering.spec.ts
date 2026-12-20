@@ -85,10 +85,11 @@ for (const path of PAGES) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'la pagina scorre di lato').toBeLessThanOrEqual(0);
         // la testata taglia ciò che sporge, quindi la pagina non scorre: il logo, il pulsante e il menu devono starci tutti
         const header = await page.evaluate(() => {
-          const all = ['.nav__logo', '.nav__actions', '.nav__toggle'].map(c => document.querySelector(`header.nav ${c}`)!.getBoundingClientRect()).filter(r => r.width);
+          // da sinistra a destra sullo schermo, anche dove la pagina si legge da destra (arabo): i pezzi ai due capi stanno ai margini
+          const all = ['.nav__logo', '.nav__actions', '.nav__toggle'].map(c => document.querySelector(`header.nav ${c}`)!.getBoundingClientRect())
+            .filter(r => r.width).sort((a, b) => a.left - b.left);
           const out = all.flatMap((r, i) => i && r.left < all[i - 1].right ? ['due pezzi si toccano'] : []);
-          const end = innerWidth - all.at(-1)!.right;   // l'ultimo pezzo sta al margine destro, come il contenuto
-          const margin = all[0].left;
+          const end = innerWidth - all.at(-1)!.right, margin = all[0].left;
           if (Math.abs(end - margin) > 2) out.push(`a destra restano ${Math.round(end)} px, a sinistra ${Math.round(margin)}`);
           return out;
         });
