@@ -1,6 +1,7 @@
 ---
 // L'hero delle pagine diverse dalla home (#21): titolo e invito a sinistra, una cattura intera a destra,
 // e una seconda cattura più piccola davanti (note) dove serve.
+import Punti from './Punti.astro';
 import Device from './Device.astro';
 import Qr from './Qr.astro';
 import { locale } from '../i18n';
@@ -12,7 +13,7 @@ const { t } = locale(Astro.url.pathname);
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <slot name="crumbs" /><h1 id="hero-h" data-enter-whole>{h1}</h1>
-        <p class="hero__lead" set:html={lead} /><slot name="extra" />{proof && <p class="hero__proof">{t.common.proof}</p>}
+        <p class="hero__lead" set:html={lead} /><slot name="extra" />{proof && <p class="hero__proof"><Punti text={t.common.proof} /></p>}
         <div class="btn-row"><slot name="buttons" /></div>{qr && <div class="hero__qr"><p class="t-small">{t.common.scan}</p><Qr /></div>}
       </div>
       <div class:list={['hero__art span-6 start-7', { 'art-solo': !note }]} role="img" aria-label={label}>

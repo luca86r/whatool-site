@@ -1,0 +1,8 @@
+---
+// Una riga di pezzi separati dal punto mediano («Free on the App Store · iPhone and iPad · …», #3). Ogni pezzo sta in un
+// <bdi>: in arabo i nomi latini (App Store, iPhone) non si mescolano con il pezzo accanto, e la riga si legge nell'ordine
+// scritto. Nelle lingue da sinistra a destra non cambia niente.
+const { text } = Astro.props as { text: string };
+const parts = text.split(' · ');
+---
+{parts.map((p, i) => <>{i > 0 && ' · '}<bdi>{p}</bdi></>)}

@@ -1,5 +1,6 @@
 ---
 // La scheda dell'app come sull'App Store: icona, nome, sviluppatore, prezzo, dispositivi e lingue.
+import Punti from './Punti.astro';
 import { locale } from '../i18n';
 interface Props { big?: boolean }
 const { big = false } = Astro.props;
@@ -8,5 +9,5 @@ const { store } = locale(Astro.url.pathname).t.common;
 ---
 <div class:list={['store-card', { 'store-card--big': big }]} role="img" aria-label={store.label}>
             <img src="/comune/icona-whatool.png" alt="" width={size} height={size}>
-            <div><b>{store.name}</b><span>Luca Rubin</span><span>{store.free}</span><span>{store.devices}</span></div>
+            <div><b>{store.name}</b><span>Luca Rubin</span><span>{store.free}</span><span><Punti text={store.devices} /></span></div>
           </div>
