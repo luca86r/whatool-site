@@ -91,7 +91,8 @@
   @media (min-width: 375px) { :is(h1, h2, h3, h4):lang(de) { hyphens: manual; -webkit-hyphens: manual; } }
   /* dove il titolo è più lungo dell'inglese, un corpo appena più piccolo evita una riga in più (#3) */
   #hero-h:lang(it), #hero-h:lang(de) { font-size: calc(var(--ly-h1-col) * .9); } #hero-h:is(:lang(pt), :lang(fr)) { font-size: calc(var(--ly-h1-col) * .88); }
-  #hero-h:lang(id) { font-size: calc(var(--ly-h1-col) * .86); }
+  #hero-h:is(:lang(id), :lang(tr)) { font-size: calc(var(--ly-h1-col) * .86); }
+  @media (min-width: 1024px) { #hero-h:lang(tr) { font-size: calc(var(--ly-h1-col) * .82); } }
   @media (min-width: 1024px) { #hero-h:lang(fr) { font-size: calc(var(--ly-h1-col) * .84); } }
   /* il francese: i due pulsanti in cima stanno sulla stessa riga, e il titolo della chiusura su due */
   @media (min-width: 1024px) { .hero .btn-row > .btn:lang(fr) { padding-inline: calc(var(--s-5) - 8px); } }

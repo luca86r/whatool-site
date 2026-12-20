@@ -2,7 +2,10 @@
 // Una riga di pezzi separati dal punto mediano («Free on the App Store · iPhone and iPad · …», #3). Ogni pezzo sta in un
 // <bdi>: in arabo i nomi latini (App Store, iPhone) non si mescolano con il pezzo accanto, e la riga si legge nell'ordine
 // scritto. Nelle lingue da sinistra a destra non cambia niente.
+import { locale } from '../i18n';
+import { SITE_LANGS } from '../lib/site';
 const { text } = Astro.props as { text: string };
+const dir = SITE_LANGS[locale(Astro.url.pathname).lang].dir;   // la direzione della pagina, non quella della prima lettera
 const parts = text.split(' · ');
 ---
-{parts.map((p, i) => <>{i > 0 && ' · '}<bdi>{p}</bdi></>)}
+{parts.map((p, i) => <>{i > 0 && ' · '}<bdi dir={dir}>{p}</bdi></>)}

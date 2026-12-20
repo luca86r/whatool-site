@@ -47,3 +47,12 @@ html[dir="rtl"] .notes li::before { left: auto; right: -1.1em; }
 /* i testi che il kit allinea a sinistra */
 html[dir="rtl"] :is(.section-head--center, .cta-type) { text-align: right; }
 html[dir="rtl"] .rows__value { text-align: left; }
+
+/* Revisione di design (20-12-2026). Il codice («.zip», «.txt») resta da sinistra a destra, con il punto davanti. */
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+/* JetBrains Mono non ha l'arabo: nel finto file di testo le parole arabe prendono il carattere arabo, non uno di sistema. */
+html[dir="rtl"] { --font-mono: "JetBrains Mono", "Readex Pro", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+/* Il logo non si gira: l'icona resta a sinistra della parola. */
+html[dir="rtl"] .nav__logo { direction: ltr; }
+/* Titoli lunghi degli articoli: un po' più piccoli al computer. */
+@media (min-width: 1024px) { html[dir="rtl"] #hero-h { font-size: calc(var(--ly-h1-col) * .86); } }
