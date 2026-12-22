@@ -175,7 +175,7 @@ Stesse fonti, lette il 20-12-2026: la guida di WhatsApp con `locale=ar_AR|tr_TR`
 | lingua | arabo standard moderno, per tutti i Paesi arabi | turco |
 | forma | seconda persona singolare, all'imperativo, come l'app («جرّب») | «siz», come l'app («deneyin») |
 | virgolette | « » | “” |
-| punteggiatura | ، ؛ ؟ arabe; cifre 0-9 come nell'app («لشبونة 2026») | come in inglese; l'apostrofo prima dei suffissi dei nomi propri («WhatsApp’ta») |
+| punteggiatura | ، ؛ ؟ arabe; cifre 0-9, per scelta tipografica del sito (Luca, 22-12-2026): l'app e iOS scrivono le cifre arabo-indiche (٤ رسائل), le persone spesso quelle latine («لشبونة 2026»). Il testo non nomina anni che il calendario cambia: con la regione Arabia Saudita iOS mostra gli anni dell'Egira | come in inglese; l'apostrofo prima dei suffissi dei nomi propri («WhatsApp’ta») |
 | la chat | دردشة (WhatsApp e la ricerca dell'app); l'app scrive anche محادثة | sohbet |
 | direzione | da destra a sinistra: `dir="rtl"` | da sinistra a destra |
 | indirizzi | `/ar/` | `/tr/` |
