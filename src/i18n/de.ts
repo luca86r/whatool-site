@@ -40,14 +40,14 @@ export const de: Strings = {
     h1: 'Durchsuche exportierte WhatsApp-Chats auf dem iPhone',
     lead: 'Öffne die Datei, die WhatsApp beim Exportieren eines Chats erstellt, und durchsuche Nachrichten aus vielen Jahren nach Wort, Absender oder Datum. Ohne Konto, ohne Hochladen, auch offline.',
     how: 'So exportierst du einen Chat',
-    art: 'Whatool im Dunkelmodus auf drei iPhones: vorn die Suche nach „Strand“ in allen Chats mit den Treffern in Orange, daneben die Chatliste mit dem gerade importierten Chat Familie und der geöffnete Chat Familie',
+    art: 'Whatool im Dunkelmodus auf drei iPhones: vorn die Suche nach „strand“ in allen Chats mit den Treffern in Orange, daneben die Chatliste mit dem gerade importierten Chat Familie und der geöffnete Chat Familie',
     steps: {
       h2: 'In drei Schritten von WhatsApp zu Whatool',
       label: 'Die drei Schritte, jeweils mit dem passenden Ausschnitt des iPhone-Bildschirms',
       list: [
         { crop: 'condividi', alt: 'Das Teilen-Menü des iPhone für WhatsApp Chat - Familie.zip, mit Whatool und In Whatool importieren unter den Aktionen', h3: 'Chat exportieren', p: 'Öffne in WhatsApp den Chat, tippe auf seinen Namen und dann auf „Chat exportieren“. Mit „Ohne Medien“ bekommst du eine kleine Datei, die nur die Nachrichten enthält.' },
         { crop: 'lista', alt: 'Die Chatliste in Whatool: Familie unter Eingehend, bereit zum Öffnen, über den schon importierten Chats', h3: 'An Whatool senden', p: 'Wenn Whatool installiert ist, tippe im Teilen-Menü auf „In Whatool importieren“. Whatool importiert den Chat von selbst.' },
-        { crop: 'cerca', alt: 'Die Suche nach „Strand“ im Chat Familie in Whatool: vier Nachrichten gefunden, jeder Treffer in Orange hervorgehoben', h3: 'Chat durchsuchen', p: 'Gib ein Wort ein, wähle einen Absender oder leg einen Zeitraum fest. Whatool hebt jeden Treffer im Chat hervor.' },
+        { crop: 'cerca', alt: 'Die Suche nach „strand“ im Chat Familie in Whatool: vier Nachrichten gefunden, jeder Treffer in Orange hervorgehoben', h3: 'Chat durchsuchen', p: 'Gib ein Wort ein, wähle einen Absender oder leg einen Zeitraum fest. Whatool hebt jeden Treffer im Chat hervor.' },
       ],
     },
     privacy: {
@@ -60,7 +60,7 @@ export const de: Strings = {
       h2: 'Suche nach Wort, Absender und Datum',
       p: 'Kombiniere die Filter und finde jede Nachricht von Mama aus dem Jahr 2024, in der [Strand] vorkommt. Spring direkt zu einem Tag, statt durch Nachrichten aus vielen Jahren zu scrollen.',
       more: 'Durchsuche einen Chat oder alle auf einmal.',
-      art: 'Whatool sucht im Chat Familie nach „Strand“, die Filter sind geöffnet: Mama ist unter Personen ausgewählt, unter Zeitraum stehen die Jahre zur Auswahl',
+      art: 'Whatool sucht im Chat Familie nach „strand“, die Filter sind geöffnet: Mama ist unter Personen ausgewählt, unter Zeitraum stehen die Jahre zur Auswahl',
     },
     keep: {
       h2: 'Eine Kopie, die dein Handy überdauert',
@@ -103,7 +103,7 @@ export const de: Strings = {
     },
     privacy: {
       h2: 'Datenschutz',
-      alt: 'Whatool auf dem iPhone, ein geöffneter Chat mit der Suche nach „Strand“',
+      alt: 'Whatool auf dem iPhone, ein geöffneter Chat mit der Suche nach „strand“',
       list: [
         { q: 'Verlassen meine Chats mein Handy?', a: 'Nein. Whatool importiert, liest und speichert sie auf deinem iPhone oder iPad und sendet keinen davon an einen Server.', link: ['Datenschutz', 'privacy'] },
         { q: 'Brauche ich ein Konto?', a: 'Nein. Du brauchst weder Konto noch Anmeldung, und Whatool öffnet deine Chats auch ohne Verbindung.' },
@@ -163,7 +163,7 @@ export const de: Strings = {
     h1: 'Deine Chats bleiben auf deinem Gerät',
     lead: 'Whatool liest und speichert deine Nachrichten auf deinem iPhone oder iPad und sendet keine davon an einen Server. Du brauchst kein Konto.',
     policy: 'Zur Datenschutzerklärung',
-    art: 'Whatool auf dem iPhone, ein geöffneter Chat mit der Suche nach „Strand“',
+    art: 'Whatool auf dem iPhone, ein geöffneter Chat mit der Suche nach „strand“',
     app: {
       h2: 'Die App',
       list: [

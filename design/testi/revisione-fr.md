@@ -226,3 +226,7 @@ Nel file d'esempio «Chloé» è diventata «Camille», chi usa il telefono nell
 ## Testi accorciati dopo la revisione
 
 - Link nella pagina Privacy: accorciato per ragioni di spazio in «Lire la politique de confidentialité». Un revisore indipendente ha fatto notare che così non si capisce più che è la politica dell'app: ora è «Politique de confidentialité de l’app».
+
+## Catture in francese (22-12-2026, whatool-swift#553)
+
+Le persone del foglio Filtri vanno su due righe e «Au» esce dallo schermo: il ritaglio si ferma a «Du», e i due testi alternativi lo dicono (controllati dal revisore). Un revisore indipendente ha confrontato i testi con le catture francesi della 3.0. Applicato: la riga del file d'esempio dice «Je prépare les sandwichs», come il messaggio nelle catture; «17 ko» come in iOS. Respinti: «Restaurer les achats», «Fusionner avec d’autres discussions» e «MODE FUSION», che sono della 3.0, mentre i testi seguono la 2.5 sullo Store (si cambia con la 3.0: #56); la lente della tastiera, la pagina «Pas à pas» e la descrizione della segnalazione, che seguono il testo inglese approvato.

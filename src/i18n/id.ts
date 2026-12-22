@@ -235,7 +235,7 @@ export const id: Strings = {
       name: 'WhatsApp Chat - Keluarga.zip',
       kind: 'Arsip ZIP',
       lines: [
-        ['12/07/24, 18:20:31', 'Ibu: Siapa ikut ke pantai hari Minggu? Ibu bikin roti isi ya'],
+        ['12/07/24, 18:20:31', 'Ibu: Siapa ikut ke pantai hari Minggu? Ibu bawa roti isi'],
         ['12/07/24, 18:24:02', 'Ayah: Ayah ikut, nanti Ayah bawa kursinya'],
         ['12/07/24, 18:31:47', 'Ibu: Bawa payung yang besar ya'],
         ['13/07/24, 09:02:15', 'Bayu: Aku bawa bola'],

@@ -55,6 +55,18 @@ RITAGLI_LINGUA = {
     'es': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2834, 'iPhone18ProMax', 40)},
     'pt': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2806, 'iPhone18ProMax', 40)},
     'it': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2760, 'iPhone18ProMax', 40)},   # le persone vanno su due righe: si ferma a «Dal»
+    # il foglio arriva fino al bordo: un margine più largo toglie la chat che spunta ai lati, fuori dal riquadro di Von e Bis
+    'de': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2846, 'iPhone18ProMax', 78)},
+    'id': {**APP, 'ritaglio-filtri': ('filtri', 1390, 2842, 'iPhone18ProMax', 78)},
+    # «Sélectionner» è lungo e il titolo scende sotto la barra: la lista si allunga di 100 px, e così i tre ritagli della FAQ;
+    # le persone vanno su due righe e «Au» esce dallo schermo: il foglio Filtri si ferma a «Du», come l'italiano a «Dal»
+    'fr': {
+        'ritaglio-lista': ('lista', 160, 1578),
+        'ritaglio-app-cerca': ('cerca-tutte', 160, 1315),
+        'ritaglio-app-merge': ('merge-scelta', 160, 1315),
+        'ritaglio-app-ipad': ('cerca-chat', 52, 1858, 'iPadPro13M5'),
+        'ritaglio-filtri': ('filtri', 1390, 2766, 'iPhone18ProMax', 40),
+    },
 }
 
 
