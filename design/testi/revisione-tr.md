@@ -168,3 +168,7 @@ rehber, sss, destek, gizlilik, yasal-bilgiler; whatsapp-sohbetini-disa-aktarma-i
 
 Applicate le 12 osservazioni da migliorare e quelle di gusto dalla 13 alla 23; lasciate come sono la 24 e la 25, come propone il revisore. «Sohbeti Dışa Aktar» resta come nella scheda dello store; «Medya dosyaları olmadan» come nella guida di WhatsApp di oggi (l'aiuto dell'app scrive ancora «Medya Ekleme»: da segnalare allo sviluppo).
 
+
+## Catture in turco (22-12-2026, whatool-swift#553)
+
+Un revisore indipendente ha confrontato i testi con le catture turche della 3.0. Applicato: nei quattro testi alternativi della lista e della ricerca il titolo è «Sohbetleriniz», come nell'app; la riga del file d'esempio dice «Sandviçleri ben yaparım», come il messaggio nelle catture; nelle due descrizioni della cattura File i quattro file sono nell'ordine in cui compaiono (Aile, Annem, Lizbon 2026, Perşembe halı saha). Respinto: il tasto della tastiera con la lente al posto di «Ara», che segue il testo inglese approvato («tap Search»). Resta nota allo sviluppo la scritta «Medya Ekleme» della guida dell'app.

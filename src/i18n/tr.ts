@@ -46,7 +46,7 @@ export const tr: Strings = {
       label: 'Üç adım, her biri iPhone ekranında gerçekleştiği bölümle birlikte',
       list: [
         { crop: 'condividi', alt: 'WhatsApp Chat - Aile.zip için iPhone paylaşım sayfası, eylemler arasında Whatool ve Whatool’a Aktar', h3: 'Sohbeti dışa aktarın', p: 'WhatsApp’ta sohbeti açın, adına, ardından “Sohbeti Dışa Aktar”a dokunun. Yalnızca mesajları içeren küçük bir dosya için “Medya dosyaları olmadan”ı seçin.' },
-        { crop: 'lista', alt: 'Whatool’da Sohbetler: Gelenler altında açılmaya hazır Aile, daha önce içe aktarılan sohbetlerin üstünde', h3: 'Whatool’a gönderin', p: 'Whatool yüklüyse paylaşım sayfasında “Whatool’a Aktar”a dokunun. Whatool sohbeti kendiliğinden içe aktarır.' },
+        { crop: 'lista', alt: 'Whatool’da Sohbetleriniz: Gelenler altında açılmaya hazır Aile, daha önce içe aktarılan sohbetlerin üstünde', h3: 'Whatool’a gönderin', p: 'Whatool yüklüyse paylaşım sayfasında “Whatool’a Aktar”a dokunun. Whatool sohbeti kendiliğinden içe aktarır.' },
         { crop: 'cerca', alt: 'Whatool’da Aile sohbetinde “deniz” araması: dört mesaj bulundu, her eşleşme turuncuyla vurgulanmış', h3: 'Arayın', p: 'Bir kelime yazın, bir gönderen seçin veya bir tarih aralığı belirleyin. Whatool sohbetteki her eşleşmeyi vurgular.' },
       ],
     },
@@ -65,7 +65,7 @@ export const tr: Strings = {
     keep: {
       h2: 'Telefonunuzdan daha uzun yaşayan bir kopya',
       p: 'Özlediğiniz biriyle sohbetiniz, bir gezi için kurulan grup. Telefon değiştirmeden önce bunları dışa aktarın ve dosyaları Dosyalar’da veya iCloud Drive’da saklayın; Whatool onları yıllar sonra da herhangi bir iPhone veya iPad’de açar.',
-      alt: 'iPhone’da Dosyalar uygulamasında saklanan dört WhatsApp sohbet dışa aktarması: Aile, Lizbon 2026, Annem ve Perşembe halı saha; her biri tarihi ve boyutuyla bir zip dosyası',
+      alt: 'iPhone’da Dosyalar uygulamasında saklanan dört WhatsApp sohbet dışa aktarması: Aile, Annem, Lizbon 2026 ve Perşembe halı saha; her biri tarihi ve boyutuyla bir zip dosyası',
     },
     merge: {
       h2: 'MERGE birkaç sohbeti tek bir zaman çizgisinde birleştirir',
@@ -123,7 +123,7 @@ export const tr: Strings = {
     },
     purchases: {
       h2: 'Ücretsiz sürüm ve satın almalar',
-      alt: 'Whatool’da Sohbetler: yeni içe aktarılan Aile sohbeti en üstte, açılmaya hazır',
+      alt: 'Whatool’da Sohbetleriniz: yeni içe aktarılan Aile sohbeti en üstte, açılmaya hazır',
       list: [
         { q: 'Whatool ücretsiz mi?', a: 'Evet. Whatool’u ücretsiz indirirsiniz ve 3 sohbete kadar ücretsiz saklayabilirsiniz. İsteğe bağlı uygulama içi satın almalar reklamları kaldırır, daha fazla sohbete yer açar ve MERGE sınırını ortadan kaldırır.', link: ['Satın alınanlar nasıl geri yüklenir', 'guide:purchases'] },
         { q: 'Bir şey dışa aktarmadan önce deneyebilir miyim?', a: 'Evet. Uygulamada “Örnek sohbetle deneyin”e dokunun ve hemen arama yapın. Örnek sohbeti istediğiniz zaman silebilirsiniz.' },
@@ -172,7 +172,7 @@ export const tr: Strings = {
         { h3: 'Reklamlarla ilgili seçenekleriniz', p: 'Bir uygulama içi satın alma reklamları kaldırır. Bulunduğunuz bölgede reklamlar için onay gerekiyorsa onayınızı Ayarlar → “Gizlilik seçenekleri” bölümünden değiştirebilirsiniz.' },
       ],
       link: 'Uygulamanın gizlilik politikasının tamamını okuyun',
-      alt: 'Dosyalar uygulamasında saklanan dört WhatsApp sohbet dışa aktarması: Aile, Lizbon 2026, Annem ve Perşembe halı saha',
+      alt: 'Dosyalar uygulamasında saklanan dört WhatsApp sohbet dışa aktarması: Aile, Annem, Lizbon 2026 ve Perşembe halı saha',
     },
     site: {
       h2: 'Whatool web sitesi',
@@ -235,7 +235,7 @@ export const tr: Strings = {
       name: 'WhatsApp Chat - Aile.zip',
       kind: 'ZIP arşivi',
       lines: [
-        ['12/07/24, 18:20:31', 'Annem: Pazar günü denize kim geliyor? Sandviç yapacağım'],
+        ['12/07/24, 18:20:31', 'Annem: Pazar günü denize kim geliyor? Sandviçleri ben yaparım'],
         ['12/07/24, 18:24:02', 'Babam: Ben varım, sandalyeleri ben getiririm'],
         ['12/07/24, 18:31:47', 'Annem: Büyük şemsiyeyi de al'],
         ['13/07/24, 09:02:15', 'Can: Topu ben getiririm'],

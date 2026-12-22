@@ -183,3 +183,13 @@ Applicate le 7 osservazioni da migliorare e quattro di gusto (8, 10, 11, 12). No
 
 Dubbio su «الدردشة المقيّدة» nel passo da toccare: tolte le virgolette, come in inglese, perché la voce esatta sullo schermo non ha una fonte. Le ancore in caratteri arabi restano: funzionano, e un'ancora si copia di rado.
 
+
+## Catture in arabo (22-12-2026, whatool-swift#553)
+
+Le catture vengono dall'app e da iOS in arabo con la regione Arabia Saudita: calendario dell'Egira e cifre arabo-indiche in tutto ciò che l'app e iOS formattano. Sotto «إلى» spunta un messaggio della chat: il ritaglio del foglio Filtri si ferma a «من».
+
+Un revisore indipendente ha confrontato i testi con le catture. Applicato: i due testi alternativi del foglio Filtri citano solo «من» per la data di inizio; nei quattro testi alternativi della lista e della ricerca il titolo è «دردشاتك», come nell'app; il file d'esempio pesa 18 KB come nelle catture (il nome arabo lo allunga); «أرشيف Zip» come in iOS. Respinto: il tasto della tastiera con la lente al posto di «بحث», che segue il testo inglese approvato.
+
+Da decidere con Luca (PR #55):
+1. **Calendario.** L'articolo sulla ricerca e la home dicono «اضغط على 2024» e «في عام 2024», ma il foglio Filtri mostra «١٤٤٥ هـ»…«١٤٤٨ هـ». Proposte: il testo non nomina l'anno («اضغط على سنة»), così vale con l'Egira e con il calendario gregoriano; oppure gli anni dell'Egira; oppure catture con il calendario gregoriano.
+2. **Cifre.** Il glossario dice «cifre 0-9 come nell'app», ma l'app e iOS usano le cifre arabo-indiche; le cifre latine compaiono solo nei testi scritti dalle persone («لشبونة 2026»). Proposte: il sito resta su 0-9 per scelta tipografica, e il glossario lo dice così; oppure cifre arabo-indiche dove si cita un numero che l'app mostra.
