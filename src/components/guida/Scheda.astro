@@ -1,5 +1,6 @@
 ---
 // La card dell'app nel testo, dove il lettore ha il file in mano (design/struttura.md §4): testo, pulsante e un video o una cattura.
+import Punti from '../Punti.astro';
 import Btn from '../Btn.astro';
 import Device from '../Device.astro';
 import Rec from '../Rec.astro';
@@ -12,7 +13,7 @@ const { ct } = Astro.locals as { ct: string };
   <div class="n-open__text">
     <h3 id="open-h">{title}</h3>
     <slot />
-    <p class="card-proof">{proof}</p>
+    <p class="card-proof"><Punti text={proof} /></p>
     <div class="btn-row"><Btn ct={ct} /></div>
   </div>
   <div class="n-open__dev">{video ? <Rec name={video} label={alt} /> : <Device name={name!} alt={alt} />}</div>

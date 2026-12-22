@@ -67,6 +67,10 @@ RITAGLI_LINGUA = {
         'ritaglio-app-ipad': ('cerca-chat', 52, 1858, 'iPadPro13M5'),
         'ritaglio-filtri': ('filtri', 1390, 2766, 'iPhone18ProMax', 40),
     },
+    # gli anni dell'Egira vanno su due righe e sotto «إلى» spunta un messaggio della chat: il foglio Filtri si ferma a «من»
+    'ar': {'ritaglio-filtri': ('filtri', 1390, 2644, 'iPhone18ProMax', 40)},
+    # il foglio arriva fino al bordo: un margine più largo toglie la chat che spunta ai lati, e si ferma sopra il nome sotto
+    'tr': {'ritaglio-filtri': ('filtri', 1390, 2832, 'iPhone18ProMax', 78)},
 }
 
 

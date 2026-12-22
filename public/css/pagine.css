@@ -78,6 +78,8 @@
   .more::after, .back::after { margin-left: var(--s-2); }
   /* su iPhone la freccia resta attaccata all'ultima parola, mai sola a capo */
   @media (max-width: 639px) { :is(.faq, .faq-list) .more::after { display: inline; margin-left: 0; content: "\00a0\2192"; content: "\00a0\2192" / ""; } }
+  /* Il link da solo (pagina Privacy): su iPhone va a capo come testo, e la freccia resta attaccata all'ultima parola. */
+  @media (max-width: 639px) { .link.alone { display: inline; } .link.alone::after { display: inline; margin-left: 0; content: "\00a0\2192"; content: "\00a0\2192" / ""; } }
   .mail { font-size: var(--t-lead); font-weight: 600; }
   .links-404 { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
   .legal-list { margin-top: var(--s-5); gap: var(--s-4); } .legal-list p + p { margin-top: var(--s-2); }

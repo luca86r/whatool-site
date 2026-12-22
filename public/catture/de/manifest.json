@@ -22,9 +22,8 @@
     "ripristina__iPhone18ProMax.png",
     "senza-rete__iPhone18ProMax.png",
     "video-cerca__iPhone18ProMax.mp4",
+    "video-importa__iPhone18ProMax.mp4",
     "video-merge__iPhone18ProMax.mp4"
   ],
-  "skipped": {
-    "video-importa__iPhone18ProMax.mp4": "la registrazione non finisce sul risultato: da rifare (whatool-swift#553); intanto la pagina usa quella inglese"
-  }
+  "skipped": {}
 }

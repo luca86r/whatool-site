@@ -8,8 +8,10 @@ import { pt } from './pt';
 import { de } from './de';
 import { fr } from './fr';
 import { id } from './id';
+import { ar } from './ar';
+import { tr } from './tr';
 
-export const STRINGS: Record<Lang, Strings> = { en, es, it, pt, de, fr, id };
+export const STRINGS: Record<Lang, Strings> = { en, es, it, pt, de, fr, id, ar, tr };
 
 /** La lingua di una pagina e i suoi testi, dal suo indirizzo: `const { lang, t } = locale(Astro.url.pathname)`. */
 export const locale = (pathname: string) => {

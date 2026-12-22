@@ -2,6 +2,7 @@
 // the FAQ of direction C (#21): the four groups of struttura.md §4, each a section beside the capture it talks about.
 // FAQPage structured data in the head. moment: marquee-row in the close. plan: hero 1 · app 1-2 · privacy 1 · import 1-2 · purchases 1 · footer 1
 // Portata da design/impianti/c/faq.html (#4).
+import Punti from '../components/Punti.astro';
 import Base from '../layouts/Base.astro';
 import Device from '../components/Device.astro';
 import Crop from '../components/Crop.astro';
@@ -39,7 +40,7 @@ const PAGE_CSS = `
       <div class="hero__text span-5">
         <h1 id="hero-h" data-enter-whole>{f.h1}</h1>
         <p class="hero__lead">{f.lead}</p>
-        <p class="hero__proof">{t.common.proof}</p>
+        <p class="hero__proof"><Punti text={t.common.proof} /></p>
         <div class="btn-row"><Btn ct={`${lang}-faq-hero`} /></div>
         <div class="hero__qr"><p class="t-small">{t.common.scan}</p><Qr /></div>
       </div>

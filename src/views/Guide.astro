@@ -3,6 +3,7 @@
 // that carries the capture of what it explains. Every card links its article (#11).
 // moment: marquee-row in the close, as on the home. plan, at 1440x900: hero 1 · out 1 · read 1 · help 1 · footer 1
 // Portata da design/impianti/c/guida-indice.html (#4).
+import Punti from '../components/Punti.astro';
 import Base from '../layouts/Base.astro';
 import Device from '../components/Device.astro';
 import Rec from '../components/Rec.astro';
@@ -34,7 +35,7 @@ const PAGE_CSS = `
       <div class="hero__text span-5">
         <h1 id="hero-h" data-enter-whole>{g.h1}</h1>
         <p class="hero__lead">{g.lead}</p>
-        <p class="hero__proof">{t.common.proof}</p>
+        <p class="hero__proof"><Punti text={t.common.proof} /></p>
         <div class="btn-row"><Btn ct={`${lang}-guide-hero`} /><a class="btn btn--secondary" href={guidePath(lang, 'export')}>{g.start}</a></div>
         <div class="hero__qr"><p class="t-small">{t.common.scan}</p><Qr /></div>
       </div>

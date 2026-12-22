@@ -8,6 +8,7 @@
 // moment: marquee-row, the app's ten languages running under the closing button
 // new direction (12-12-2026, build_nuova.py): alternating compositions, big captures cut by the edge, dark grounds only. plan, at 1440x900: hero 1 · how (the flow) 1 · privacy 1 · search (band) 1 · keep 1 · merge 1 · faq 1 (price taken out, 11-12-2026: no ads or purchases on the pages that sell) · footer 1
 // Portata da design/impianti/c/index.html (#4).
+import Punti from '../components/Punti.astro';
 import Base from '../layouts/Base.astro';
 import Device from '../components/Device.astro';
 import Rec from '../components/Rec.astro';
@@ -40,7 +41,7 @@ const [before, hit, after] = parts(h.search.p);
         <p class="hero__lead">{h.lead}</p>
         <!-- the primary stands in for Apple's official "Download on the App Store" badge, which goes in at #4 -->
         <div class="btn-row"><Btn ct={`${lang}-home-hero`} /><a class="btn btn--secondary" href={guidePath(lang, 'export')}>{h.how}</a></div>
-        <p class="hero__proof">{t.common.proof}</p>
+        <p class="hero__proof"><Punti text={t.common.proof} /></p>
         <div class="hero__qr"><p class="t-small">{t.common.scan}</p><Qr /></div>
       </div>
       <div class="hero__art hero__art--fan span-6 start-7" role="img" aria-label={h.art}>

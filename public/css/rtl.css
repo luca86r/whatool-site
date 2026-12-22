@@ -1,0 +1,60 @@
+/* Le pagine in arabo (#3), da destra a sinistra. Griglie e flex si girano da soli con dir="rtl"; qui si girano le regole
+   del kit e del sito scritte con left e right, che valgono su queste pagine, e le frecce. Il foglio si carica solo
+   sulle pagine arabe (src/layouts/Base.astro), prima dei fogli di pagina: ogni regola comincia con html[dir="rtl"],
+   così vince sulla regola che gira. */
+html[dir="rtl"] { --font-display: "Manrope", "Readex Pro", system-ui, sans-serif; --font-text: "Manrope", "Readex Pro", system-ui, sans-serif; }
+
+/* le lettere arabe si legano fra loro: niente spaziatura, che le staccherebbe, e righe più alte per i segni sopra e sotto */
+html[dir="rtl"] :where(body, body *) { letter-spacing: 0 !important; }
+html[dir="rtl"] :is(h1, .t-h1, #hero-h) { line-height: 1.3; }
+html[dir="rtl"] :is(h2, .t-h2) { line-height: 1.35; }
+html[dir="rtl"] :is(h3, .t-h3) { line-height: 1.4; }
+/* in Readex il 600 si distingue poco dal testo: i sottotitoli salgono a 700 */
+html[dir="rtl"] :is(.text-cols h3, .faq-list h3, .flow-steps h3, .n-step h3, .faq details > summary, .n-toc__title, .store-card b) { font-weight: 700; }
+
+/* la testata: il menu e il pulsante al margine sinistro */
+@media (max-width: 1023px) {
+  html[dir="rtl"] .nav__toggle { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .nav:not(.is-open) .nav__actions { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .nav:not(.is-open) .nav__actions + .nav__toggle { margin-right: 0; }
+  html[dir="rtl"] .nav.is-open .nav__link[aria-current="page"]::after { left: auto; right: 0; }
+}
+@media (max-width: 639px) { html[dir="rtl"]:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: 0; margin-right: auto; } }
+@media (max-width: 374px) { html[dir="rtl"] .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0 !important; margin-right: auto !important; } }
+
+/* la linea sotto le voci si disegna da destra */
+html[dir="rtl"] .nav__link::before { transform-origin: left; }
+html[dir="rtl"] :is(.nav__link:hover, .nav__link:focus-visible, .nav__item:hover > .nav__link, .nav__item:focus-within > .nav__link)::before { transform-origin: right; }
+
+/* le frecce puntano nella direzione di lettura, a sinistra */
+html[dir="rtl"][data-buttons="pill"] .btn--primary::after, html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; transform: scaleX(-1); }
+html[dir="rtl"] :is(.link, .btn--arrow)::after { content: "\2190"; }
+html[dir="rtl"] :is(.row-card h3, #help .faq-list h3)::after { content: "\2190"; content: "\2190" / ""; }
+html[dir="rtl"] :is(.more, .back)::after { margin-left: 0; margin-right: var(--s-2); }
+@media (max-width: 639px) { html[dir="rtl"] :is(:is(.faq, .faq-list) .more, .link.alone)::after { margin-right: 0; content: "\00a0\2190"; content: "\00a0\2190" / ""; } }
+@media (hover: hover) and (pointer: fine) {
+  html[dir="rtl"][data-buttons="pill"] .btn:hover::after { transform: scaleX(-1) translateX(3px); }
+  html[dir="rtl"] :is(.link, .btn--arrow):hover::after { transform: translateX(-3px); }
+}
+html[dir="rtl"] :is(.link, .btn--arrow):focus-visible::after { transform: translateX(-3px); }
+/* la sottolineatura di un link con la freccia sta sotto le parole, che sono a destra */
+html[dir="rtl"] .link, html[dir="rtl"] .link:is(:hover, :focus-visible) { background-position: 100% 100%, 100% 100%; }
+
+/* gli elenchi: il rientro e i punti a destra */
+html[dir="rtl"] :is(.n-read .n-list, .text-cols ul) { padding-left: 0; padding-right: 1.25em; }
+html[dir="rtl"] .notes li::before { left: auto; right: -1.1em; }
+@media (max-width: 639px) { html[dir="rtl"] .notes { padding-left: 0; padding-right: 1.1em; } }
+@media (min-width: 640px) { html[dir="rtl"] .n-version .notes { padding-right: 0; } }
+
+/* i testi che il kit allinea a sinistra */
+html[dir="rtl"] :is(.section-head--center, .cta-type) { text-align: right; }
+html[dir="rtl"] .rows__value { text-align: left; }
+
+/* Revisione di design (20-12-2026). Il codice («.zip», «.txt») resta da sinistra a destra, con il punto davanti. */
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+/* JetBrains Mono non ha l'arabo: nel finto file di testo le parole arabe prendono il carattere arabo, non uno di sistema. */
+html[dir="rtl"] { --font-mono: "JetBrains Mono", "Readex Pro", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+/* Il logo non si gira: l'icona resta a sinistra della parola. */
+html[dir="rtl"] .nav__logo { direction: ltr; }
+/* Titoli lunghi degli articoli: un po' più piccoli al computer. */
+@media (min-width: 1024px) { html[dir="rtl"] #hero-h { font-size: calc(var(--ly-h1-col) * .86); } }

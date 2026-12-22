@@ -2,6 +2,7 @@
 // privacy in direction C (#21): the app, then the site, then the invitation as the close (struttura.md §4 and §6).
 // «This site»: no statistics and no cookies (#7, 18-12-2026); the full notice is #8. Beside it, this site's own first screen on iPhone. plan: hero 1 · app 1 · site 1 · footer 1
 // Portata da design/impianti/c/privacy.html (#4).
+import Punti from '../components/Punti.astro';
 import Base from '../layouts/Base.astro';
 import Device from '../components/Device.astro';
 import Btn from '../components/Btn.astro';
@@ -24,7 +25,7 @@ const PAGE_CSS = `
       <div class="hero__text span-5">
         <h1 id="hero-h" data-enter-whole>{p.h1}</h1>
         <p class="hero__lead">{p.lead}</p>
-        <p class="hero__proof">{t.common.proof}</p>
+        <p class="hero__proof"><Punti text={t.common.proof} /></p>
         <div class="btn-row"><Btn ct={`${lang}-privacy-hero`} /><a class="btn btn--secondary" href="https://www.iubenda.com/privacy-policy/71611094">{p.policy}</a></div>
       </div>
       <div class="hero__art span-6 start-7 art-solo" role="img" aria-label={p.art}>
