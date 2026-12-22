@@ -370,3 +370,7 @@ Dove c'è un numero, il resto del testo va bene e l'osservazione riguarda solo i
 ## Decisioni (19-12-2026)
 
 Applicate tutte le 55 osservazioni. Dubbio sui nomi: nel file d'esempio «Dewi» è diventata «Putri», chi usa il telefono nella chat vetrina; era un errore del glossario, corretto anche in tedesco (Lena) e in francese (Camille). Sulle voci di WhatsApp si segue il consiglio del revisore: «Obrolan terbatas» ovunque, l'altra forma una volta sola nell'articolo dell'esportazione.
+
+## Catture in indonesiano (22-12-2026, whatool-swift#553)
+
+Un revisore indipendente ha confrontato i testi con le catture indonesiane della 3.0. Applicato: la riga del file d'esempio dice «Ibu bawa roti isi», come il messaggio nelle catture. Respinti: «Pulihkan pembelian» al posto di «Pulihkan» (i testi seguono la 2.5 sullo Store, si cambia con la 3.0: #56); «Beri nilai Whatool di App Store» nella descrizione della segnalazione, che il testo inglese approvato non ha.

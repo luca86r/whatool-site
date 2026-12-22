@@ -219,7 +219,7 @@ export const fr: Strings = {
       help: ['Si une discussion exportée ne s’ouvre pas', 'Ce qu’il faut vérifier, par exemple quand « Exporter la discussion » est introuvable ou que Whatool n’arrive pas à lire le fichier.'],
     },
     video: 'Enregistrement sur iPhone : une recherche dans la discussion Famille, avec les résultats surlignés',
-    importAlt: 'Importer dans Whatool : le fichier WhatsApp Chat - Famille.zip, 17 Ko, et le bouton avec la flèche',
+    importAlt: 'Importer dans Whatool : le fichier WhatsApp Chat - Famille.zip, 17 ko, et le bouton avec la flèche',
   },
   article: {
     onPage: 'Sur cette page',
@@ -235,7 +235,7 @@ export const fr: Strings = {
       name: 'WhatsApp Chat - Famille.zip',
       kind: 'Archive ZIP',
       lines: [
-        ['12/07/24, 18:20:31', 'Maman: Qui vient à la plage dimanche ? Je fais des sandwichs'],
+        ['12/07/24, 18:20:31', 'Maman: Qui vient à la plage dimanche ? Je prépare les sandwichs'],
         ['12/07/24, 18:24:02', 'Papa: Moi ! J’apporte les chaises'],
         ['12/07/24, 18:31:47', 'Maman: Prends le grand parasol'],
         ['13/07/24, 09:02:15', 'Hugo: J’apporte le ballon'],

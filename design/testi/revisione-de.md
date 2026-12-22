@@ -294,3 +294,7 @@ Accorciati per ragioni di spazio dopo la revisione di design, e ricontrollati da
 - Gruppo della guida: «WhatsApp- und LINE-Chats exportieren».
 - Accanto al codice QR: «Mit iPhone- oder iPad-Kamera scannen».
 - Link nella pagina Privacy: «Datenschutzerklärung der App lesen».
+
+## Catture in tedesco (22-12-2026, whatool-swift#553)
+
+Un revisore indipendente ha confrontato i testi con le catture tedesche della 3.0. Applicato: nei nove testi alternativi della ricerca la parola cercata è «strand», minuscola come nel campo; nel testo dell'articolo resta «Strand». Respinti: «Käufe wiederherstellen» al posto di «Wiederherstellen» (i testi seguono la 2.5 sullo Store, si cambia con la 3.0: #56); «Whatool im App Store bewerten» nella descrizione della segnalazione e «Ganzer Chat» nella ricerca, che il testo inglese approvato non ha.
