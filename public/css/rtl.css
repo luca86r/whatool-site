@@ -9,6 +9,8 @@ html[dir="rtl"] :where(body, body *) { letter-spacing: 0 !important; }
 html[dir="rtl"] :is(h1, .t-h1, #hero-h) { line-height: 1.3; }
 html[dir="rtl"] :is(h2, .t-h2) { line-height: 1.35; }
 html[dir="rtl"] :is(h3, .t-h3) { line-height: 1.4; }
+/* in Readex il 600 si distingue poco dal testo: i sottotitoli salgono a 700 */
+html[dir="rtl"] :is(.text-cols h3, .faq-list h3, .flow-steps h3, .n-step h3, .faq details > summary, .n-toc__title, .store-card b) { font-weight: 700; }
 
 /* la testata: il menu e il pulsante al margine sinistro */
 @media (max-width: 1023px) {
