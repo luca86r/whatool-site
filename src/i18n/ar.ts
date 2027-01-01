@@ -195,7 +195,7 @@ export const ar: Strings = {
       own: 'هل تملك علامة تجارية مذكورة في هذا الموقع وترى مشكلة؟ راسلنا على [whatool@lucarubin.com] وسننظر في الأمر.',
     },
     license: { h3: 'ترخيص موقع Whatool', p: 'شيفرة هذا الموقع منشورة بموجب ترخيص MIT. أما النصوص والصور وعلامة Whatool فلا: جميع الحقوق محفوظة. [الشيفرة المصدرية على GitHub.]' },
-    maker: { h3: 'من يصنع Whatool', p: 'Whatool وهذا الموقع من صنع Luca Rubin، وهو مطوّر مستقل. للتواصل: [whatool@lucarubin.com].' },
+    maker: { h3: 'من يصنع Whatool', p: 'Whatool وهذا الموقع من صنع Luca Rubin، وهو مطوّر مستقل. للتواصل: [whatool@lucarubin.com].', address: 'العنوان: [Via del Donatore 12, 36050 Pozzoleone (Vicenza)]، إيطاليا.' },
     fonts: { h3: 'الخطوط في موقع Whatool', p: 'الخطوط: Manrope وReadex Pro وJetBrains Mono، بموجب ترخيص SIL Open Font License.' },
   },
   guide: {

@@ -9,7 +9,7 @@ import StoreCard from '../components/StoreCard.astro';
 import { locale, parts } from '../i18n';
 const { lang, t } = locale(Astro.url.pathname);
 const l = t.legal;
-const own = parts(l.trademarks.own), license = parts(l.license.p), maker = parts(l.maker.p);
+const own = parts(l.trademarks.own), license = parts(l.license.p), maker = parts(l.maker.p), address = parts(l.maker.address);
 const PAGE_CSS = `
   @media (max-width: 639px) {
     #notes { --hm: 2; }
@@ -44,7 +44,8 @@ const PAGE_CSS = `
           <p>{l.trademarks.apple}</p>
           <p>{own[0]}<a class="link" href="mailto:whatool@lucarubin.com">{own[1]}</a>{own[2]}</p></div>
             <div><h3>{l.license.h3}</h3><p>{license[0]}<a class="link" href="https://github.com/luca86r/whatool-site">{license[1]}</a>{license[2]}</p></div>
-            <div><h3>{l.maker.h3}</h3><p>{maker[0]}<a class="link" href="mailto:whatool@lucarubin.com">{maker[1]}</a>{maker[2]}</p></div>
+            <div><h3>{l.maker.h3}</h3><p>{maker[0]}<a class="link" href="mailto:whatool@lucarubin.com">{maker[1]}</a>{maker[2]}</p>
+          <p>{address[0]}<bdi>{address[1]}</bdi>{address[2]}</p></div>
           </div>
         </div>
         <div class="span-6 start-7 store-col"><StoreCard big />

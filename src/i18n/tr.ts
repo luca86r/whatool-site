@@ -195,7 +195,7 @@ export const tr: Strings = {
       own: 'Bu web sitesinde adı geçen bir ticari markanın sahibi misiniz ve bir sorun mu görüyorsunuz? [whatool@lucarubin.com] adresine yazın, inceleyelim.',
     },
     license: { h3: 'Whatool web sitesinin lisansı', p: 'Bu web sitesinin kodu MIT Lisansı ile yayımlanmıştır. Metinler, görseller ve Whatool markası bu lisansın kapsamında değildir: tüm hakları saklıdır. [Kaynak kodu GitHub’da.]' },
-    maker: { h3: 'Whatool’u kim yapıyor', p: 'Whatool’u ve bu web sitesini bağımsız geliştirici Luca Rubin yapıyor. İletişim: [whatool@lucarubin.com].' },
+    maker: { h3: 'Whatool’u kim yapıyor', p: 'Whatool’u ve bu web sitesini bağımsız geliştirici Luca Rubin yapıyor. İletişim: [whatool@lucarubin.com].', address: 'Adres: [Via del Donatore 12, 36050 Pozzoleone (Vicenza)], İtalya.' },
     fonts: { h3: 'Whatool web sitesindeki yazı tipleri', p: 'Yazı tipleri: SIL Open Font License kapsamında Manrope ve JetBrains Mono.' },
   },
   guide: {

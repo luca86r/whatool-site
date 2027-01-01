@@ -207,7 +207,7 @@ export const en = {
       own: 'Own a trademark named on this website and see a problem? Write to [whatool@lucarubin.com] and we’ll look at it.',
     },
     license: { h3: 'Whatool website license', p: 'The code of this website is released under the MIT License. The texts, pictures and the Whatool brand are not: all rights reserved. [The source is on GitHub.]' },
-    maker: { h3: 'Who makes Whatool', p: 'Whatool and this website are made by Luca Rubin, an independent developer. Contact: [whatool@lucarubin.com].' },
+    maker: { h3: 'Who makes Whatool', p: 'Whatool and this website are made by Luca Rubin, an independent developer. Contact: [whatool@lucarubin.com].', address: 'Address: [Via del Donatore 12, 36050 Pozzoleone (Vicenza)], Italy.' },
     fonts: { h3: 'Fonts on the Whatool website', p: 'Type: Manrope and JetBrains Mono, under the SIL Open Font License.' },
   },
   guide: {
