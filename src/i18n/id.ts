@@ -195,7 +195,7 @@ export const id: Strings = {
       own: 'Anda pemilik merek dagang yang disebut di situs ini dan menemukan masalah? Kirim email ke [whatool@lucarubin.com] dan kami akan memeriksanya.',
     },
     license: { h3: 'Lisensi situs web Whatool', p: 'Kode situs web ini dirilis dengan Lisensi MIT. Teks, gambar, dan merek Whatool tidak termasuk: semua hak dilindungi. [Kode sumbernya ada di GitHub.]' },
-    maker: { h3: 'Siapa pembuat Whatool', p: 'Whatool dan situs web ini dibuat oleh Luca Rubin, pengembang independen. Kontak: [whatool@lucarubin.com].' },
+    maker: { h3: 'Siapa pembuat Whatool', p: 'Whatool dan situs web ini dibuat oleh Luca Rubin, pengembang independen. Kontak: [whatool@lucarubin.com].', address: 'Alamat: [Via del Donatore 12, 36050 Pozzoleone (Vicenza)], Italia.' },
     fonts: { h3: 'Font di situs web Whatool', p: 'Font: Manrope dan JetBrains Mono, dengan SIL Open Font License.' },
   },
   guide: {

@@ -195,7 +195,7 @@ export const it: Strings = {
       own: 'Sei titolare di un marchio citato in questo sito e noti un problema? Scrivi a [whatool@lucarubin.com] e lo esamineremo.',
     },
     license: { h3: 'Licenza del sito di Whatool', p: 'Il codice di questo sito è pubblicato con licenza MIT. I testi, le immagini e il marchio Whatool no: tutti i diritti sono riservati. [Il codice sorgente è su GitHub.]' },
-    maker: { h3: 'Chi realizza Whatool', p: 'Whatool e questo sito sono realizzati da Luca Rubin, sviluppatore indipendente. Contatto: [whatool@lucarubin.com].' },
+    maker: { h3: 'Chi realizza Whatool', p: 'Whatool e questo sito sono realizzati da Luca Rubin, sviluppatore indipendente. Contatto: [whatool@lucarubin.com].', address: 'Indirizzo: [Via del Donatore 12, 36050 Pozzoleone (Vicenza)], Italia.' },
     fonts: { h3: 'Caratteri del sito di Whatool', p: 'Caratteri: Manrope e JetBrains Mono, con licenza SIL Open Font License.' },
   },
   guide: {
