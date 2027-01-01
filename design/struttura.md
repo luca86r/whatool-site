@@ -24,7 +24,7 @@ Le stesse forme compaiono in italiano (*esportare chat whatsapp iphone*, *cercar
 Tutte le pagine stanno sotto il prefisso della lingua. Gli URL sono quelli inglesi; le altre lingue (#3) traducono anche lo slug (decisione 1 in fondo).
 
 ```
-/                                  → rimanda sempre a /en/ (x-default: /en/; decisione del 18-12-2026, #3)
+/                                  → è la home inglese, la stessa pagina di /en/, senza rimandi (canonical e x-default: /en/; #3)
 /en/                               Home
 /en/guide/                         Indice della guida
   Esportare le chat di WhatsApp e LINE

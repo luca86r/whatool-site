@@ -3,6 +3,7 @@
 // - ogni link all'App Store porta il provider token e il token di campagna della sua posizione, di 30 caratteri al massimo (pt=…&ct=en-…, #9),
 //   nella lingua della pagina;
 // - ogni pagina tradotta dichiara le sue traduzioni (hreflang), e quelle dichiarano lei (#3);
+// - la radice è la home inglese, e nessuna pagina rimanda a un'altra passando da una pagina bianca (#3);
 // - ogni codice QR si legge, e porta all'App Store con il token che ha nel nome (#9);
 // - ogni immagine ha un testo alternativo (anche vuoto, per le immagini decorative);
 // - nessuna pagina ha due volte lo stesso id.
@@ -33,12 +34,17 @@ const target = (path) => {
 };
 
 const errors = [];
+// la radice è la copia di /en/: se è uguale, i controlli di /en/ valgono anche per lei
+const ROOT = join(DIST, 'index.html'), HOME = join(DIST, 'en/index.html');
+if (!existsSync(ROOT) || readFileSync(ROOT, 'utf8') !== readFileSync(HOME, 'utf8')) errors.push('/index.html: la radice non è la home inglese');
 const SITE = 'https://whatool.lucarubin.com';
 /** Le traduzioni che una pagina dichiara: codice della lingua → indirizzo. */
 const alternates = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(([, l, url]) => [l, url]));
 for (const p of pages) {
   const html = readFileSync(p, 'utf8');
   const where = '/' + relative(DIST, p);
+  if (/http-equiv="refresh"/i.test(html)) errors.push(`${where}: rimanda a un'altra pagina, e intanto si vede una pagina bianca`);
+  if (p === ROOT) continue;
   const lang = where.match(/^\/([a-z]{2})\//)?.[1] ?? 'en', declared = html.match(/<html\b[^>]*\slang="([^"]+)"/)?.[1];
   if (declared && declared.slice(0, 2) !== lang) errors.push(`${where}: la pagina dichiara la lingua ${declared}`);
   const own_alt = alternates(html), self = SITE + where.replace(/index\.html$/, '');

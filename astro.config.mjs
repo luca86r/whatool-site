@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import fogli from './scripts/fogli.mjs';
+import radice from './scripts/radice.mjs';
 import { LANG_LIST, SITE_LANGS, translations } from './src/lib/site.ts';
 
 const site = 'https://whatool.lucarubin.com';
@@ -17,7 +18,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   i18n: { defaultLocale: 'en', locales: LANG_LIST, routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false } },
-  // la radice porta sempre all'inglese, senza guardare la lingua del browser: la lingua si cambia nel piè di pagina (#3)
-  redirects: { '/': '/en/' },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/404/'), serialize }), fogli()],
+  // la radice è sempre la home inglese, senza rimandi e senza guardare la lingua del browser: la lingua si cambia nel piè di
+  // pagina (#3). La fa radice(), dopo fogli()
+  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/404/'), serialize }), fogli(), radice()],
 });

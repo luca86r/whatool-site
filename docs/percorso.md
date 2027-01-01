@@ -48,7 +48,7 @@ Senza revisione i testi escono di qualità bassa. Perciò **ogni testo destinato
 ## Lingue e traduzioni (deciso il 18-12-2026, #3)
 
 - **Nove lingue, in quest'ordine**: inglese (l'originale); poi spagnolo, italiano e portoghese brasiliano; poi tedesco, francese e indonesiano; infine arabo e turco. Sono le lingue dell'app tranne il vietnamita, per ora fuori. Una lingua che l'app non parla non entra nel sito.
-- **`/` porta sempre a `/en/`**: nessun reindirizzamento in base al browser. La lingua si cambia con un selettore, e ogni pagina dichiara le sue traduzioni (`hreflang`).
+- **`/` è la home inglese**, la stessa pagina di `/en/`: nessun reindirizzamento, né fisso né in base al browser (`scripts/radice.mjs`). La lingua si cambia con un selettore, e ogni pagina dichiara le sue traduzioni (`hreflang`).
 - **Si traduce solo un testo inglese già approvato da Luca.** Prima si finisce la guida in inglese (#11).
 - **Ogni traduzione passa da un revisore indipendente**, uno per lingua, che non ha tradotto. Verifica che sia corretta e coerente con il contesto dell'app. Riceve l'originale inglese, la posizione di ogni testo nella pagina, i testi dell'app in quella lingua e il glossario; restituisce per ogni testo un esito, la retrotraduzione e la correzione. Le decisioni si scrivono in `design/testi/`.
 - **Il glossario viene da fonti**: i termini di iOS da iOS, le etichette di WhatsApp dalla sua guida ufficiale in quella lingua, i nomi delle funzioni dall'app e dalla scheda dello store. Un'etichetta senza fonte non si cita: si descrive l'azione. È il metodo di `whatool-swift/docs/repo.md`.

@@ -10,19 +10,19 @@ import { servi } from './servi.mjs';
 const DIST = 'dist';
 const { base, server } = await servi(DIST);
 
-// le pagine: ogni index.html che dichiara un'anteprima (la radice, che rimanda a /en/, non ne ha)
+// le pagine: ogni index.html che dichiara un'anteprima (non la radice, che è la pagina di /en/)
 const pages = [];
 for (const file of await readdir(DIST, { recursive: true })) {
-  if (!file.endsWith('index.html')) continue;
+  if (!file.endsWith('/index.html')) continue;
   const og = (await readFile(join(DIST, file), 'utf8')).match(/<meta property="og:image" content="([^"]+)"/);
-  if (og) pages.push({ path: '/' + relative(DIST, dirname(join(DIST, file))).replace(/^\.$/, '') + '/', out: join(DIST, new URL(og[1]).pathname) });
+  if (og) pages.push({ path: '/' + dirname(file) + '/', out: join(DIST, new URL(og[1]).pathname) });
 }
 
 const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 const context = await browser.newContext({ viewport: { width: 1440, height: 756 }, deviceScaleFactor: 1200 / 1440, reducedMotion: 'reduce' });
 const page = await context.newPage();
 for (const { path, out } of pages) {
-  await page.goto(base + path.replace(/^\/\//, '/'), { waitUntil: 'networkidle' });
+  await page.goto(base + path, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1000);   // l'entrata del titolo (700 ms) è finita
   await mkdir(dirname(out), { recursive: true });
