@@ -48,6 +48,7 @@ Il selettore nel piè di pagina, `hreflang`, la sitemap e i codici QR seguono da
 ## Motori di ricerca e condivisione
 
 - `public/robots.txt` dichiara la sitemap (`sitemap-index.xml`, generata da `@astrojs/sitemap`); `public/manifest.webmanifest` e le icone stanno accanto.
+- `public/google231bc40605041302.html` prova a Google Search Console che il sito è di Luca: non si toglie, altrimenti si perde l'accesso ai dati (#6).
 - Dati strutturati: `MobileApplication` nella home, `FAQPage` nella FAQ, `BreadcrumbList` dove ci sono le briciole (prop `crumbs` di `Base.astro`: l'articolo della guida, le pagine delle versioni).
 - Il feed delle novità è `/en/news/rss.xml` (`src/pages/en/news/rss.xml.ts`), costruito dalle note in `src/content/versioni/`.
 - **Codici QR**: nascono alla costruzione (`src/pages/qr/`), uno per tipo di pagina, con il token di campagna `<lingua>-<pagina>-qr`; `npm run controlla` li rilegge uno per uno.
