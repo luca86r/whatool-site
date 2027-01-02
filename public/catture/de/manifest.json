@@ -1,8 +1,8 @@
 {
   "app_version": "3.0 (in collaudo)",
   "commit": "0a2cff49",
-  "note": "Catture dalla 3.0 in collaudo (release/3.0, 0a2cff49, build Debug), con il test e lo script della #553: è la versione che uscirà sullo Store, dove oggi c'è la 2.5. App e sistema in tedesco (Germania): File, foglio di condivisione e tastiera compresi. Stessi passi dell'inglese; dove un testo più lungo sposta le righe, l'inquadratura cambia di conseguenza. gratis non c'è perché il sito non la usa. ripristina contiene i prodotti di «Funzioni aggiuntive» in inglese e con i prezzi in dollari, perché vengono dalla configurazione StoreKit locale: la cattura serve solo per il pulsante di ripristino, tradotto, nella fascia da y 2290 a y 2550 come l'inglese.",
-  "generated": "2026-12-20",
+  "note": "Catture dalla 3.0 in collaudo (release/3.0, 0a2cff49, build Debug), con il test e lo script della #553: è la versione che uscirà sullo Store, dove oggi c'è la 2.5. App e sistema in tedesco (Germania): File, foglio di condivisione e tastiera compresi. Stessi passi dell'inglese; dove un testo più lungo sposta le righe, l'inquadratura cambia di conseguenza. gratis non c'è perché il sito non la usa. ripristina contiene i prodotti di «Funzioni aggiuntive» in inglese e con i prezzi in dollari, perché vengono dalla configurazione StoreKit locale: la cattura serve solo per il pulsante di ripristino, tradotto, nella fascia da y 2290 a y 2550 come l'inglese. Il 02-01-2027 (#549, #563): lista rifatta, impostazioni-gratis e lista-line-elenco nuove, dalla build 4 della 3.0, quella inviata ad Apple: il ramo che riporta release/3.0 (5e0329da) in develop, che nell'app cambia solo l'indirizzo di «Sito ufficiale». L'intestazione dell'app nella lista compare una volta sola. lista-line-elenco mostra due chat di WhatsApp e una di LINE, divise per app. Il nome del file di LINE, la sua prima riga e la riga «salvato il» in questa lingua sono ipotesi, mai confrontate con un export vero (#371): la cattura mostra la lista, non il file. lista-line non c'è perché il sito non la usa in questa lingua.",
+  "generated": "2027-01-02",
   "appearance": "dark",
   "language": "de-DE",
   "files": [
@@ -15,7 +15,9 @@
     "filtri__iPhone18ProMax.png",
     "guida-export__iPhone18ProMax.png",
     "importa__iPhone18ProMax.png",
+    "impostazioni-gratis__iPhone18ProMax.png",
     "impostazioni__iPhone18ProMax.png",
+    "lista-line-elenco__iPhone18ProMax.png",
     "lista__iPhone18ProMax.png",
     "merge-scelta__iPhone18ProMax.png",
     "merge__iPhone18ProMax.png",

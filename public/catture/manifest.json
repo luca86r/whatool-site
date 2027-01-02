@@ -1,8 +1,8 @@
 {
   "app_version": "3.0 (in sviluppo)",
   "commit": "bd563305",
-  "note": "Catture di develop, build Debug: la struttura nuova della 3.0, non ancora pubblicata. Sullo Store c'è la 2.5, con l'interfaccia di prima. Si rifanno quando uno schermo fotografato cambia. impostazioni e ripristina (14-12-2026) vengono da release/3.0 (f6238f1d), la 3.0 in collaudo: per questo «Version» dice 3.0. ripristina mostra i prezzi della configurazione StoreKit locale: le righe dei prodotti stanno tutte sullo schermo, quindi «Restore purchases» non può salire in cima. Il 16-12-2026: chat e i tre video rifatti su release/3.0 (la chat parte da un messaggio intero), e la Dynamic Island disegnata sulle catture ferme dell'iPhone, come nei video (scripts/cattura-sito.sh isola). merge-scelta e video-merge rifatti lo stesso giorno su release/3.0 con la correzione della #543: il titolo «WhatsApp Messenger» non copre più la prima chat. La correzione è nella PR #544, non ancora nella 3.0.",
-  "generated": "2026-12-16",
+  "note": "Catture di develop, build Debug: la struttura nuova della 3.0, non ancora pubblicata. Sullo Store c'è la 2.5, con l'interfaccia di prima. Si rifanno quando uno schermo fotografato cambia. impostazioni e ripristina (14-12-2026) vengono da release/3.0 (f6238f1d), la 3.0 in collaudo: per questo «Version» dice 3.0. ripristina mostra i prezzi della configurazione StoreKit locale: le righe dei prodotti stanno tutte sullo schermo, quindi «Restore purchases» non può salire in cima. Il 16-12-2026: chat e i tre video rifatti su release/3.0 (la chat parte da un messaggio intero), e la Dynamic Island disegnata sulle catture ferme dell'iPhone, come nei video (scripts/cattura-sito.sh isola). merge-scelta e video-merge rifatti lo stesso giorno su release/3.0 con la correzione della #543: il titolo «WhatsApp Messenger» non copre più la prima chat. La correzione è nella PR #544, non ancora nella 3.0. Il 01-01-2027 (#549): impostazioni-gratis viene da release/3.0 (0a2cff49), con la versione gratuita com'è: «Remove ads» in vista, nessun prezzo e nessun banner, e «Version» dice 3.0. lista-line e lista-line-elenco vengono da develop (47b93a02) con il ramo feature/549-catture-guida. L'app non mostra mai «Ready» e l'intestazione di LINE insieme: finché la sua riga sta in «In arrivo», una chat resta fuori dalla lista. Per questo le catture sono due: lista-line subito dopo l'import, con «Ready» e sotto le due chat di WhatsApp che c'erano già; lista-line-elenco all'avvio dopo, con le chat divise per app. L'intestazione dice «Line», come la scrive l'app, e la chat si chiama «Chat with Yuki», dal nome del file che LINE produce. Il file di LINE è nel formato che il parser legge oggi, mai confrontato con un export vero (#371): le catture mostrano la lista, non il file. Il 02-01-2027 (#549, #563): lista, lista-line e lista-line-elenco rifatte dalla build 4 della 3.0, quella inviata ad Apple: il ramo che riporta release/3.0 (5e0329da) in develop, che nell'app cambia solo l'indirizzo di «Sito ufficiale». L'intestazione dell'app nella lista compare una volta sola.",
+  "generated": "2027-01-02",
   "appearance": "dark",
   "language": "en-US",
   "files": [
@@ -16,7 +16,10 @@
     "gratis__iPhone18ProMax.png",
     "guida-export__iPhone18ProMax.png",
     "importa__iPhone18ProMax.png",
+    "impostazioni-gratis__iPhone18ProMax.png",
     "impostazioni__iPhone18ProMax.png",
+    "lista-line-elenco__iPhone18ProMax.png",
+    "lista-line__iPhone18ProMax.png",
     "lista__iPhone18ProMax.png",
     "merge-scelta__iPhone18ProMax.png",
     "merge__iPhone18ProMax.png",
